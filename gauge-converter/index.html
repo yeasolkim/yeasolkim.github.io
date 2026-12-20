@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Gauge Calculator — Which Pattern Size Should You Knit?</title>
+<meta name="description" content="Free knitting gauge converter: compare pattern gauge with your own gauge to find which pattern size to knit, the finished measurement you'll get, and how many stitches to cast on.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/gauge-converter/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/gauge-converter/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/gauge-converter/">
+<meta property="og:title" content="Knitting Gauge Calculator — Which Pattern Size Should You Knit?">
+<meta property="og:description" content="Free knitting gauge converter: compare pattern gauge with your own gauge to find which pattern size to knit, the finished measurement you'll get, and how many stitches to cast on.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knitting Gauge & Size Converter",
+  "url": "https://yeasolkim.github.io/gauge-converter/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free first-pass knitting gauge converter: compares pattern gauge with your gauge to recommend which pattern size to knit, the finished measurement, and the stitches to cast on.",
+  "inLanguage": ["en", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Pattern gauge vs. my gauge comparison",
+    "Recommended pattern size (single size)",
+    "Stitches required with my gauge"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input{font:inherit}
+  a{color:var(--accent-dark)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 12px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+
+  .form-card{padding:14px 16px 16px}
+  .form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .form-title{margin:0;font-size:.95rem;font-weight:800}
+  .unit-group{display:flex;align-items:center;gap:8px}
+  .unit-label{font-size:.78rem;color:var(--muted);font-weight:700}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+  .seg-sm .seg-btn{font-size:.76rem;padding:0 10px;min-width:44px;min-height:44px}
+
+  .gauge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .field{margin:0 0 10px}
+  .gauge-grid .field{margin:0}
+  .gauge-grid .label{min-height:2.6em}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+  .sub-label{display:block;font-weight:600;font-size:.72rem;color:var(--muted)}
+  .optional{font-weight:600;color:var(--muted);font-size:.72rem}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .label-row .label{margin:0}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:48px;padding:0 6px 0 12px;font-size:1.08rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:4px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center}
+
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .badge{font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .badge.match{background:var(--sage-bg);color:var(--sage)}
+  .badge.looser{background:#fdf1df;color:#8a5a12}
+  .badge.tighter{background:#f8e7e7;color:#93393a}
+  .verdict{margin:0 0 12px;font-size:.9rem;font-weight:600;line-height:1.45}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.15rem;color:var(--accent-dark)}
+  .stat-sub{font-size:.76rem;color:var(--muted);margin-top:2px;font-weight:600}
+  .unit-small{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+  .asis{margin-top:10px;border:1px dashed #d9c7b8;border-radius:12px;padding:10px 12px;background:#fbf8f4}
+  .asis-title{font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+  .asis-value{font-size:1.05rem;font-weight:800}
+  .asis-diff{font-size:.8rem;font-weight:600;color:var(--muted)}
+
+  .rounding{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+  .note-fixed{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#f6efe7;font-size:.76rem;color:#5b4d44;line-height:1.45}
+
+  .upsell{margin-top:14px;display:grid;gap:12px}
+  .lock-card{padding:14px 16px}
+  .lock-note{margin:4px 0 8px;font-size:.76rem;color:var(--muted)}
+  .lock-list{margin:0;padding:0 0 0 18px;font-size:.85rem;line-height:1.55}
+  .lock-list li::marker{color:var(--accent)}
+  .cta-card{padding:16px;border-color:#efcfc4;background:linear-gradient(180deg,#fffaf7,#ffffff)}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:13px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;
+    padding:10px 14px;line-height:1.3;box-shadow:0 4px 12px rgba(176,73,47,.22);
+  }
+  .btn-primary:hover{background:var(--accent-dark)}
+  .cta-desc{margin:6px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.45}
+  .cta-bundle{display:inline-block;margin:10px 0 0;font-size:.85rem;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  .divider{height:1px;background:var(--line);margin:12px 0}
+  .cta-secondary{font-weight:800;font-size:.9rem;text-decoration:underline;text-underline-offset:2px}
+
+  .faq{margin-top:18px;padding:0 2px}
+  .faq h2{font-size:1rem;margin:0 0 6px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:8px}
+  .faq summary{cursor:pointer;font-weight:800;font-size:.86rem;padding:8px 2px;min-height:44px;display:flex;align-items:center}
+  .faq details p{margin:0 2px 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:8px 16px 28px;font-size:.78rem;color:var(--muted)}
+  .footer-cta{display:flex;flex-wrap:wrap;gap:6px 10px;padding:12px 0;border-top:1px solid var(--line);font-weight:800}
+  .footer-cta a{text-decoration:underline;text-underline-offset:2px}
+  .proto-note{margin:8px 0 0;font-size:.72rem;color:#94867b}
+
+  @media (min-width:560px){
+    .stat-primary .stat-value{font-size:2.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Gauge &amp; Size Converter</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 data-i18n="h1">Knitting Gauge &amp; Size Converter</h1>
+    <p class="lede" data-i18n="lede">Pattern gauge vs. your gauge — which pattern size should you knit? Get a free first-pass answer in seconds.</p>
+  </div>
+
+  <form class="card form-card" id="converterForm" novalidate>
+    <div class="form-head">
+      <h2 class="form-title" data-i18n="formTitle">Your numbers</h2>
+      <div class="unit-group">
+        <span class="unit-label" id="unitsLabel" data-i18n="unitsLabel">Units</span>
+        <div class="seg" role="group" aria-labelledby="unitsLabel">
+          <button type="button" class="seg-btn is-active" data-unit="cm" aria-pressed="true" data-i18n-aria="unitCmAria">cm</button>
+          <button type="button" class="seg-btn" data-unit="in" aria-pressed="false" data-i18n-aria="unitInAria">in</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gauge-grid">
+      <div class="field">
+        <label class="label" for="patternGauge" data-i18n="patternGaugeLabel">Pattern gauge</label>
+        <div class="input-wrap" id="wrap-patternGauge">
+          <input id="patternGauge" name="patternGauge" type="text" inputmode="decimal" autocomplete="off" placeholder="20" aria-describedby="suffix-patternGauge err-patternGauge">
+          <span class="suffix" id="suffix-patternGauge">sts/10cm</span>
+        </div>
+        <p class="error" id="err-patternGauge" hidden></p>
+      </div>
+      <div class="field">
+        <label class="label" for="myGauge" data-i18n="myGaugeLabel">My gauge (washed &amp; blocked)</label>
+        <div class="input-wrap" id="wrap-myGauge">
+          <input id="myGauge" name="myGauge" type="text" inputmode="decimal" autocomplete="off" placeholder="18" aria-describedby="suffix-myGauge err-myGauge">
+          <span class="suffix" id="suffix-myGauge">sts/10cm</span>
+        </div>
+        <p class="error" id="err-myGauge" hidden></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="desired">
+        <span data-i18n="desiredLabel">Desired finished measurement</span>
+        <span class="sub-label" data-i18n="desiredSub">e.g. bust circumference</span>
+      </label>
+      <div class="input-wrap" id="wrap-desired">
+        <input id="desired" name="desired" type="text" inputmode="decimal" autocomplete="off" placeholder="100" aria-describedby="suffix-desired err-desired">
+        <span class="suffix" id="suffix-desired">cm</span>
+      </div>
+      <p class="error" id="err-desired" hidden></p>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label class="label" for="patternSize">
+          <span data-i18n="sizeLabel">Pattern size you're considering</span>
+          <span class="optional" data-i18n="optional">(optional)</span>
+        </label>
+        <div class="seg seg-sm" role="group" aria-label="Pattern size input type">
+          <button type="button" class="seg-btn is-active" data-sizemode="size" aria-pressed="true" data-i18n="sizeModeSize">Finished size</button>
+          <button type="button" class="seg-btn" data-sizemode="sts" aria-pressed="false" data-i18n="sizeModeSts">Stitch count</button>
+        </div>
+      </div>
+      <div class="input-wrap" id="wrap-patternSize">
+        <input id="patternSize" name="patternSize" type="text" inputmode="decimal" autocomplete="off" placeholder="100" aria-describedby="suffix-patternSize err-patternSize">
+        <span class="suffix" id="suffix-patternSize">cm</span>
+      </div>
+      <p class="error" id="err-patternSize" hidden></p>
+    </div>
+
+    <button type="submit" class="btn-calc" id="calcBtn" data-i18n="btnCalc">Calculate</button>
+    <p class="form-tip" data-i18n="formTip">Try the gray example numbers.</p>
+  </form>
+
+  <!-- Result card: shown only after a valid calculation -->
+  <section class="card result-card" id="resultCard" aria-live="polite" aria-atomic="true" aria-labelledby="resTitle" hidden>
+    <div class="result-head">
+      <h2 class="card-title" id="resTitle" data-i18n="resTitle">Result</h2>
+      <span class="badge looser" id="verdictBadge">Looser</span>
+    </div>
+    <p class="verdict" id="verdictText"></p>
+
+    <div class="stat-grid">
+      <div class="stat stat-primary">
+        <div class="stat-label" data-i18n="recSizeLabel">Pattern size to knit</div>
+        <div class="stat-value" id="recSizeValue">90.0 cm</div>
+        <div class="stat-sub" id="recStsSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="recFitLabel">Finished size you'll get</div>
+        <div class="stat-value" id="recFitValue">100.0 cm</div>
+        <div class="stat-sub" id="recFitSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="needStsLabel">Stitches with your gauge</div>
+        <div class="stat-value"><span id="needStsValue">180</span> <span class="unit-small" id="needStsUnit">sts</span></div>
+      </div>
+    </div>
+
+    <div class="asis" id="asIsBlock" hidden>
+      <div class="asis-title" id="asIsHeading"></div>
+      <div class="asis-value" id="asIsLine"></div>
+      <div class="asis-diff" id="asIsDiff"></div>
+    </div>
+
+    <p class="rounding" id="roundingNote"></p>
+    <p class="rounding" id="formulaNote" data-i18n="formulaNote"></p>
+    <p class="note-fixed" data-i18n="noteFixed">Measure gauge over 10 cm after washing and blocking. Results are estimates and do not replace a swatch check.</p>
+  </section>
+
+  <!-- Upsell: shown only together with the result (never on first screen) -->
+  <section class="upsell" id="upsellCard" hidden aria-label="Full calculator">
+    <div class="card lock-card">
+      <h2 class="card-title" data-i18n="lockTitle">In the full calculator ($9)</h2>
+      <p class="lock-note" data-i18n="lockNote">Locked features — not calculated in this free tool.</p>
+      <ul class="lock-list">
+        <li data-i18n="lock1">Yarn substitution estimate</li>
+        <li data-i18n="lock2">Sleeve &amp; raglan decrease schedule</li>
+        <li data-i18n="lock3">Even increase / decrease placement</li>
+        <li data-i18n="lock4">Stitch &amp; row calculator</li>
+        <li data-i18n="lock5">6-tab workbook (Excel + Google Sheets, EN &amp; KR)</li>
+      </ul>
+    </div>
+
+    <div class="card cta-card">
+      <!-- CTA links: live Gumroad URLs + UTM (Muse approved 2026-12-20 01:13; publicly deployed on GitHub Pages 2026-12-20 after Yeasol approval). -->
+      <a class="btn-primary" id="ctaCalculator" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=primary" target="_blank" rel="noopener" data-utm-content="primary" data-i18n="ctaPrimary">Get the full Gauge &amp; Size Calculator — $9</a>
+      <p class="cta-desc" data-i18n="ctaPrimaryDesc">Substitute yarn estimator, sleeve &amp; raglan decrease scheduler, stitch &amp; row calculator, and the full 6-tab workbook (Excel + Google Sheets, EN &amp; KR).</p>
+      <a class="cta-bundle" id="ctaBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=bundle" target="_blank" rel="noopener" data-utm-content="bundle" data-i18n="ctaBundle">Or bundle Planner + Calculator — $17 (save $4).</a>
+      <div class="divider"></div>
+      <a class="cta-secondary" id="ctaFreeLog" href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=free_log" target="_blank" rel="noopener" data-utm-content="free_log" data-i18n="ctaFreeLog">Free: Gauge &amp; Swatch Log (PDF) →</a>
+      <p class="cta-desc" data-i18n="ctaFreeDesc">Print-ready log sheet to record your washed swatch.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">How do I measure my knitting gauge?</summary>
+      <p data-i18n="faq1a">Knit a swatch at least 15 cm (6 in) wide, wash and block it the way you'll care for the finished piece, then count stitches over 10 cm (4 in) in the middle of the swatch. Gauge before washing can change by a stitch or more.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">Why does my gauge change the pattern size I should knit?</summary>
+      <p data-i18n="faq2a">Pattern sizes are drafted for the pattern gauge. If your stitches are bigger (fewer per 10 cm), the same pattern size knits up larger, so go down a size — or switch to smaller needles to match the pattern gauge.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">Is this gauge converter free? What is paid?</summary>
+      <p data-i18n="faq3a">Yes — the gauge comparison and single-size recommendation on this page are free. The full Gauge &amp; Size Calculator ($9) adds a size comparison chart, row &amp; length impact, yarn substitution estimate, sleeve &amp; raglan decrease schedule, even increase/decrease placement, and the 6-tab workbook.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq4a">No. Everything is calculated in your browser. This page has no server, no login, no cookies, and collects no data.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-cta" id="footerCta" hidden>
+    <a href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=primary" target="_blank" rel="noopener" data-utm-content="primary" data-i18n="footerCalc">Full calculator — $9</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=bundle" target="_blank" rel="noopener" data-utm-content="bundle" data-i18n="footerBundle">Bundle — $17</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://knittinginthesauna.gumroad.com/l/kpuznf?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=planner" target="_blank" rel="noopener" data-utm-content="planner" data-i18n="footerPlanner">Knitting Planner — $12</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=gauge_converter_mvp&amp;utm_content=free_log" target="_blank" rel="noopener" data-utm-content="free_log" data-i18n="footerFree">Free Gauge &amp; Swatch Log →</a>
+  </div>
+  <p class="proto-note" data-i18n="protoNote">Free web tool v0.2 · CTA links go to Gumroad listings with UTM · Everything is calculated in your browser.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var I18N = {
+    en: {
+      metaTitle: 'Knitting Gauge Calculator — Which Pattern Size Should You Knit?',
+      metaDesc: 'Free knitting gauge converter: compare pattern gauge with your own gauge to find which pattern size to knit, the finished measurement you\'ll get, and how many stitches to cast on.',
+      brand: '🧶 Gauge & Size Converter',
+      h1: 'Knitting Gauge & Size Converter',
+      lede: 'Pattern gauge vs. your gauge — which pattern size should you knit? Get a free first-pass answer in seconds.',
+      formTitle: 'Your numbers',
+      unitsLabel: 'Units',
+      unitCmAria: 'Centimeters — gauge per 10 cm',
+      unitInAria: 'Inches — gauge per 4 in',
+      patternGaugeLabel: 'Pattern gauge',
+      myGaugeLabel: 'My gauge (washed & blocked)',
+      desiredLabel: 'Desired finished measurement',
+      desiredSub: 'e.g. bust circumference',
+      sizeLabel: 'Pattern size you\'re considering',
+      optional: '(optional)',
+      sizeModeSize: 'Finished size',
+      sizeModeSts: 'Stitch count',
+      btnCalc: 'Calculate',
+      formTip: 'Try the gray example numbers.',
+      gaugeSuffixCm: 'sts/10cm',
+      gaugeSuffixIn: 'sts/4in',
+      stsWord: 'sts',
+      errRequired: 'Please enter a number.',
+      errNotNumber: 'Numbers only, e.g. 20 or 18.5.',
+      errPositive: 'Must be greater than 0.',
+      errWhole: 'Use a whole number of stitches, e.g. 200.',
+      errTooLarge: 'That number is too large.',
+      resTitle: 'Result',
+      badgeMatch: 'Match',
+      badgeLooser: 'Looser',
+      badgeTighter: 'Tighter',
+      verdictMatch: 'Your gauge matches the pattern within 2.5%. Knit your usual pattern size.',
+      verdictLooser: 'Your gauge is {pct}% looser than the pattern (fewer stitches per {span}): choose a smaller pattern size or smaller needles.',
+      verdictTighter: 'Your gauge is {pct}% tighter than the pattern (more stitches per {span}): choose a larger pattern size or larger needles.',
+      spanCm: '10 cm',
+      spanIn: '4 in',
+      recSizeLabel: 'Pattern size to knit',
+      recStsSub: '= {n} sts in the pattern',
+      recFitLabel: 'Finished size you\'ll get',
+      recFitSub: '{diff} vs target',
+      needStsLabel: 'Stitches with your gauge',
+      asIsHeadingSize: 'If you knit the {size} size as written',
+      asIsHeadingSts: 'If you knit the {n}-stitch size as written',
+      asIsLine: 'Finished size with your gauge: {val}',
+      asIsDiff: '{diff} vs the pattern size ({pct})',
+      roundingNote: 'Rounding: stitch counts round to the nearest whole stitch; lengths and percentages are shown to 1 decimal place.',
+      formulaNote: 'Formula: pattern size = desired measurement × your gauge ÷ pattern gauge; stitches = desired × your gauge ÷ 10.',
+      noteFixed: 'Measure gauge over 10 cm after washing and blocking. Results are estimates and do not replace a swatch check.',
+      lockTitle: 'In the full calculator ($9)',
+      lockNote: 'Locked features — not calculated in this free tool.',
+      lock1: 'Yarn substitution estimate',
+      lock2: 'Sleeve & raglan decrease schedule',
+      lock3: 'Even increase / decrease placement',
+      lock4: 'Stitch & row calculator',
+      lock5: '6-tab workbook (Excel + Google Sheets, EN & KR)',
+      ctaPrimary: 'Get the full Gauge & Size Calculator — $9',
+      ctaPrimaryDesc: 'Substitute yarn estimator, sleeve & raglan decrease scheduler, stitch & row calculator, and the full 6-tab workbook (Excel + Google Sheets, EN & KR).',
+      ctaBundle: 'Or bundle Planner + Calculator — $17 (save $4).',
+      ctaFreeLog: 'Free: Gauge & Swatch Log (PDF) →',
+      ctaFreeDesc: 'Print-ready log sheet to record your washed swatch.',
+      footerCalc: 'Full calculator — $9',
+      footerBundle: 'Bundle — $17',
+      footerPlanner: 'Knitting Planner — $12',
+      footerFree: 'Free Gauge & Swatch Log →',
+      protoNote: 'Free web tool v0.2 · CTA links go to Gumroad listings with UTM · Everything is calculated in your browser.',
+      faqTitle: 'FAQ',
+      faq1q: 'How do I measure my knitting gauge?',
+      faq1a: 'Knit a swatch at least 15 cm (6 in) wide, wash and block it the way you\'ll care for the finished piece, then count stitches over 10 cm (4 in) in the middle of the swatch. Gauge before washing can change by a stitch or more.',
+      faq2q: 'Why does my gauge change the pattern size I should knit?',
+      faq2a: 'Pattern sizes are drafted for the pattern gauge. If your stitches are bigger (fewer per 10 cm), the same pattern size knits up larger, so go down a size — or switch to smaller needles to match the pattern gauge.',
+      faq3q: 'Is this gauge converter free? What is paid?',
+      faq3a: 'Yes — the gauge comparison and single-size recommendation on this page are free. The full Gauge & Size Calculator ($9) adds a size comparison chart, row & length impact, yarn substitution estimate, sleeve & raglan decrease schedule, even increase/decrease placement, and the 6-tab workbook.',
+      faq4q: 'Is my input sent anywhere?',
+      faq4a: 'No. Everything is calculated in your browser. This page has no server, no login, no cookies, and collects no data.'
+    },
+    ko: {
+      metaTitle: '뜨개 게이지 계산기 — 내 게이지에 맞는 도안 사이즈는?',
+      metaDesc: '무료 뜨개 게이지 환산기: 도안 게이지와 내 게이지를 비교해 떠야 할 도안 사이즈, 완성 치수, 필요한 콧수를 알려 줍니다.',
+      brand: '🧶 게이지·사이즈 환산기',
+      h1: '뜨개 게이지·사이즈 환산기',
+      lede: '도안 게이지와 내 게이지가 다를 때, 어느 도안 사이즈를 떠야 할까요? 무료 1차 환산을 바로 해 보세요.',
+      formTitle: '입력값',
+      unitsLabel: '단위',
+      unitCmAria: '센티미터 — 10cm당 게이지',
+      unitInAria: '인치 — 4인치당 게이지',
+      patternGaugeLabel: '도안 게이지',
+      myGaugeLabel: '내 게이지 (세탁·블로킹 후)',
+      desiredLabel: '원하는 완성 치수',
+      desiredSub: '예: 완성 가슴둘레',
+      sizeLabel: '고려 중인 도안 사이즈',
+      optional: '(선택)',
+      sizeModeSize: '완성 치수',
+      sizeModeSts: '도안 콧수',
+      btnCalc: '계산하기',
+      formTip: '회색 예시 값을 넣어 보세요.',
+      gaugeSuffixCm: '코/10cm',
+      gaugeSuffixIn: '코/4in',
+      stsWord: '코',
+      errRequired: '숫자를 입력해 주세요.',
+      errNotNumber: '숫자만 입력해 주세요 (예: 20, 18.5).',
+      errPositive: '0보다 커야 합니다.',
+      errWhole: '콧수는 정수로 입력해 주세요 (예: 200).',
+      errTooLarge: '숫자가 너무 큽니다.',
+      resTitle: '결과',
+      badgeMatch: '일치',
+      badgeLooser: '느슨함',
+      badgeTighter: '촘촘함',
+      verdictMatch: '내 게이지가 도안과 2.5% 이내로 일치해요. 평소 도안 사이즈대로 뜨면 됩니다.',
+      verdictLooser: '내 게이지가 도안보다 {pct}% 느슨해요 ({span}당 코가 적음): 더 작은 도안 사이즈 또는 더 가는 바늘을 선택하세요.',
+      verdictTighter: '내 게이지가 도안보다 {pct}% 촘촘해요 ({span}당 코가 많음): 더 큰 도안 사이즈 또는 더 굵은 바늘을 선택하세요.',
+      spanCm: '10cm',
+      spanIn: '4인치',
+      recSizeLabel: '선택할 도안 사이즈',
+      recStsSub: '= 도안 콧수 {n}코',
+      recFitLabel: '그 사이즈 완성 치수',
+      recFitSub: '목표 대비 {diff}',
+      needStsLabel: '내 게이지로 필요한 콧수',
+      asIsHeadingSize: '도안의 {size} 사이즈를 그대로 뜨면',
+      asIsHeadingSts: '도안의 {n}코 사이즈를 그대로 뜨면',
+      asIsLine: '내 게이지로 뜬 완성 치수: {val}',
+      asIsDiff: '도안 사이즈 대비 {diff} ({pct})',
+      roundingNote: '반올림: 콧수는 반올림한 정수, 길이와 %는 소수 첫째 자리까지 표시합니다.',
+      formulaNote: '수식: 도안 사이즈 = 원하는 치수 × 내 게이지 ÷ 도안 게이지, 콧수 = 원하는 치수 × 내 게이지 ÷ 10.',
+      noteFixed: '게이지는 세탁·블로킹 후 10cm 기준으로 재 주세요. 계산값은 추정치이며 스와치 확인을 대신하지 않습니다.',
+      lockTitle: '전체 계산기($9)에 포함된 기능',
+      lockNote: '잠긴 기능 — 이 무료 도구에서는 계산하지 않습니다.',
+      lock1: '대체 실 볼 수 계산',
+      lock2: '소매·래글런 줄임 간격',
+      lock3: '균등 증감 배치',
+      lock4: '콧수·단수 계산',
+      lock5: '6탭 통합 시트 (엑셀·구글 시트, 한·영)',
+      ctaPrimary: '전체 계산기 보기 — $9 (한국어판 포함)',
+      ctaPrimaryDesc: '대체 실 볼 수 계산, 소매·래글런 줄임 간격, 콧수·단수 계산, 6탭 통합 시트(엑셀·구글 시트, 한·영)',
+      ctaBundle: '플래너+계산기 번들 $17 (개별 $21 → $4 절약)',
+      ctaFreeLog: '무료 기록지 PDF 받기 (게이지 & 스와치 기록지) →',
+      ctaFreeDesc: '세탁·블로킹한 스와치를 기록하는 인쇄용 기록지.',
+      footerCalc: '전체 계산기 — $9',
+      footerBundle: '번들 — $17',
+      footerPlanner: '노션 플래너 — $12',
+      footerFree: '무료 게이지·스와치 기록지 →',
+      protoNote: '무료 웹툴 v0.2 · CTA 링크는 UTM이 붙은 Gumroad 상품 페이지로 연결 · 모든 계산은 브라우저 안에서만 실행됩니다.',
+      faqTitle: '자주 묻는 질문',
+      faq1q: '뜨개 게이지는 어떻게 재나요?',
+      faq1a: '최소 15cm(6인치) 폭의 스와치를 뜨고 완성품과 같은 방법으로 세탁·블로킹한 뒤, 가운데 10cm(4인치) 구간의 코를 세세요. 세탁 전 게이지는 1코 이상 달라질 수 있습니다.',
+      faq2q: '내 게이지가 다르면 왜 도안 사이즈를 바꿔야 하나요?',
+      faq2a: '도안 사이즈는 도안 게이지 기준으로 설계돼 있어요. 내 코가 더 크면(10cm당 코가 적으면) 같은 사이즈도 크게 나오므로 한 사이즈 작게, 또는 도안 게이지에 맞게 더 가는 바늘로 바꾸세요.',
+      faq3q: '이 게이지 환산기는 무료인가요? 유료는 뭔가요?',
+      faq3a: '네, 이 페이지의 게이지 비교와 1개 사이즈 추천은 무료예요. 전체 계산기($9)에는 사이즈 변환표, 단수·길이 영향, 대체 실 볼 수 계산, 소매·래글런 줄임 간격, 균등 증감 배치, 6탭 통합 시트가 포함됩니다.',
+      faq4q: '입력한 값이 어디로 전송되나요?',
+      faq4a: '아니요. 모든 계산은 브라우저 안에서만 실행돼요. 서버·로그인·쿠키가 없고 어떤 데이터도 수집하지 않습니다.'
+    }
+  };
+
+  var INCH_CM = 2.54;
+  var PER_4IN_CM = 10.16; /* 4 in */
+  var state = { lang: 'en', unit: 'cm', sizeMode: 'size', hasResult: false, last: null };
+
+  function $(id) { return document.getElementById(id); }
+  function t(key) {
+    var table = I18N[state.lang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (I18N.en[key] || key);
+  }
+  function fill(tpl, map) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m;
+    });
+  }
+  function roundTo(value, d) {
+    var f = Math.pow(10, d);
+    var r = Math.round(Math.abs(value) * f + 1e-9) / f;
+    return value < 0 ? -r : r;
+  }
+  function fixed(value, d) {
+    var v = roundTo(value, d);
+    if (v === 0) v = 0; /* normalise -0 */
+    return v.toFixed(d);
+  }
+  function trimNum(v) {
+    return String(roundTo(v, 2));
+  }
+  function lengthUnit() { return state.unit === 'cm' ? 'cm' : 'in'; }
+  function toDisplayLength(cm) { return state.unit === 'cm' ? cm : cm / INCH_CM; }
+  function fmtLen(cmRaw) { return fixed(toDisplayLength(cmRaw), 1) + ' ' + lengthUnit(); }
+  function fmtLenSigned(cmRaw) {
+    var v = roundTo(toDisplayLength(cmRaw), 1);
+    if (v === 0) v = 0;
+    var sign = v > 0 ? '+' : (v < 0 ? '-' : '');
+    return sign + Math.abs(v).toFixed(1) + ' ' + lengthUnit();
+  }
+  function fmtPctSigned(rawPct) {
+    var v = roundTo(rawPct, 1);
+    if (v === 0) v = 0;
+    var sign = v > 0 ? '+' : (v < 0 ? '-' : '');
+    return sign + Math.abs(v).toFixed(1) + '%';
+  }
+
+  /* ---------- validation ---------- */
+  var FIELDS = ['patternGauge', 'myGauge', 'desired', 'patternSize'];
+
+  function setError(id, key) {
+    var el = $(id);
+    var err = $('err-' + id);
+    var wrap = $('wrap-' + id);
+    err.textContent = t(key);
+    err.hidden = false;
+    wrap.classList.add('has-error');
+    el.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(id) {
+    var el = $(id);
+    var err = $('err-' + id);
+    var wrap = $('wrap-' + id);
+    err.hidden = true;
+    err.textContent = '';
+    wrap.classList.remove('has-error');
+    el.removeAttribute('aria-invalid');
+  }
+  function clearAllErrors() { FIELDS.forEach(clearError); }
+
+  function readNumber(id, opts) {
+    var raw = $(id).value.trim();
+    if (raw === '') return { err: 'errRequired' };
+    if (!/^[0-9]+(\.[0-9]+)?$/.test(raw)) {
+      if (/^-[0-9]+(\.[0-9]+)?$/.test(raw)) return { err: 'errPositive' };
+      return { err: 'errNotNumber' };
+    }
+    var v = Number(raw);
+    if (!isFinite(v) || v > 1000000) return { err: 'errTooLarge' };
+    if (v <= 0) return { err: 'errPositive' };
+    if (opts && opts.whole && Math.floor(v) !== v) return { err: 'errWhole' };
+    return { val: v };
+  }
+
+  /* ---------- calculation ---------- */
+  function compute(vals) {
+    var gToCm10 = state.unit === 'cm' ? 1 : 10 / PER_4IN_CM;
+    var lToCm = state.unit === 'cm' ? 1 : INCH_CM;
+
+    var P = vals.patternGauge * gToCm10; /* pattern stitches per 10 cm */
+    var M = vals.myGauge * gToCm10;      /* my stitches per 10 cm */
+    var D = vals.desired * lToCm;        /* desired finished measurement in cm */
+
+    var recSizeCm = D * M / P;                              /* pattern-labelled size */
+    var recSts = roundTo(recSizeCm * P / 10, 0);            /* pattern stitch count of that size */
+    var recFinishedCm = recSts / (M / 10);                  /* finished size with my gauge */
+    var recDiffCm = recFinishedCm - D;
+    var needSts = roundTo(D * M / 10, 0);                   /* my stitches needed */
+
+    var ratio = M / P;
+    var ratioPct = Math.abs(ratio - 1) * 100;
+    var verdict = Math.abs(ratio - 1) < 0.025 ? 'match' : (ratio < 1 ? 'looser' : 'tighter');
+
+    var asIs = null;
+    if (vals.hasSize) {
+      var patternSts, patternSizeCm;
+      if (state.sizeMode === 'sts') {
+        patternSts = vals.patternSize;
+        patternSizeCm = patternSts * 10 / P;
+      } else {
+        patternSizeCm = vals.patternSize * lToCm;
+        patternSts = roundTo(patternSizeCm * P / 10, 0);
+      }
+      var asIsFinishedCm = patternSts / (M / 10);
+      var asIsDiffCm = asIsFinishedCm - patternSizeCm;
+      asIs = {
+        patternSts: patternSts,
+        patternSizeCm: patternSizeCm,
+        finishedCm: asIsFinishedCm,
+        diffCm: asIsDiffCm,
+        pct: (asIsDiffCm / patternSizeCm) * 100
+      };
+    }
+
+    return {
+      recSizeCm: recSizeCm,
+      recSts: recSts,
+      recFinishedCm: recFinishedCm,
+      recDiffCm: recDiffCm,
+      needSts: needSts,
+      verdict: verdict,
+      ratioPct: ratioPct,
+      asIs: asIs
+    };
+  }
+
+  function renderResult(r) {
+    var badge = $('verdictBadge');
+    badge.className = 'badge ' + r.verdict;
+    badge.textContent = t(r.verdict === 'match' ? 'badgeMatch' : (r.verdict === 'looser' ? 'badgeLooser' : 'badgeTighter'));
+
+    var span = state.unit === 'cm' ? t('spanCm') : t('spanIn');
+    var pct = fixed(r.ratioPct, 1);
+    var verdictText;
+    if (r.verdict === 'match') verdictText = t('verdictMatch');
+    else if (r.verdict === 'looser') verdictText = fill(t('verdictLooser'), { pct: pct, span: span });
+    else verdictText = fill(t('verdictTighter'), { pct: pct, span: span });
+    $('verdictText').textContent = verdictText;
+
+    $('recSizeValue').textContent = fmtLen(r.recSizeCm);
+    $('recStsSub').textContent = fill(t('recStsSub'), { n: String(r.recSts) });
+    $('recFitValue').textContent = fmtLen(r.recFinishedCm);
+    $('recFitSub').textContent = fill(t('recFitSub'), { diff: fmtLenSigned(r.recDiffCm) });
+    $('needStsValue').textContent = String(r.needSts);
+    $('needStsUnit').textContent = t('stsWord');
+
+    if (r.asIs) {
+      $('asIsBlock').hidden = false;
+      if (state.sizeMode === 'sts') {
+        $('asIsHeading').textContent = fill(t('asIsHeadingSts'), { n: String(r.asIs.patternSts) });
+      } else {
+        $('asIsHeading').textContent = fill(t('asIsHeadingSize'), { size: fmtLen(r.asIs.patternSizeCm) });
+      }
+      $('asIsLine').textContent = fill(t('asIsLine'), { val: fmtLen(r.asIs.finishedCm) });
+      $('asIsDiff').textContent = fill(t('asIsDiff'), {
+        diff: fmtLenSigned(r.asIs.diffCm),
+        pct: fmtPctSigned(r.asIs.pct)
+      });
+    } else {
+      $('asIsBlock').hidden = true;
+    }
+
+    $('roundingNote').textContent = t('roundingNote');
+  }
+
+  function showResult(r) {
+    state.hasResult = true;
+    state.last = r;
+    renderResult(r);
+    $('resultCard').hidden = false;
+    $('upsellCard').hidden = false;
+    $('footerCta').hidden = false;
+  }
+  function hideResult() {
+    state.hasResult = false;
+    state.last = null;
+    $('resultCard').hidden = true;
+    $('upsellCard').hidden = true;
+    $('footerCta').hidden = true;
+  }
+
+  function handleSubmit(e) {
+    if (e) e.preventDefault();
+    clearAllErrors();
+
+    var vals = {};
+    var firstInvalid = null;
+    var specs = [
+      ['patternGauge', false],
+      ['myGauge', false],
+      ['desired', false],
+      ['patternSize', state.sizeMode === 'sts']
+    ];
+
+    specs.forEach(function (spec) {
+      var id = spec[0];
+      var optional = id === 'patternSize';
+      if (optional && $(id).value.trim() === '') {
+        vals.patternSize = null;
+        return;
+      }
+      var res = readNumber(id, { whole: spec[1] });
+      if (res.err) {
+        setError(id, res.err);
+        if (!firstInvalid) firstInvalid = $(id);
+      } else {
+        vals[id] = res.val;
+      }
+    });
+
+    if (firstInvalid) {
+      hideResult();
+      firstInvalid.focus();
+      return;
+    }
+    vals.hasSize = vals.patternSize !== null && vals.patternSize !== undefined;
+    showResult(compute(vals));
+  }
+
+  /* ---------- unit / language / size-mode UI ---------- */
+  function updateUnitUI() {
+    document.querySelectorAll('[data-unit]').forEach(function (btn) {
+      var active = btn.getAttribute('data-unit') === state.unit;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var gs = state.unit === 'cm' ? t('gaugeSuffixCm') : t('gaugeSuffixIn');
+    $('suffix-patternGauge').textContent = gs;
+    $('suffix-myGauge').textContent = gs;
+    $('suffix-desired').textContent = lengthUnit();
+    $('desired').placeholder = state.unit === 'cm' ? '100' : '39.4';
+    updateSizeModeUI();
+  }
+
+  function updateSizeModeUI() {
+    document.querySelectorAll('[data-sizemode]').forEach(function (btn) {
+      var active = btn.getAttribute('data-sizemode') === state.sizeMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (state.sizeMode === 'sts') {
+      $('suffix-patternSize').textContent = t('stsWord');
+      $('patternSize').placeholder = '200';
+    } else {
+      $('suffix-patternSize').textContent = lengthUnit();
+      $('patternSize').placeholder = state.unit === 'cm' ? '100' : '39.4';
+    }
+    $('roundingNote').textContent = t('roundingNote');
+  }
+
+  function recalcIfVisible() {
+    if (!state.hasResult) return;
+    var vals = {};
+    var ok = true;
+    FIELDS.forEach(function (id) {
+      var optional = id === 'patternSize';
+      if (optional && $(id).value.trim() === '') { vals.patternSize = null; return; }
+      var res = readNumber(id, { whole: id === 'patternSize' && state.sizeMode === 'sts' });
+      if (res.err) { ok = false; setError(id, res.err); } else { vals[id] = res.val; }
+    });
+    if (!ok) { hideResult(); return; }
+    vals.hasSize = vals.patternSize !== null && vals.patternSize !== undefined;
+    showResult(compute(vals));
+  }
+
+  function setUnit(unit) {
+    if (unit === state.unit) return;
+    var from = state.unit;
+    var to = unit;
+    var gaugeFactor = (from === 'cm' && to === 'in') ? PER_4IN_CM / 10 : 10 / PER_4IN_CM;
+    var lenFactor = (from === 'cm' && to === 'in') ? 1 / INCH_CM : INCH_CM;
+
+    ['patternGauge', 'myGauge'].forEach(function (id) {
+      var el = $(id);
+      var v = parseFloat(el.value);
+      if (isFinite(v)) el.value = trimNum(v * gaugeFactor);
+    });
+    var lenFields = ['desired'].concat(state.sizeMode === 'size' ? ['patternSize'] : []);
+    lenFields.forEach(function (id) {
+      var el = $(id);
+      var v = parseFloat(el.value);
+      if (isFinite(v)) el.value = trimNum(v * lenFactor);
+    });
+
+    state.unit = to;
+    clearAllErrors();
+    updateUnitUI();
+    recalcIfVisible();
+  }
+
+  function setSizeMode(mode) {
+    if (mode === state.sizeMode) return;
+    var el = $('patternSize');
+    var v = parseFloat(el.value);
+    var p = parseFloat($('patternGauge').value);
+    if (isFinite(v) && v > 0 && isFinite(p) && p > 0) {
+      var pCm10 = p * (state.unit === 'cm' ? 1 : 10 / PER_4IN_CM);
+      var vCm = state.unit === 'cm' ? v : v * INCH_CM;
+      if (mode === 'sts') {
+        el.value = String(roundTo(vCm * pCm10 / 10, 0));
+      } else {
+        var cmVal = v * 10 / pCm10;
+        el.value = trimNum(state.unit === 'cm' ? cmVal : cmVal / INCH_CM);
+      }
+    }
+    state.sizeMode = mode;
+    clearError('patternSize');
+    updateSizeModeUI();
+    recalcIfVisible();
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = t('metaTitle');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t('metaDesc'));
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      var active = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    updateUnitUI();
+
+    /* refresh visible error messages and the result in the new language */
+    FIELDS.forEach(function (id) {
+      var err = $('err-' + id);
+      if (!err.hidden) {
+        var el = $(id);
+        var raw = el.value.trim();
+        var key;
+        if (raw === '') key = 'errRequired';
+        else if (/^-[0-9]+(\.[0-9]+)?$/.test(raw) || raw === '0' || /^0(\.0+)?$/.test(raw)) key = 'errPositive';
+        else if (!/^[0-9]+(\.[0-9]+)?$/.test(raw)) key = 'errNotNumber';
+        else if (id === 'patternSize' && state.sizeMode === 'sts' && Math.floor(Number(raw)) !== Number(raw)) key = 'errWhole';
+        else key = 'errPositive';
+        err.textContent = t(key);
+      }
+    });
+    recalcIfVisible();
+  }
+
+  /* ---------- events ---------- */
+  $('converterForm').addEventListener('submit', handleSubmit);
+
+  FIELDS.forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      clearError(id);
+      if (state.hasResult) hideResult();
+    });
+  });
+
+  document.querySelectorAll('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+  });
+  document.querySelectorAll('[data-unit]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setUnit(btn.getAttribute('data-unit')); });
+  });
+  document.querySelectorAll('[data-sizemode]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setSizeMode(btn.getAttribute('data-sizemode')); });
+  });
+
+  /* initial state */
+  updateUnitUI();
+  $('roundingNote').textContent = t('roundingNote');
+})();
+</script>
+</body>
+</html>
