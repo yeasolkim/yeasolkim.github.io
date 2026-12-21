@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Stripe &amp; Colorwork Planner — Stripe Preview &amp; Yarn Calculator</title>
+<meta name="description" content="Free knitting stripe and colorwork planner: preview 2–5 color stripes in regular, Fibonacci, gradient or custom patterns, and calculate the rows, metres and grams each color needs against the yarn you already have.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/knit-stripe-color-planner/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/knit-stripe-color-planner/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/knit-stripe-color-planner/">
+<meta property="og:title" content="Knitting Stripe &amp; Colorwork Planner — Stripe Preview &amp; Yarn Calculator">
+<meta property="og:description" content="Free knitting stripe and colorwork planner: preview 2–5 color stripes in regular, Fibonacci, gradient or custom patterns, and calculate the rows, metres and grams each color needs against the yarn you already have.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knitting Stripe & Colorwork Planner",
+  "url": "https://yeasolkim.github.io/knit-stripe-color-planner/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free knitting stripe and colorwork planner: preview 2–5 color stripes in regular, Fibonacci, gradient or custom patterns, and calculate the rows, metres and grams each color needs against the yarn you already have.",
+  "inLanguage": ["en", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "2–5 color stripe and colorwork planner with live SVG stripe preview",
+    "Regular stripes, Fibonacci bands, gradient bands and custom A4 B2 pattern tokens",
+    "Row gauge, stitches per row, total rows or length (cm) inputs",
+    "Per-color rows, share, metres and grams needed, with yarn stock shortfall warning",
+    "Repeat sequence and band order with one-tap copy",
+    "EN / KR toggle, works offline in the browser"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --warn:#8a5a12;
+    --warn-bg:#fdf1df;
+    --bad:#93393a;
+    --bad-bg:#f8e7e7;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input,summary{font:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent-dark)}
+  button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em;min-width:0}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 10px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+  .form-card{padding:14px 16px 16px}
+
+  .block{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #f1e8df;min-width:0}
+  .block:last-of-type{border-bottom:0;padding-bottom:0}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .block-title{margin:0 0 6px;font-size:.98rem;font-weight:800;line-height:1.25}
+  .block-head .block-title{margin:0}
+
+  .unit-switch{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .unit-label{font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 10px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+
+  /* Colors */
+  .color-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .color-row{
+    display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;
+    border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fffdfb;min-width:0;
+  }
+  .color-pick{
+    width:48px;height:48px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;
+  }
+  .color-pick::-webkit-color-swatch-wrapper{padding:3px}
+  .color-pick::-webkit-color-swatch{border:0;border-radius:8px}
+  .color-body{min-width:0;display:flex;flex-direction:column;gap:7px}
+  .hex-line{display:flex;align-items:center;gap:6px;min-width:0}
+  .color-letter{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);
+    font-weight:800;font-size:.82rem;
+  }
+  .hex-input,.name-input{
+    min-width:0;flex:1 1 auto;height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;
+    padding:0 10px;font-size:1rem;font-weight:700;color:var(--ink);
+  }
+  .hex-input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;flex:1 1 120px}
+  .name-input{width:100%;font-weight:600;font-size:.95rem}
+  .hex-input::placeholder,.name-input::placeholder{color:#b9aca1;font-weight:500}
+  .hex-input:focus,.name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15);outline:none}
+  .remove-btn{
+    flex:0 0 auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;
+    color:var(--muted);font-weight:800;font-size:.9rem;line-height:1;
+  }
+  .remove-btn:hover{border-color:#d9b3ab;color:var(--bad)}
+  .remove-btn:disabled{opacity:.35;cursor:not-allowed}
+  .mini-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .mini-field{min-width:0}
+  .mini-label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:0 0 3px;line-height:1.2}
+
+  .field{margin:0 0 10px;min-width:0}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .field-grid .field{margin:0}
+  .field-wide{grid-column:1/-1}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;min-width:0;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:46px;padding:0 6px 0 12px;font-size:1.05rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+  .hint{margin:2px 0 8px;font-size:.78rem;color:var(--muted);line-height:1.45}
+  .note-fixed{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.4}
+
+  /* Pattern mode */
+  .mode-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:4px 0 10px}
+  .mode-btn{
+    min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 8px;
+    font-weight:800;font-size:.84rem;color:var(--muted);line-height:1.25;
+  }
+  .mode-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(176,73,47,.2)}
+  .mode-field{margin:0 0 8px}
+  .mode-hint{margin:2px 0 4px;padding:9px 11px;border-radius:11px;background:#fbf6f0;border:1px solid #f1e6da}
+
+  .btn-secondary{
+    width:100%;min-height:46px;border:1.5px dashed #d5c3b5;background:#fffdfb;border-radius:12px;
+    padding:0 12px;font-weight:800;font-size:.86rem;color:var(--accent-dark);
+  }
+  .btn-secondary:hover{border-color:var(--accent)}
+  .btn-secondary:disabled{opacity:.4;cursor:not-allowed}
+  .add-color-btn{margin-top:10px}
+
+  .preset-block{margin:12px 0 4px}
+  .preset-label{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin:0 0 6px}
+  .preset-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .preset-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 12px;
+    font-weight:700;font-size:.78rem;color:var(--muted);white-space:normal;text-align:left;line-height:1.2;
+  }
+  .preset-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:10px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+
+  /* Preview */
+  .preview-card{margin-top:14px;border-top:4px solid var(--sage);scroll-margin-top:10px}
+  .preview-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .preview-sub{font-size:.74rem;color:var(--muted);font-weight:700}
+  .preview-dims{margin:2px 0 8px;font-size:.8rem;font-weight:800;color:var(--accent-dark)}
+  .preview-svg-wrap{
+    width:100%;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  }
+  #stripePreview{display:block;width:100%;height:300px}
+  .empty-state{margin:6px 0 0;font-size:.82rem;color:var(--muted);text-align:center;padding:18px 8px;border:1.5px dashed var(--line);border-radius:12px}
+
+  .mini-title{margin:12px 0 6px;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.3}
+  .legend{display:flex;flex-wrap:wrap;gap:6px}
+  .legend-chip{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+    padding:5px 10px 5px 6px;background:#fffdfb;font-size:.76rem;font-weight:700;max-width:100%;min-width:0;
+  }
+  .swatch{flex:0 0 auto;width:18px;height:18px;border-radius:6px;border:1px solid rgba(43,35,32,.18);display:inline-block}
+  .legend-name{min-width:0;overflow-wrap:anywhere}
+  .legend-hex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.68rem;color:var(--muted);font-weight:600}
+  .legend-share{color:var(--muted);font-weight:800}
+
+  /* Result */
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .btn-copy{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;
+    font-weight:800;font-size:.8rem;color:var(--accent-dark);white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:var(--accent)}
+  .btn-copy.is-copied{background:var(--sage-bg);border-color:#b7d7c3;color:var(--sage)}
+  .summary-line{margin:0 0 10px;font-size:.88rem;font-weight:700;line-height:1.42}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-wide{grid-column:1/-1}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.05rem;color:var(--accent-dark)}
+  .stat-value-md{font-size:1.16rem}
+  .stat-sub{font-size:.74rem;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+
+  .shortfall-box{margin-top:12px;border:1.5px solid #e6bdb2;background:var(--bad-bg);border-radius:13px;padding:10px 12px}
+  .shortfall-title{margin:0 0 4px;font-size:.86rem;font-weight:800;color:var(--bad)}
+  .shortfall-list{margin:0;padding-left:18px;font-size:.8rem;font-weight:700;color:var(--bad);line-height:1.45}
+  .shortfall-list li{margin:2px 0}
+  .allgood-box{
+    margin:12px 0 0;border:1.5px solid #b7d7c3;background:var(--sage-bg);color:var(--sage);
+    border-radius:13px;padding:10px 12px;font-size:.82rem;font-weight:800;
+  }
+
+  .plan-list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .plan-row{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .plan-row.is-short{border-color:#e0b1a8;background:#fdf6f4}
+  .plan-head{display:flex;align-items:center;gap:8px;min-width:0}
+  .plan-name{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .plan-name strong{font-size:.88rem;font-weight:800;overflow-wrap:anywhere}
+  .plan-hex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.68rem;color:var(--muted);font-weight:600}
+  .badge{
+    flex:0 0 auto;border-radius:999px;padding:4px 9px;font-size:.7rem;font-weight:800;white-space:nowrap;
+  }
+  .badge-ok{background:var(--sage-bg);color:var(--sage)}
+  .badge-short{background:var(--bad-bg);color:var(--bad);border:1px solid #e6bdb2}
+  .plan-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px}
+  .ps{min-width:0;display:flex;flex-direction:column}
+  .ps-wide{grid-column:1/-1}
+  .ps-label{font-size:.68rem;font-weight:800;color:var(--muted);line-height:1.25}
+  .ps-val{font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
+  .ps-warn .ps-val{color:var(--bad)}
+
+  .seq-box{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:#fbf6f0;min-width:0}
+  .seq-box .mini-title{margin-top:0}
+  .seq-text{margin:0 0 2px;font-size:.86rem;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .band-list{margin:0;font-size:.76rem;color:var(--muted);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+
+  /* Notice */
+  .notice-card{margin-top:14px;border:1.5px dashed #d9c4b5;background:#fffdfb}
+  .notice-badge{
+    display:inline-block;background:var(--accent-soft);color:var(--accent-dark);
+    border-radius:999px;padding:4px 10px;font-size:.74rem;font-weight:800;margin-bottom:8px;
+  }
+  .notice-body{margin:0 0 10px;font-size:.84rem;color:var(--muted);line-height:1.5}
+  .notice-links{display:flex;flex-direction:column;gap:4px}
+  .notice-item{margin:0 0 8px;min-width:0}
+  .notice-link{
+    display:flex;align-items:center;min-height:44px;border:1.5px solid #d5c3b5;background:#fff;
+    border-radius:12px;padding:8px 12px;font-weight:800;font-size:.84rem;color:var(--accent-dark);line-height:1.3;
+    text-decoration:none;
+  }
+  .notice-link:hover{border-color:var(--accent)}
+  .link-secondary{
+    display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:800;color:var(--accent-dark);
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .divider{height:1px;background:var(--line);margin:4px 0}
+  .notice-desc{margin:4px 2px 0;font-size:.76rem;color:var(--muted);line-height:1.4}
+  .notice-details{margin-top:6px;border-top:1px solid #f1e8df;padding-top:10px}
+  .notice-details summary{
+    min-height:44px;display:flex;align-items:center;font-size:.82rem;font-weight:800;color:var(--accent-dark);cursor:pointer;
+  }
+  .draft-title{margin:2px 0 6px;font-size:.78rem;font-weight:800}
+  .draft-list{margin:0;padding-left:18px;font-size:.78rem;color:var(--muted);line-height:1.5}
+  .draft-list li{margin:3px 0}
+  .proto-note{margin:10px 0 0;font-size:.72rem;color:#9a8b7e;line-height:1.45}
+
+  .faq{margin-top:16px}
+  .faq h2{margin:0 0 6px;padding:0 2px;font-size:.98rem;font-weight:800}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 12px;margin-bottom:8px}
+  .faq summary{min-height:46px;display:flex;align-items:center;font-weight:800;font-size:.85rem;cursor:pointer;line-height:1.3}
+  .faq details p{margin:0 0 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:4px 16px 28px}
+  .footer-note{margin:0;font-size:.74rem;color:#9a8b7e;text-align:center;line-height:1.45}
+
+  @media (max-width:520px){
+    #stripePreview{height:260px}
+    .stat-primary .stat-value{font-size:1.85rem}
+  }
+  @media (min-width:560px){
+    #stripePreview{height:340px}
+    .plan-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ps-wide{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Stripe &amp; Colorwork Planner</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <h1 data-i18n="h1">Stripe &amp; Colorwork Planner</h1>
+    <p class="lede" data-i18n="lede">Preview 2–5 color stripes live, then see the rows, metres and grams each color needs — and whether the yarn you already have is enough.</p>
+  </header>
+
+  <form class="card form-card" id="plannerForm" novalidate>
+
+    <!-- 1. COLORS -->
+    <section class="block" aria-labelledby="secColorsTitle">
+      <div class="block-head">
+        <h2 class="block-title" id="secColorsTitle" data-i18n="secColors">1 · Colors</h2>
+        <div class="unit-switch">
+          <span class="unit-label" data-i18n="stockUnitLabel">Stock unit</span>
+          <div class="seg" role="group" aria-label="Stock unit">
+            <button type="button" class="seg-btn unit-btn is-active" data-unit="g" aria-pressed="true" data-i18n="unitG">g</button>
+            <button type="button" class="seg-btn unit-btn" data-unit="m" aria-pressed="false" data-i18n="unitM">m</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" data-i18n="paletteHint">Pick 2–5 colors. Stock is the yarn you already have (leave blank for 0). Switching g ↔ m reads the stock numbers in the new unit.</p>
+      <div id="colorRows" class="color-list"></div>
+      <p class="error" id="err-palette" hidden></p>
+      <button type="button" class="btn-secondary add-color-btn" id="addColorBtn" data-i18n="addColor">＋ Add color</button>
+    </section>
+
+    <!-- 2. PATTERN -->
+    <section class="block" aria-labelledby="secPatternTitle">
+      <h2 class="block-title" id="secPatternTitle" data-i18n="secPattern">2 · Pattern</h2>
+      <div class="mode-grid" role="group" aria-label="Pattern mode">
+        <button type="button" class="mode-btn is-active" data-mode="regular" aria-pressed="true" data-i18n="modeRegular">Regular stripes</button>
+        <button type="button" class="mode-btn" data-mode="fibonacci" aria-pressed="false" data-i18n="modeFib">Fibonacci</button>
+        <button type="button" class="mode-btn" data-mode="gradient" aria-pressed="false" data-i18n="modeGrad">Gradient</button>
+        <button type="button" class="mode-btn" data-mode="custom" aria-pressed="false" data-i18n="modeCustom">Custom</button>
+      </div>
+      <div class="mode-field" data-for="regular">
+        <label class="label" for="stripeHeight" data-i18n="stripeHeightLabel">Rows per stripe</label>
+        <div class="input-wrap" id="wrap-stripeHeight">
+          <input id="stripeHeight" name="stripeHeight" type="text" inputmode="numeric" autocomplete="off" value="4">
+          <span class="suffix" data-i18n="sizeUnitRows">rows</span>
+        </div>
+      </div>
+      <div class="mode-field" data-for="custom" hidden>
+        <label class="label" for="customPattern" data-i18n="customLabel">Pattern</label>
+        <div class="input-wrap" id="wrap-customPattern">
+          <input id="customPattern" name="customPattern" type="text" autocomplete="off" spellcheck="false" placeholder="A4 B2 C4 B2" data-i18n-placeholder="customPlaceholder">
+        </div>
+        <p class="hint" data-i18n="customHint">A–E = colors in order, number = rows. The pattern repeats to fill the total rows.</p>
+      </div>
+      <p class="hint mode-hint" id="modeHint" hidden></p>
+      <p class="error" id="err-pattern" hidden></p>
+    </section>
+
+    <!-- 3. GAUGE & SIZE -->
+    <section class="block" aria-labelledby="secGaugeTitle">
+      <h2 class="block-title" id="secGaugeTitle" data-i18n="secGauge">3 · Gauge &amp; size</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label class="label" for="stitchGauge" data-i18n="stitchGaugeLabel">Stitch gauge (sts / 10 cm)</label>
+          <div class="input-wrap" id="wrap-stitchGauge">
+            <input id="stitchGauge" name="stitchGauge" type="text" inputmode="decimal" autocomplete="off" value="20">
+          </div>
+          <p class="error" id="err-stitchGauge" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="rowGauge" data-i18n="rowGaugeLabel">Row gauge (rows / 10 cm)</label>
+          <div class="input-wrap" id="wrap-rowGauge">
+            <input id="rowGauge" name="rowGauge" type="text" inputmode="decimal" autocomplete="off" value="28">
+          </div>
+          <p class="error" id="err-rowGauge" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="stitches" data-i18n="stitchesLabel">Stitches per row</label>
+          <div class="input-wrap" id="wrap-stitches">
+            <input id="stitches" name="stitches" type="text" inputmode="numeric" autocomplete="off" value="100">
+          </div>
+          <p class="error" id="err-stitches" hidden></p>
+        </div>
+        <div class="field">
+          <span class="label" data-i18n="sizeModeLabel">Total size by</span>
+          <div class="seg" role="group" aria-label="Total size by">
+            <button type="button" class="seg-btn basis-btn is-active" data-basis="rows" aria-pressed="true" data-i18n="basisRows">Rows</button>
+            <button type="button" class="seg-btn basis-btn" data-basis="cm" aria-pressed="false" data-i18n="basisCm">Length (cm)</button>
+          </div>
+        </div>
+        <div class="field field-wide">
+          <label class="label" for="sizeValue" id="sizeLabel" data-i18n="sizeLabelRows">Total rows</label>
+          <div class="input-wrap" id="wrap-sizeValue">
+            <input id="sizeValue" name="sizeValue" type="text" inputmode="decimal" autocomplete="off" value="56">
+            <span class="suffix" id="sizeSuffix">rows</span>
+          </div>
+          <p class="error" id="err-sizeValue" hidden></p>
+        </div>
+      </div>
+      <p class="note-fixed" data-i18n="gaugeNote">Yarn per row ≈ stitches × (10 ÷ stitch gauge) ÷ 100 × 3 m — about 3× the stitch width per stitch, stockinette. Rib, cables and stranded colorwork use more.</p>
+
+      <div class="preset-block">
+        <span class="preset-label" data-i18n="presetsLabel">Try an example</span>
+        <div class="preset-chips">
+          <button type="button" class="preset-btn" data-preset="autumn" data-i18n="preset1">Autumn 3-color</button>
+          <button type="button" class="preset-btn" data-preset="fib" data-i18n="preset2">Fibonacci 4-color</button>
+          <button type="button" class="preset-btn" data-preset="grad" data-i18n="preset3">Gradient 4-color</button>
+          <button type="button" class="preset-btn" data-preset="scrap" data-i18n="preset4">Scrap-buster (short on B)</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-calc" id="calcBtn" data-i18n="calcBtn">Calculate color plan</button>
+      <p class="form-tip" data-i18n="formTip">Everything runs in your browser — nothing is sent or stored.</p>
+    </section>
+  </form>
+
+  <!-- LIVE PREVIEW -->
+  <section class="card preview-card" id="previewCard" aria-labelledby="previewTitle">
+    <div class="preview-head">
+      <h2 class="card-title" id="previewTitle" data-i18n="previewTitle">Live stripe preview</h2>
+      <span class="preview-sub" data-i18n="previewSub">Every row drawn to scale</span>
+    </div>
+    <p class="preview-dims" id="previewDims"></p>
+    <div class="preview-svg-wrap" id="previewWrap">
+      <svg id="stripePreview" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Stripe pattern preview" data-i18n-aria="previewAria"></svg>
+    </div>
+    <p class="empty-state" id="previewEmpty" data-i18n="previewEmpty" hidden>Finish the inputs above to see the preview.</p>
+    <h3 class="mini-title" data-i18n="legendTitle">Colors in this plan</h3>
+    <div class="legend" id="previewLegend"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card result-card" id="resultCard" aria-live="polite" hidden>
+    <div class="result-head">
+      <h2 class="card-title" data-i18n="resultTitle">Your color plan</h2>
+      <button type="button" class="btn-copy" id="copyBtn" data-i18n="copyBtn">Copy result</button>
+    </div>
+    <p class="summary-line" id="resultSummary"></p>
+    <div class="stat-grid">
+      <div class="stat stat-primary">
+        <div class="stat-label" data-i18n="totalYarnLabel">Total yarn needed</div>
+        <div class="stat-value" id="totalMeters">84.0 m</div>
+        <div class="stat-sub" id="totalGrams">42.0 g · 1.50 m per row</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="resRows">Total rows</div>
+        <div class="stat-value stat-value-md" id="resRows">56</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="resLength">Finished length</div>
+        <div class="stat-value stat-value-md" id="resLength">20.0 cm</div>
+      </div>
+      <div class="stat stat-wide">
+        <div class="stat-label" data-i18n="resBands">Bands</div>
+        <div class="stat-value stat-value-md" id="resBands">14</div>
+      </div>
+    </div>
+
+    <div class="shortfall-box" id="shortfallBox" role="alert" hidden>
+      <h3 class="shortfall-title" data-i18n="shortfallTitle">Shortfall warning</h3>
+      <ul class="shortfall-list" id="shortfallList"></ul>
+    </div>
+    <p class="allgood-box" id="allGoodBox" hidden data-i18n="allGood">Stock covers every color in this plan.</p>
+
+    <div class="plan-list" id="planList"></div>
+
+    <div class="seq-box">
+      <h3 class="mini-title" data-i18n="repeatTitle">Repeat sequence</h3>
+      <p class="seq-text" id="repeatSequence"></p>
+      <h3 class="mini-title" data-i18n="bandListTitle">Band order</h3>
+      <p class="band-list" id="bandList"></p>
+    </div>
+    <p class="note-fixed" data-i18n="resultNote">Estimates assume stockinette at the gauge you entered. Allow 10–30% extra for rib, cables, stranding and swatches.</p>
+  </section>
+
+  <!-- Creator's own products notice -->
+  <section class="card notice-card" aria-labelledby="noticeBadge">
+    <div class="notice-badge" id="noticeBadge" data-i18n="noticeBadge">[Creator's own products]</div>
+    <p class="notice-body" data-i18n="noticeBody">This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.</p>
+    <div class="notice-links">
+      <!-- Deployed on GitHub Pages: https://yeasolkim.github.io/knit-stripe-color-planner/ · CTA links go to Gumroad listings with UTM -->
+      <div class="notice-item">
+        <a class="notice-link" id="linkFreeLog" href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=stripe_color_planner&amp;utm_content=free_log" target="_blank" rel="noopener" data-i18n="noticeItem1">Free: Gauge &amp; Swatch Log (PDF) — $0</a>
+        <p class="notice-desc" data-i18n="noticeItem1Desc">Free 5-page printable gauge and swatch log (EN &amp; KR).</p>
+      </div>
+      <div class="notice-item">
+        <a class="notice-link" id="linkCalc" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=stripe_color_planner&amp;utm_content=calculator" target="_blank" rel="noopener" data-i18n="noticeItem2">Gauge &amp; Size Calculator — $9</a>
+        <p class="notice-desc" data-i18n="noticeItem2Desc">Gauge converter, stitch &amp; row calculator, yarn estimator and shaping, 6-tab workbook.</p>
+      </div>
+      <div class="notice-item">
+        <a class="notice-link" id="linkPlanner" href="https://knittinginthesauna.gumroad.com/l/kpuznf?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=stripe_color_planner&amp;utm_content=planner" target="_blank" rel="noopener" data-i18n="noticeItem3">Knitting Planner (Notion + PDF) — $12</a>
+        <p class="notice-desc" data-i18n="noticeItem3Desc">Project planner with yarn, needle and gauge fields.</p>
+      </div>
+      <div class="notice-item">
+        <a class="notice-link" id="linkBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=stripe_color_planner&amp;utm_content=bundle" target="_blank" rel="noopener" data-i18n="noticeItem4">Planner + Calculator bundle — $17 (save $4)</a>
+        <p class="notice-desc" data-i18n="noticeItem4Desc">Both products together at a lower price.</p>
+      </div>
+      <div class="divider"></div>
+      <a class="link-secondary" id="linkTool1" href="https://yeasolkim.github.io/gauge-converter/" target="_blank" rel="noopener" data-i18n="noticeTool1">Free web tool #1: Gauge &amp; Size Converter →</a>
+      <p class="notice-desc" data-i18n="noticeTool1Note">Free — compare pattern gauge with yours and find your pattern size.</p>
+      <a class="link-secondary" id="linkTool2" href="https://yeasolkim.github.io/knit-spacing-yarn-calc/" target="_blank" rel="noopener" data-i18n="noticeTool2">Free web tool #2: Even Spacing &amp; Yarn Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool2Note">Free — spread increases/decreases evenly across a row, and estimate balls of yarn &amp; substitute yarn cost.</p>
+      <a class="link-secondary" id="linkTool3" href="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/" target="_blank" rel="noopener" data-i18n="noticeTool3">Free web tool #3: Needle Size &amp; Yarn Ply Helper →</a>
+      <p class="notice-desc" data-i18n="noticeTool3Note">Free — needle &amp; hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.</p>
+    </div>
+    <p class="proto-note" data-i18n="noticeProto">Free web tool #4 · Links go to the maker's own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">Which pattern mode should I choose?</summary>
+      <p data-i18n="faq1a">Regular stripes are equal bands in color order. Fibonacci uses 1, 1, 2, 3, 5, 8 … rows per band. Gradient widens each band by one row (1, 2, 3, 4 …). Custom takes your own tokens such as A4 B2 C4 B2.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">How is the yarn length per row estimated?</summary>
+      <p data-i18n="faq2a">One stitch uses about 3× its stitch width in yarn: metres per row = stitches × (10 ÷ stitch gauge) ÷ 100 × 3. That suits stockinette; rib, cables and stranded colorwork can use 10–30% more.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">How is my yarn stock compared?</summary>
+      <p data-i18n="faq3a">Each color uses its own m per 100 g: grams = metres × 100 ÷ m per 100 g. If your stock is below the need, the plan shows how much is short and about how many 100 g skeins to add.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">What happens when the last repeat does not fit?</summary>
+      <p data-i18n="faq4a">The last band is cut to end exactly on the total rows. The repeat sequence marks it as partial.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq5q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq5a">No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-note" data-i18n="footerNote">All calculations run in your browser. No inputs are sent or stored.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* ============================================================
+   * i18n
+   * ============================================================ */
+  var I18N = {
+    en: {
+      docTitle: 'Knitting Stripe & Colorwork Planner — Stripe Preview & Yarn Calculator',
+      brand: '🧶 Stripe & Colorwork Planner',
+      h1: 'Stripe & Colorwork Planner',
+      lede: 'Preview 2–5 color stripes live, then see the rows, metres and grams each color needs — and whether the yarn you already have is enough.',
+      secColors: '1 · Colors',
+      paletteHint: 'Pick 2–5 colors. Stock is the yarn you already have (leave blank for 0). Switching g ↔ m reads the stock numbers in the new unit.',
+      stockUnitLabel: 'Stock unit',
+      unitG: 'g',
+      unitM: 'm',
+      addColor: '＋ Add color',
+      stockLabel: 'Stock',
+      mppLabel: 'm / 100 g',
+      namePlaceholder: 'Color name (optional)',
+      colorPickerAria: 'Pick color {c}',
+      hexAria: 'Hex value for color {c}',
+      removeColorAria: 'Remove color {c}',
+      nameAria: 'Name for color {c}',
+      defaultColorName: 'Color {c}',
+      secPattern: '2 · Pattern',
+      modeRegular: 'Regular stripes',
+      modeFib: 'Fibonacci',
+      modeGrad: 'Gradient',
+      modeCustom: 'Custom',
+      stripeHeightLabel: 'Rows per stripe',
+      fibHint: 'Band widths follow Fibonacci numbers — 1, 1, 2, 3, 5, 8, 13, 21 … rows — and colors cycle A → B → C …',
+      gradHint: 'Band widths grow by one row each band — 1, 2, 3, 4, 5 … rows — and colors cycle A → B → C …',
+      customLabel: 'Pattern',
+      customPlaceholder: 'A4 B2 C4 B2',
+      customHint: 'A–E = colors in order, number = rows. The pattern repeats to fill the total rows.',
+      presetsLabel: 'Try an example',
+      preset1: 'Autumn 3-color',
+      preset2: 'Fibonacci 4-color',
+      preset3: 'Gradient 4-color',
+      preset4: 'Scrap-buster (short on B)',
+      secGauge: '3 · Gauge & size',
+      stitchGaugeLabel: 'Stitch gauge (sts / 10 cm)',
+      rowGaugeLabel: 'Row gauge (rows / 10 cm)',
+      stitchesLabel: 'Stitches per row',
+      sizeModeLabel: 'Total size by',
+      basisRows: 'Rows',
+      basisCm: 'Length (cm)',
+      sizeLabelRows: 'Total rows',
+      sizeLabelCm: 'Total length (cm)',
+      sizeUnitRows: 'rows',
+      sizeUnitCm: 'cm',
+      gaugeNote: 'Yarn per row ≈ stitches × (10 ÷ stitch gauge) ÷ 100 × 3 m — about 3× the stitch width per stitch, stockinette. Rib, cables and stranded colorwork use more.',
+      calcBtn: 'Calculate color plan',
+      formTip: 'Everything runs in your browser — nothing is sent or stored.',
+      previewTitle: 'Live stripe preview',
+      previewSub: 'Every row drawn to scale',
+      previewAria: 'Stripe pattern preview',
+      previewEmpty: 'Finish the inputs above to see the preview.',
+      previewDims: '{rows} rows · {cm} cm · {bands} bands',
+      legendTitle: 'Colors in this plan',
+      resultTitle: 'Your color plan',
+      copyBtn: 'Copy result',
+      copyDone: 'Copied!',
+      totalYarnLabel: 'Total yarn needed',
+      resRows: 'Total rows',
+      resLength: 'Finished length',
+      resBands: 'Bands',
+      perRowTpl: '{mpr} m per row',
+      resultSummaryTpl: '{n} colors · {mode} · {rows} rows ({cm} cm) · {bands} bands',
+      shortfallTitle: 'Shortfall warning',
+      shortfallLineTpl: 'Color {c} is short by {m} m ({g} g) — add about {n} × 100 g skein.',
+      allGood: 'Stock covers every color in this plan.',
+      planRows: 'Rows',
+      planShare: 'Share',
+      planNeed: 'Needed',
+      planStock: 'In stock',
+      planLeft: 'Left',
+      planShort: 'Short',
+      statusOk: 'Enough',
+      statusShort: 'Short',
+      repeatTitle: 'Repeat sequence',
+      bandListTitle: 'Band order',
+      resultNote: 'Estimates assume stockinette at the gauge you entered. Allow 10–30% extra for rib, cables, stranding and swatches.',
+      modeSummaryRegular: 'Regular stripes ({h} rows per stripe)',
+      modeSummaryFib: 'Fibonacci bands',
+      modeSummaryGrad: 'Gradient bands',
+      modeSummaryCustom: 'Custom pattern',
+      faqTitle: 'FAQ',
+      faq1q: 'Which pattern mode should I choose?',
+      faq1a: 'Regular stripes are equal bands in color order. Fibonacci uses 1, 1, 2, 3, 5, 8 … rows per band. Gradient widens each band by one row (1, 2, 3, 4 …). Custom takes your own tokens such as A4 B2 C4 B2.',
+      faq2q: 'How is the yarn length per row estimated?',
+      faq2a: 'One stitch uses about 3× its stitch width in yarn: metres per row = stitches × (10 ÷ stitch gauge) ÷ 100 × 3. That suits stockinette; rib, cables and stranded colorwork can use 10–30% more.',
+      faq3q: 'How is my yarn stock compared?',
+      faq3a: 'Each color uses its own m per 100 g: grams = metres × 100 ÷ m per 100 g. If your stock is below the need, the plan shows how much is short and about how many 100 g skeins to add.',
+      faq4q: 'What happens when the last repeat does not fit?',
+      faq4a: 'The last band is cut to end exactly on the total rows. The repeat sequence marks it as partial.',
+      faq5q: 'Is my input sent anywhere?',
+      faq5a: 'No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.',
+      noticeBadge: "[Creator's own products]",
+      noticeBody: "This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.",
+      noticeItem1: 'Free: Gauge & Swatch Log (PDF) — $0',
+      noticeItem1Desc: 'Free 5-page printable gauge and swatch log (EN & KR).',
+      noticeItem2: 'Gauge & Size Calculator — $9',
+      noticeItem2Desc: 'Gauge converter, stitch & row calculator, yarn estimator and shaping, 6-tab workbook.',
+      noticeItem3: 'Knitting Planner (Notion + PDF) — $12',
+      noticeItem3Desc: 'Project planner with yarn, needle and gauge fields.',
+      noticeItem4: 'Planner + Calculator bundle — $17 (save $4)',
+      noticeItem4Desc: 'Both products together at a lower price.',
+      noticeTool1: 'Free web tool #1: Gauge & Size Converter →',
+      noticeTool1Note: 'Free — compare pattern gauge with yours and find your pattern size.',
+      noticeTool2: 'Free web tool #2: Even Spacing & Yarn Calculator →',
+      noticeTool2Note: 'Free — spread increases/decreases evenly across a row, and estimate balls of yarn & substitute yarn cost.',
+      noticeTool3: 'Free web tool #3: Needle Size & Yarn Ply Helper →',
+      noticeTool3Note: 'Free — needle & hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.',
+      noticeProto: 'Free web tool #4 · Links go to the maker\'s own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.',
+      footerNote: 'All calculations run in your browser. No inputs are sent or stored.',
+      errPositiveNumber: 'Enter a number greater than 0.',
+      errPositiveInt: 'Enter a whole number of 1 or more.',
+      errColorCount: 'Use 2 to 5 colors.',
+      errHexAt: 'Color {c}: enter a hex color like #B0492F.',
+      errMppAt: 'Color {c}: enter metres per 100 g greater than 0.',
+      errStockAt: 'Color {c}: stock cannot be negative (leave blank for 0).',
+      errHeight: 'Enter rows per stripe as a whole number of 1 or more.',
+      errPatternEmpty: 'Enter a pattern such as A4 B2 C4 B2.',
+      errPatternToken: 'Use a color letter (A–E) and a row count, e.g. A4.',
+      errPatternColor: 'The pattern uses a color that does not exist.',
+      errPatternSize: 'Each band must be 1–9999 rows.'
+    },
+    ko: {
+      docTitle: '뜨개 스트라이프·배색 시뮬레이터 & 실 소요량 계산기',
+      brand: '🧶 스트라이프·배색 플래너',
+      h1: '스트라이프·배색 시뮬레이터',
+      lede: '2~5색 스트라이프를 실시간으로 미리 보고, 색상별로 필요한 단수·미터·그램과 보유 실이 충분한지 바로 확인하세요.',
+      secColors: '1 · 색상',
+      paletteHint: '2~5색을 고르세요. 보유량은 이미 가지고 있는 실이고, 비우면 0으로 계산해요. g ↔ m을 바꾸면 보유량 숫자를 새 단위로 다시 읽습니다.',
+      stockUnitLabel: '보유량 단위',
+      unitG: 'g',
+      unitM: 'm',
+      addColor: '＋ 색상 추가',
+      stockLabel: '보유량',
+      mppLabel: '100 g당 m',
+      namePlaceholder: '색상 이름 (선택)',
+      colorPickerAria: '{c} 색상 선택',
+      hexAria: '{c} 색상 hex 값',
+      removeColorAria: '{c} 색상 삭제',
+      nameAria: '{c} 색상 이름',
+      defaultColorName: '색상 {c}',
+      secPattern: '2 · 패턴',
+      modeRegular: '규칙 스트라이프',
+      modeFib: '피보나치',
+      modeGrad: '그라데이션',
+      modeCustom: '커스텀',
+      stripeHeightLabel: '줄 간격 (단)',
+      fibHint: '밴드 폭이 피보나치 수열(1, 1, 2, 3, 5, 8, 13, 21 …단)로 넓어지고 색상은 A → B → C … 순서로 순환해요.',
+      gradHint: '밴드 폭이 1, 2, 3, 4, 5 …단으로 한 단씩 넓어지고 색상은 A → B → C … 순서로 순환해요.',
+      customLabel: '패턴',
+      customPlaceholder: 'A4 B2 C4 B2',
+      customHint: 'A~E는 색상 순서, 숫자는 단 수예요. 총 단수에 맞출 때까지 패턴이 반복돼요.',
+      presetsLabel: '예시 불러오기',
+      preset1: '가을 3색',
+      preset2: '피보나치 4색',
+      preset3: '그라데이션 4색',
+      preset4: '자투리 3색 (B 부족)',
+      secGauge: '3 · 게이지·크기',
+      stitchGaugeLabel: '코 게이지 (코 / 10 cm)',
+      rowGaugeLabel: '단 게이지 (단 / 10 cm)',
+      stitchesLabel: '한 단 코 수',
+      sizeModeLabel: '총량 입력 기준',
+      basisRows: '단수',
+      basisCm: '길이 (cm)',
+      sizeLabelRows: '총 단수',
+      sizeLabelCm: '총 길이 (cm)',
+      sizeUnitRows: '단',
+      sizeUnitCm: 'cm',
+      gaugeNote: '단당 실 소요 ≈ 코 수 × (10 ÷ 코 게이지) ÷ 100 × 3 m — 메리야스뜨기 기준 한 코당 실 길이를 코 폭의 약 3배로 봐요. 고무뜨기·케이블·배색은 더 들어요.',
+      calcBtn: '배색 계산하기',
+      formTip: '모든 계산은 브라우저 안에서만 이뤄져요 — 전송·저장 없음.',
+      previewTitle: '실시간 스트라이프 미리보기',
+      previewSub: '전체 단수를 비율대로 표시',
+      previewAria: '스트라이프 패턴 미리보기',
+      previewEmpty: '위 입력을 채우면 미리보기가 나타나요.',
+      previewDims: '{rows}단 · {cm} cm · {bands}밴드',
+      legendTitle: '이 배색의 색상',
+      resultTitle: '배색 계산 결과',
+      copyBtn: '결과 복사',
+      copyDone: '복사됨!',
+      totalYarnLabel: '필요한 실 총량',
+      resRows: '총 단수',
+      resLength: '완성 길이',
+      resBands: '밴드 수',
+      perRowTpl: '단당 {mpr} m',
+      resultSummaryTpl: '{n}색 · {mode} · {rows}단 ({cm} cm) · {bands}밴드',
+      shortfallTitle: '부족 경고',
+      shortfallLineTpl: '{c} 색상이 {m} m ({g} g) 부족해요 — 100 g 볼 약 {n}개를 더 준비하세요.',
+      allGood: '모든 색상의 보유 실이 이 계획에 충분해요.',
+      planRows: '필요 단수',
+      planShare: '비중',
+      planNeed: '필요 실',
+      planStock: '보유 실',
+      planLeft: '남는 실',
+      planShort: '부족',
+      statusOk: '충분',
+      statusShort: '부족',
+      repeatTitle: '반복 시퀀스',
+      bandListTitle: '밴드 순서',
+      resultNote: '입력한 게이지의 메리야스뜨기 기준 추정이에요. 고무뜨기·케이블·배색·스와치용으로 10~30% 여유를 두세요.',
+      modeSummaryRegular: '규칙 스트라이프 ({h}단 간격)',
+      modeSummaryFib: '피보나치 밴드',
+      modeSummaryGrad: '그라데이션 밴드',
+      modeSummaryCustom: '커스텀 패턴',
+      faqTitle: '자주 묻는 질문',
+      faq1q: '패턴 모드는 어떤 걸 고르면 되나요?',
+      faq1a: '규칙 스트라이프는 색상 순서대로 같은 폭의 밴드예요. 피보나치는 1, 1, 2, 3, 5, 8 …단, 그라데이션은 1, 2, 3, 4 …단으로 밴드가 넓어져요. 커스텀은 A4 B2 C4 B2처럼 직접 적을 수 있어요.',
+      faq2q: '단당 실 길이는 어떻게 추정하나요?',
+      faq2a: '한 코에 코 폭의 약 3배 길이의 실이 든다고 보고, 단당 미터 = 코 수 × (10 ÷ 코 게이지) ÷ 100 × 3으로 계산해요. 메리야스 기준이고 고무뜨기·케이블·배색은 10~30% 더 들 수 있어요.',
+      faq3q: '보유 실과 어떻게 비교하나요?',
+      faq3a: '색상마다 100 g당 길이(m)로 그램과 미터를 환산해요: 그램 = 미터 × 100 ÷ 100 g당 m. 보유 실이 부족하면 부족량과 추가로 필요한 100 g 볼 수를 알려줘요.',
+      faq4q: '마지막 반복이 총 단수에 딱 안 맞으면요?',
+      faq4a: '마지막 밴드를 총 단수에 맞게 잘라요. 반복 시퀀스에 부분 반복이라고 표시돼요.',
+      faq5q: '입력한 값이 어디로 전송되나요?',
+      faq5a: '아니요. 모든 계산은 브라우저 안에서만 이뤄지고 서버·로그인·쿠키·추적이 없어요.',
+      noticeBadge: '[본인 제작 상품 안내]',
+      noticeBody: '이 무료 도구는 니팅인더사우나를 운영하는 제작자가 만들어요. 아래 링크는 같은 제작자의 무료·유료 상품입니다.',
+      noticeItem1: '무료: 게이지 & 스와치 기록지 (PDF) — $0',
+      noticeItem1Desc: '무료 5쪽 인쇄용 게이지·스와치 기록지 (한·영).',
+      noticeItem2: '게이지·사이즈 계산기 — $9',
+      noticeItem2Desc: '게이지 변환·코/단 계산·실 소요량 추정·늘림/줄임 6탭 워크북.',
+      noticeItem3: '뜨개 플래너 (Notion + PDF) — $12',
+      noticeItem3Desc: '실·바늘·게이지 항목이 있는 프로젝트 플래너.',
+      noticeItem4: '플래너 + 계산기 번들 — $17 ($4 절약)',
+      noticeItem4Desc: '두 상품을 함께 더 저렴하게.',
+      noticeTool1: '무료 웹툴 1탄: 뜨개 게이지·사이즈 환산기 →',
+      noticeTool1Note: '무료 — 도안 게이지와 내 게이지를 비교해 도안 사이즈를 찾아요.',
+      noticeTool2: '무료 웹툴 2탄: 코 늘림·줄임 균등 배분 & 실 소요량 계산기 →',
+      noticeTool2Note: '무료 — 한 단 안에서 늘림·줄임을 균등하게 배분하고, 실 볼 수와 대체 실 비용을 계산해요.',
+      noticeTool3: '무료 웹툴 3탄: 바늘 호수·합사 계산기 →',
+      noticeTool3Note: '무료 — 바늘·코바늘 호수 변환(mm·US·UK·JP 号), 합사 실 굵기 계산, 한·영·일 뜨개 약어 검색.',
+      noticeProto: '무료 웹툴 4탄 · 링크는 제작자의 Gumroad 상품으로 연결돼요 · 모든 계산은 서버·로그인·쿠키 없이 브라우저 안에서 실행됩니다.',
+      footerNote: '모든 계산은 브라우저 안에서 실행돼요. 입력값은 전송·저장되지 않아요.',
+      errPositiveNumber: '0보다 큰 숫자를 입력해 주세요.',
+      errPositiveInt: '1 이상의 정수를 입력해 주세요.',
+      errColorCount: '색상은 2~5개를 사용해 주세요.',
+      errHexAt: '{c} 색상: #B0492F 같은 6자리 hex 색상을 입력해 주세요.',
+      errMppAt: '{c} 색상: 100 g당 길이(m)는 0보다 커야 해요.',
+      errStockAt: '{c} 색상: 보유량은 0 이상이어야 해요 (비우면 0).',
+      errHeight: '줄 간격은 1 이상의 정수로 입력해 주세요.',
+      errPatternEmpty: 'A4 B2 C4 B2 같은 패턴을 입력해 주세요.',
+      errPatternToken: '색상 글자(A~E)와 단 수를 붙여 써 주세요. 예: A4.',
+      errPatternColor: '패턴에 없는 색상이 있어요.',
+      errPatternSize: '밴드는 1~9999단으로 입력해 주세요.'
+    }
+  };
+
+  /* ============================================================
+   * State
+   * ============================================================ */
+  var state = {
+    lang: 'en',
+    mode: 'regular',
+    basis: 'rows',
+    unit: 'g',
+    colors: [
+      { hex: '#b0492f', name: '', stock: '40', mpp: '200' },
+      { hex: '#2f6b4a', name: '', stock: '30', mpp: '200' },
+      { hex: '#d9a441', name: '', stock: '20', mpp: '200' }
+    ],
+    resultShown: false,
+    lastResult: null
+  };
+
+  var PRESETS = {
+    autumn: {
+      mode: 'regular', stripeHeight: 4, stitchGauge: 20, rowGauge: 28, stitches: 100,
+      basis: 'rows', sizeValue: 56, unit: 'g',
+      colors: [
+        { hex: '#b0492f', name: '', stock: 40, mpp: 200 },
+        { hex: '#2f6b4a', name: '', stock: 30, mpp: 200 },
+        { hex: '#d9a441', name: '', stock: 20, mpp: 200 }
+      ]
+    },
+    fib: {
+      mode: 'fibonacci', stripeHeight: 4, stitchGauge: 20, rowGauge: 28, stitches: 100,
+      basis: 'rows', sizeValue: 88, unit: 'g',
+      colors: [
+        { hex: '#8e3925', name: '', stock: 50, mpp: 200 },
+        { hex: '#c96f4a', name: '', stock: 40, mpp: 200 },
+        { hex: '#e2a45c', name: '', stock: 30, mpp: 200 },
+        { hex: '#f0d9b5', name: '', stock: 20, mpp: 200 }
+      ]
+    },
+    grad: {
+      mode: 'gradient', stripeHeight: 4, stitchGauge: 20, rowGauge: 28, stitches: 80,
+      basis: 'rows', sizeValue: 36, unit: 'g',
+      colors: [
+        { hex: '#1f4e5f', name: '', stock: 20, mpp: 200 },
+        { hex: '#2f6b4a', name: '', stock: 20, mpp: 200 },
+        { hex: '#d9a441', name: '', stock: 20, mpp: 200 },
+        { hex: '#b0492f', name: '', stock: 20, mpp: 200 }
+      ]
+    },
+    scrap: {
+      mode: 'regular', stripeHeight: 6, stitchGauge: 20, rowGauge: 28, stitches: 100,
+      basis: 'rows', sizeValue: 56, unit: 'g',
+      colors: [
+        { hex: '#b0492f', name: '', stock: 16, mpp: 200 },
+        { hex: '#2f6b4a', name: '', stock: 3, mpp: 200 },
+        { hex: '#d9a441', name: '', stock: 14, mpp: 200 }
+      ]
+    }
+  };
+
+  /* ============================================================
+   * Pure calculation (exposed on window.StripePlanner)
+   * ============================================================ */
+  function isValidHex(s) {
+    return /^#[0-9a-fA-F]{6}$/.test(String(s == null ? '' : s).trim());
+  }
+  function normalizeHex(s) {
+    return isValidHex(s) ? String(s).trim().toLowerCase() : null;
+  }
+  function fibWidths(maxRows) {
+    var out = [], a = 1, b = 1, sum = 0;
+    while (sum < maxRows) {
+      out.push(a);
+      sum += a;
+      var n = a + b; a = b; b = n;
+    }
+    return out;
+  }
+  function gradWidths(maxRows) {
+    var out = [], w = 1, sum = 0;
+    while (sum < maxRows) {
+      out.push(w);
+      sum += w;
+      w++;
+    }
+    return out;
+  }
+  function parseCustomPattern(str, colorCount) {
+    var raw = String(str == null ? '' : str).trim();
+    if (!raw) return { ok: false, code: 'empty' };
+    var re = /([A-Ea-e])\s*[:x×]?\s*(\d+)/g;
+    var tokens = [], m, last = 0;
+    while ((m = re.exec(raw)) !== null) {
+      var gap = raw.slice(last, m.index);
+      if (gap.replace(/[\s,;·\/]+/g, '') !== '') return { ok: false, code: 'token' };
+      var ci = m[1].toUpperCase().charCodeAt(0) - 65;
+      var rows = Number(m[2]);
+      if (ci < 0 || ci >= colorCount) return { ok: false, code: 'color' };
+      if (!(rows >= 1) || rows > 9999 || Math.floor(rows) !== rows) return { ok: false, code: 'size' };
+      tokens.push({ color: ci, rows: rows, letter: LETTERS[ci] });
+      last = re.lastIndex;
+    }
+    var leftover = raw.slice(last);
+    if (leftover.replace(/[\s,;·\/]+/g, '') !== '') return { ok: false, code: 'token' };
+    if (!tokens.length) return { ok: false, code: 'empty' };
+    var total = tokens.reduce(function (s, x) { return s + x.rows; }, 0);
+    return { ok: true, tokens: tokens, total: total };
+  }
+  function buildRuns(mode, params, totalRows, colorCount) {
+    var runs = [], rem = totalRows, i = 0;
+    if (!(totalRows >= 1) || Math.floor(totalRows) !== totalRows) return { ok: false, code: 'rows' };
+    if (mode === 'regular') {
+      var h = params && params.stripeHeight;
+      if (!(h >= 1) || Math.floor(h) !== h) return { ok: false, code: 'height' };
+      while (rem > 0) {
+        var r = Math.min(h, rem);
+        runs.push({ color: i % colorCount, rows: r });
+        rem -= r; i++;
+      }
+    } else if (mode === 'fibonacci' || mode === 'gradient') {
+      var widths = mode === 'fibonacci' ? fibWidths(totalRows) : gradWidths(totalRows);
+      for (var k = 0; k < widths.length && rem > 0; k++) {
+        var rr = Math.min(widths[k], rem);
+        runs.push({ color: k % colorCount, rows: rr });
+        rem -= rr;
+      }
+    } else if (mode === 'custom') {
+      var tokens = params && params.customTokens;
+      if (!tokens || !tokens.length) return { ok: false, code: 'empty' };
+      var idx = 0;
+      while (rem > 0) {
+        var tk = tokens[idx % tokens.length];
+        var rr2 = Math.min(tk.rows, rem);
+        runs.push({ color: tk.color, rows: rr2 });
+        rem -= rr2; idx++;
+      }
+    } else {
+      return { ok: false, code: 'mode' };
+    }
+    return { ok: true, runs: runs, bands: runs.length };
+  }
+  function metersPerRow(stitches, stitchGauge) {
+    return stitches * (10 / stitchGauge) * 3 / 100;
+  }
+  function rowsFromCm(cm, rowGauge) {
+    return Math.max(1, Math.round(cm * rowGauge / 10));
+  }
+  function summarizeSequence(mode, runs, totalRows, colorCount, stripeHeight, customTokens) {
+    function tok(color, rows) { return LETTERS[color] + '×' + rows; }
+    var i;
+    if (mode === 'regular') {
+      var unitArr = [];
+      for (i = 0; i < colorCount; i++) unitArr.push(tok(i, stripeHeight));
+      var unitRows = stripeHeight * colorCount;
+      var repeats = Math.floor(totalRows / unitRows);
+      var rem = totalRows % unitRows;
+      var remArr = [], left = rem, j = 0;
+      while (left > 0) {
+        var take = Math.min(stripeHeight, left);
+        remArr.push(tok(j % colorCount, take));
+        left -= take; j++;
+      }
+      return {
+        kind: repeats === 0 ? 'partial_only' : (rem > 0 ? 'cycle_partial' : 'cycle_exact'),
+        unit: unitArr.join(' · '), unitRows: unitRows, repeats: repeats,
+        remainder: remArr.join(' · '), bands: runs.length
+      };
+    }
+    if (mode === 'custom') {
+      var tks = customTokens || [];
+      var baseRows = tks.reduce(function (s, x) { return s + x.rows; }, 0);
+      var reps = Math.floor(totalRows / baseRows);
+      var r2 = totalRows % baseRows;
+      var rem2 = [], left2 = r2, idx = 0;
+      while (left2 > 0) {
+        var tk = tks[idx % tks.length];
+        var take2 = Math.min(tk.rows, left2);
+        rem2.push(tok(tk.color, take2));
+        left2 -= take2; idx++;
+      }
+      return {
+        kind: reps === 0 ? 'partial_only' : (r2 > 0 ? 'cycle_partial' : 'cycle_exact'),
+        unit: tks.map(function (x) { return tok(x.color, x.rows); }).join(' · '),
+        unitRows: baseRows, repeats: reps, remainder: rem2.join(' · '), bands: runs.length
+      };
+    }
+    return {
+      kind: 'bands', unit: '', unitRows: 0, repeats: 0, remainder: '', bands: runs.length,
+      bandTokens: runs.map(function (r) { return tok(r.color, r.rows); })
+    };
+  }
+  function calculate(input) {
+    input = input || {};
+    var errors = [];
+    var colors = input.colors || [];
+    if (colors.length < 2 || colors.length > 5) errors.push({ field: 'palette', code: 'count' });
+    var sg = Number(input.stitchGauge), rg = Number(input.rowGauge), st = Number(input.stitches);
+    if (!isFinite(sg) || sg <= 0) errors.push({ field: 'stitchGauge', code: 'positive' });
+    if (!isFinite(rg) || rg <= 0) errors.push({ field: 'rowGauge', code: 'positive' });
+    if (!isFinite(st) || st <= 0 || Math.floor(st) !== st) errors.push({ field: 'stitches', code: 'positiveInt' });
+    var sv = Number(input.sizeValue);
+    var totalRows = NaN;
+    if (input.basis === 'cm') {
+      if (!isFinite(sv) || sv <= 0) errors.push({ field: 'sizeValue', code: 'positive' });
+      else totalRows = rowsFromCm(sv, rg);
+    } else {
+      if (!isFinite(sv) || sv <= 0 || Math.floor(sv) !== sv) errors.push({ field: 'sizeValue', code: 'positiveInt' });
+      else totalRows = sv;
+    }
+    var parsedColors = [], i;
+    for (i = 0; i < colors.length; i++) {
+      var c = colors[i] || {};
+      var hex = normalizeHex(c.hex);
+      if (!hex) errors.push({ field: 'palette', code: 'hex', index: i });
+      var mpp = Number(c.mpp);
+      if (!isFinite(mpp) || mpp <= 0) errors.push({ field: 'palette', code: 'mpp', index: i });
+      var stockRaw = c.stock == null ? '' : String(c.stock).trim();
+      var stock = 0;
+      if (stockRaw !== '') {
+        stock = Number(stockRaw);
+        if (!isFinite(stock) || stock < 0) errors.push({ field: 'palette', code: 'stock', index: i });
+      }
+      parsedColors.push({ hex: hex, name: String(c.name || '').trim(), stock: stock, mpp: isFinite(mpp) ? mpp : NaN });
+    }
+    var mode = input.mode, h = Number(input.stripeHeight), custom = null;
+    if (mode === 'regular') {
+      if (!isFinite(h) || h <= 0 || Math.floor(h) !== h) errors.push({ field: 'pattern', code: 'height' });
+    } else if (mode === 'custom') {
+      var pp = parseCustomPattern(input.customPattern, colors.length);
+      if (!pp.ok) errors.push({ field: 'pattern', code: pp.code });
+      else custom = pp.tokens;
+    } else if (mode !== 'fibonacci' && mode !== 'gradient') {
+      errors.push({ field: 'pattern', code: 'mode' });
+    }
+    if (errors.length) return { ok: false, errors: errors };
+    var runsRes = mode === 'custom'
+      ? buildRuns(mode, { customTokens: custom }, totalRows, colors.length)
+      : buildRuns(mode, { stripeHeight: h }, totalRows, colors.length);
+    if (!runsRes.ok) return { ok: false, errors: [{ field: 'pattern', code: runsRes.code }] };
+    var runs = runsRes.runs;
+    var mpr = metersPerRow(st, sg);
+    var lengthCm = totalRows * 10 / rg;
+    var rowsByColor = colors.map(function () { return 0; });
+    runs.forEach(function (r) { rowsByColor[r.color] += r.rows; });
+    var perColor = [], totalMeters = 0, totalGrams = 0;
+    for (i = 0; i < colors.length; i++) {
+      var pc = parsedColors[i];
+      var rws = rowsByColor[i];
+      var needM = rws * mpr;
+      var needG = needM * 100 / pc.mpp;
+      var stockM = input.unit === 'g' ? pc.stock * pc.mpp / 100 : pc.stock;
+      var stockG = stockM * 100 / pc.mpp;
+      var diffM = stockM - needM;
+      var diffG = stockG - needG;
+      var isShort = diffM < -1e-9;
+      var extraSkeins = isShort ? Math.max(1, Math.ceil((-diffG) / 100 - 1e-9)) : 0;
+      perColor.push({
+        index: i, letter: LETTERS[i], hex: pc.hex, name: pc.name,
+        rows: rws, sharePct: rws / totalRows * 100,
+        needM: needM, needG: needG,
+        stockM: stockM, stockG: stockG,
+        diffM: diffM, diffG: diffG,
+        status: isShort ? 'short' : 'ok',
+        shortM: isShort ? -diffM : 0, shortG: isShort ? -diffG : 0,
+        extraSkeins: extraSkeins
+      });
+      totalMeters += needM; totalGrams += needG;
+    }
+    var seq = summarizeSequence(mode, runs, totalRows, colors.length, mode === 'regular' ? h : 0, custom);
+    return {
+      ok: true, mode: mode, colorCount: colors.length,
+      stripeHeight: mode === 'regular' ? h : 0,
+      totalRows: totalRows, lengthCm: lengthCm, metersPerRow: mpr,
+      stitches: st, stitchGauge: sg, rowGauge: rg, basis: input.basis, sizeValue: sv, unit: input.unit,
+      runs: runs, bands: runs.length, perColor: perColor,
+      totalMeters: totalMeters, totalGrams: totalGrams,
+      shortfalls: perColor.filter(function (p) { return p.status === 'short'; }),
+      sequence: seq
+    };
+  }
+
+  window.StripePlanner = {
+    isValidHex: isValidHex,
+    normalizeHex: normalizeHex,
+    fibWidths: fibWidths,
+    gradWidths: gradWidths,
+    parseCustomPattern: parseCustomPattern,
+    buildRuns: buildRuns,
+    metersPerRow: metersPerRow,
+    rowsFromCm: rowsFromCm,
+    summarizeSequence: summarizeSequence,
+    calculate: calculate
+  };
+
+  /* ============================================================
+   * Helpers
+   * ============================================================ */
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function t(key, vars) {
+    var dict = I18N[state.lang] || I18N.en;
+    var s = dict[key];
+    if (s === undefined) s = I18N.en[key];
+    if (s === undefined) s = key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    }
+    return s;
+  }
+  function fmt(n, d) {
+    var v = Number(n);
+    if (!isFinite(v)) return '-';
+    var s = v.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s;
+  }
+  function fmtTrim(n, d) {
+    var s = fmt(n, d);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function modeSummaryText(calc) {
+    if (calc.mode === 'regular') return t('modeSummaryRegular', { h: calc.stripeHeight });
+    if (calc.mode === 'fibonacci') return t('modeSummaryFib');
+    if (calc.mode === 'gradient') return t('modeSummaryGrad');
+    return t('modeSummaryCustom');
+  }
+
+  /* ============================================================
+   * Color rows render
+   * ============================================================ */
+  function renderColorRows() {
+    var host = el('colorRows');
+    if (!host) return;
+    host.innerHTML = '';
+    state.colors.forEach(function (c, i) {
+      var row = document.createElement('div');
+      row.className = 'color-row';
+      row.setAttribute('data-index', i);
+      row.innerHTML =
+        '<input type="color" class="color-pick" id="colorPick' + i + '" value="' + esc(c.hex) + '" aria-label="' + esc(t('colorPickerAria', { c: LETTERS[i] })) + '">' +
+        '<div class="color-body">' +
+          '<div class="hex-line">' +
+            '<span class="color-letter" aria-hidden="true">' + LETTERS[i] + '</span>' +
+            '<input type="text" class="hex-input" id="colorHex' + i + '" value="' + esc(String(c.hex).toUpperCase()) + '" maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + esc(t('hexAria', { c: LETTERS[i] })) + '">' +
+            '<button type="button" class="remove-btn" id="removeColor' + i + '" aria-label="' + esc(t('removeColorAria', { c: LETTERS[i] })) + '"' + (state.colors.length <= 2 ? ' disabled' : '') + '>✕</button>' +
+          '</div>' +
+          '<input type="text" class="name-input" id="colorName' + i + '" value="' + esc(c.name) + '" placeholder="' + esc(t('namePlaceholder')) + '" autocomplete="off" aria-label="' + esc(t('nameAria', { c: LETTERS[i] })) + '">' +
+          '<div class="mini-grid">' +
+            '<div class="mini-field">' +
+              '<label class="mini-label" for="stock' + i + '">' + esc(t('stockLabel')) + '</label>' +
+              '<div class="input-wrap"><input id="stock' + i + '" name="stock' + i + '" type="text" inputmode="decimal" autocomplete="off" value="' + esc(c.stock) + '" placeholder="0"><span class="suffix" id="stockSuffix' + i + '">' + esc(t(state.unit === 'g' ? 'unitG' : 'unitM')) + '</span></div>' +
+            '</div>' +
+            '<div class="mini-field">' +
+              '<label class="mini-label" for="mpp' + i + '">' + esc(t('mppLabel')) + '</label>' +
+              '<div class="input-wrap"><input id="mpp' + i + '" name="mpp' + i + '" type="text" inputmode="decimal" autocomplete="off" value="' + esc(c.mpp) + '"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      host.appendChild(row);
+    });
+    var addBtn = el('addColorBtn');
+    if (addBtn) addBtn.disabled = state.colors.length >= 5;
+  }
+
+  function refreshStockSuffixes() {
+    state.colors.forEach(function (_, i) {
+      var s = el('stockSuffix' + i);
+      if (s) s.textContent = t(state.unit === 'g' ? 'unitG' : 'unitM');
+    });
+  }
+
+  /* ============================================================
+   * Read form
+   * ============================================================ */
+  function readForm() {
+    return {
+      mode: state.mode,
+      stripeHeight: el('stripeHeight').value,
+      customPattern: el('customPattern').value,
+      colors: state.colors.map(function (c) { return { hex: c.hex, name: c.name, stock: c.stock, mpp: c.mpp }; }),
+      stitchGauge: el('stitchGauge').value,
+      rowGauge: el('rowGauge').value,
+      stitches: el('stitches').value,
+      basis: state.basis,
+      sizeValue: el('sizeValue').value,
+      unit: state.unit
+    };
+  }
+
+  /* ============================================================
+   * Errors
+   * ============================================================ */
+  var ERROR_FIELD_TO_ID = {
+    stitchGauge: 'err-stitchGauge',
+    rowGauge: 'err-rowGauge',
+    stitches: 'err-stitches',
+    sizeValue: 'err-sizeValue',
+    pattern: 'err-pattern',
+    palette: 'err-palette'
+  };
+  var ERROR_FIELD_TO_WRAP = {
+    stitchGauge: 'wrap-stitchGauge',
+    rowGauge: 'wrap-rowGauge',
+    stitches: 'wrap-stitches',
+    sizeValue: 'wrap-sizeValue',
+    pattern: null,
+    palette: null
+  };
+  function errorMessage(err) {
+    switch (err.code) {
+      case 'positive': return t('errPositiveNumber');
+      case 'positiveInt': return t('errPositiveInt');
+      case 'count': return t('errColorCount');
+      case 'hex': return t('errHexAt', { c: LETTERS[err.index] });
+      case 'mpp': return t('errMppAt', { c: LETTERS[err.index] });
+      case 'stock': return t('errStockAt', { c: LETTERS[err.index] });
+      case 'height': return t('errHeight');
+      case 'empty': return t('errPatternEmpty');
+      case 'token': return t('errPatternToken');
+      case 'color': return t('errPatternColor');
+      case 'size': return t('errPatternSize');
+      case 'mode': return t('errPatternToken');
+      default: return t('errPositiveNumber');
+    }
+  }
+  function clearErrors() {
+    Object.keys(ERROR_FIELD_TO_ID).forEach(function (f) {
+      var node = el(ERROR_FIELD_TO_ID[f]);
+      if (node) { node.textContent = ''; node.hidden = true; }
+      var wrapId = ERROR_FIELD_TO_WRAP[f];
+      if (wrapId && el(wrapId)) el(wrapId).classList.remove('has-error');
+    });
+  }
+  function showErrors(errors) {
+    clearErrors();
+    var grouped = {};
+    errors.forEach(function (err) {
+      var f = err.field || 'palette';
+      if (!grouped[f]) grouped[f] = [];
+      grouped[f].push(errorMessage(err));
+    });
+    Object.keys(grouped).forEach(function (f) {
+      var node = el(ERROR_FIELD_TO_ID[f] || ERROR_FIELD_TO_ID.palette);
+      if (!node) return;
+      node.textContent = grouped[f].join(' ');
+      node.hidden = false;
+      var wrapId = ERROR_FIELD_TO_WRAP[f];
+      if (wrapId && el(wrapId)) el(wrapId).classList.add('has-error');
+    });
+  }
+  function validateHexTexts() {
+    var bad = -1;
+    state.colors.forEach(function (c, i) {
+      var inp = el('colorHex' + i);
+      if (!inp) return;
+      if (isValidHex(inp.value)) {
+        c.hex = normalizeHex(inp.value);
+      } else if (bad < 0) {
+        bad = i;
+      }
+    });
+    return bad;
+  }
+
+  /* ============================================================
+   * Preview
+   * ============================================================ */
+  function renderPreview(calc) {
+    var svg = el('stripePreview');
+    var dims = el('previewDims');
+    var legend = el('previewLegend');
+    var empty = el('previewEmpty');
+    var wrap = el('previewWrap');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (!calc) {
+      svg.style.display = 'none';
+      wrap.style.display = 'none';
+      empty.hidden = false;
+      legend.innerHTML = '';
+      dims.textContent = '';
+      return;
+    }
+    svg.style.display = '';
+    wrap.style.display = '';
+    empty.hidden = true;
+    var y = 0;
+    calc.runs.forEach(function (run) {
+      var rect = document.createElementNS(NS, 'rect');
+      var h = run.rows / calc.totalRows * 100;
+      rect.setAttribute('x', '0');
+      rect.setAttribute('y', y.toFixed(4));
+      rect.setAttribute('width', '100');
+      rect.setAttribute('height', h.toFixed(4));
+      rect.setAttribute('fill', calc.perColor[run.color].hex);
+      rect.setAttribute('data-color', run.color);
+      rect.setAttribute('data-rows', run.rows);
+      svg.appendChild(rect);
+      y += h;
+    });
+    dims.textContent = t('previewDims', { rows: calc.totalRows, cm: fmt(calc.lengthCm, 1), bands: calc.bands });
+    legend.innerHTML = calc.perColor.map(function (p) {
+      var nm = p.name || t('defaultColorName', { c: p.letter });
+      return '<span class="legend-chip"><span class="swatch" style="background:' + p.hex + '"></span>' +
+        '<span class="legend-name">' + esc(p.letter + ' · ' + nm) + '</span>' +
+        '<span class="legend-hex">' + p.hex.toUpperCase() + '</span>' +
+        '<span class="legend-share">' + fmt(p.sharePct, 1) + '%</span></span>';
+    }).join('');
+  }
+
+  /* ============================================================
+   * Result
+   * ============================================================ */
+  function sequenceText(seq) {
+    var partial = state.lang === 'ko' ? ' (일부)' : ' (partial)';
+    if (seq.kind === 'bands') {
+      var toks = seq.bandTokens.slice(0, 10).join(' · ');
+      if (seq.bandTokens.length > 10) toks += ' …';
+      return toks + (state.lang === 'ko' ? ' (총 ' + seq.bands + '밴드)' : ' (' + seq.bands + ' bands)');
+    }
+    if (seq.kind === 'partial_only') return seq.remainder + partial;
+    var out = seq.unit;
+    if (seq.repeats > 0) out += (state.lang === 'ko' ? ' ×' + seq.repeats + '회' : ' ×' + seq.repeats);
+    if (seq.kind === 'cycle_partial') out += ' + ' + seq.remainder + partial;
+    return out;
+  }
+  function bandListText(calc) {
+    var toks = calc.runs.map(function (r) { return LETTERS[r.color] + '×' + r.rows; });
+    var shown = toks.slice(0, 80).join(' · ');
+    if (toks.length > 80) shown += ' …';
+    return shown + (state.lang === 'ko' ? ' (총 ' + calc.bands + '밴드)' : ' (' + calc.bands + ' bands)');
+  }
+  function statHtml(label, value, wide, warn) {
+    return '<div class="ps' + (wide ? ' ps-wide' : '') + (warn ? ' ps-warn' : '') + '">' +
+      '<span class="ps-label">' + esc(label) + '</span>' +
+      '<span class="ps-val">' + esc(value) + '</span></div>';
+  }
+  function renderResult(calc) {
+    state.lastResult = calc;
+    state.resultShown = true;
+    el('resultCard').hidden = false;
+    el('resultSummary').textContent = t('resultSummaryTpl', {
+      n: calc.colorCount, mode: modeSummaryText(calc), rows: calc.totalRows, cm: fmt(calc.lengthCm, 1), bands: calc.bands
+    });
+    el('totalMeters').textContent = fmt(calc.totalMeters, 1) + ' m';
+    el('totalGrams').textContent = fmt(calc.totalGrams, 1) + ' g · ' + t('perRowTpl', { mpr: fmt(calc.metersPerRow, 2) });
+    el('resRows').textContent = String(calc.totalRows);
+    el('resLength').textContent = fmt(calc.lengthCm, 1) + ' cm';
+    el('resBands').textContent = String(calc.bands);
+
+    var box = el('shortfallBox'), list = el('shortfallList'), good = el('allGoodBox');
+    if (calc.shortfalls.length) {
+      box.hidden = false; good.hidden = true;
+      list.innerHTML = calc.shortfalls.map(function (p) {
+        return '<li>' + esc(t('shortfallLineTpl', { c: p.letter, m: fmt(p.shortM, 1), g: fmt(p.shortG, 1), n: p.extraSkeins })) + '</li>';
+      }).join('');
+    } else {
+      box.hidden = true; good.hidden = false;
+      list.innerHTML = '';
+    }
+
+    el('planList').innerHTML = calc.perColor.map(function (p) {
+      var nm = p.name || t('defaultColorName', { c: p.letter });
+      var isShort = p.status === 'short';
+      var statusTxt = isShort ? t('statusShort') : t('statusOk');
+      var leftLabel = isShort ? t('planShort') : t('planLeft');
+      var leftVal = isShort
+        ? (fmt(p.shortM, 1) + ' m · ' + fmt(p.shortG, 1) + ' g')
+        : (fmt(p.diffM, 1) + ' m · ' + fmt(p.diffG, 1) + ' g');
+      return '<div class="plan-row' + (isShort ? ' is-short' : '') + '" data-color="' + p.index + '">' +
+        '<div class="plan-head"><span class="swatch" style="background:' + p.hex + '"></span>' +
+        '<div class="plan-name"><strong>' + esc(p.letter + ' · ' + nm) + '</strong><span class="plan-hex">' + p.hex.toUpperCase() + '</span></div>' +
+        '<span class="badge ' + (isShort ? 'badge-short' : 'badge-ok') + '">' + esc(statusTxt) + '</span></div>' +
+        '<div class="plan-stats">' +
+          statHtml(t('planRows'), String(p.rows), false, false) +
+          statHtml(t('planShare'), fmt(p.sharePct, 1) + '%', false, false) +
+          statHtml(t('planNeed'), fmt(p.needM, 1) + ' m · ' + fmt(p.needG, 1) + ' g', false, false) +
+          statHtml(t('planStock'), fmt(p.stockM, 1) + ' m · ' + fmt(p.stockG, 1) + ' g', false, false) +
+          statHtml(leftLabel, leftVal, true, isShort) +
+        '</div></div>';
+    }).join('');
+
+    el('repeatSequence').textContent = sequenceText(calc.sequence);
+    el('bandList').textContent = bandListText(calc);
+  }
+
+  /* ============================================================
+   * Copy text
+   * ============================================================ */
+  function buildCopyText(calc) {
+    var ko = state.lang === 'ko';
+    var lines = [];
+    lines.push(ko ? '[스트라이프·배색 플래너]' : '[Stripe & Colorwork Planner]');
+    lines.push((ko ? '패턴: ' : 'Pattern: ') + calc.colorCount + (ko ? '색 · ' : ' colors · ') + modeSummaryText(calc));
+    if (ko) {
+      lines.push('크기: ' + calc.totalRows + '단 · ' + fmt(calc.lengthCm, 1) + ' cm · 게이지 ' +
+        fmtTrim(calc.stitchGauge, 2) + '코 / ' + fmtTrim(calc.rowGauge, 2) + '단 per 10 cm · 한 단 ' + calc.stitches + '코');
+    } else {
+      lines.push('Size: ' + calc.totalRows + ' rows · ' + fmt(calc.lengthCm, 1) + ' cm · gauge ' +
+        fmtTrim(calc.stitchGauge, 2) + ' sts / ' + fmtTrim(calc.rowGauge, 2) + ' rows per 10 cm · ' + calc.stitches + ' sts per row');
+    }
+    lines.push((ko ? '반복: ' : 'Sequence: ') + sequenceText(calc.sequence));
+    calc.perColor.forEach(function (p) {
+      var statusTxt = p.status === 'short'
+        ? (ko ? '부족 (' + fmt(p.shortM, 1) + ' m · ' + fmt(p.shortG, 1) + ' g 부족)' : 'Short (short ' + fmt(p.shortM, 1) + ' m · ' + fmt(p.shortG, 1) + ' g)')
+        : (ko ? '충분 (남음 ' + fmt(p.diffM, 1) + ' m · ' + fmt(p.diffG, 1) + ' g)' : 'Enough (left ' + fmt(p.diffM, 1) + ' m · ' + fmt(p.diffG, 1) + ' g)');
+      lines.push(p.letter + ' · ' + p.hex.toUpperCase() + ' · ' + p.rows + (ko ? '단' : ' rows') + ' (' + fmt(p.sharePct, 1) + '%) · ' +
+        fmt(p.needM, 1) + ' m · ' + fmt(p.needG, 1) + ' g | ' + (ko ? '보유 ' : 'stock ') +
+        fmt(p.stockM, 1) + ' m · ' + fmt(p.stockG, 1) + ' g | ' + statusTxt);
+    });
+    lines.push((ko ? '합계: ' : 'Total: ') + fmt(calc.totalMeters, 1) + ' m · ' + fmt(calc.totalGrams, 1) + ' g · ' +
+      (ko ? '단당 ' + fmt(calc.metersPerRow, 2) + ' m' : fmt(calc.metersPerRow, 2) + ' m per row'));
+    if (calc.shortfalls.length) {
+      var sh = calc.shortfalls.map(function (p) {
+        return ko
+          ? p.letter + ' ' + fmt(p.shortM, 1) + ' m (' + fmt(p.shortG, 1) + ' g) 부족 — 100 g 볼 약 ' + p.extraSkeins + '개 추가'
+          : p.letter + ' short ' + fmt(p.shortM, 1) + ' m (' + fmt(p.shortG, 1) + ' g) — add about ' + p.extraSkeins + ' × 100 g skein';
+      }).join(' / ');
+      lines.push((ko ? '부족: ' : 'Shortfall: ') + sh);
+    }
+    return lines.join('\n');
+  }
+
+  /* ============================================================
+   * UI state refresh helpers
+   * ============================================================ */
+  function refreshModeUI() {
+    document.querySelectorAll('.mode-btn').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === state.mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mode-field').forEach(function (f) {
+      f.hidden = f.getAttribute('data-for') !== state.mode;
+    });
+    var hintEl = el('modeHint');
+    if (state.mode === 'fibonacci') { hintEl.hidden = false; hintEl.textContent = t('fibHint'); }
+    else if (state.mode === 'gradient') { hintEl.hidden = false; hintEl.textContent = t('gradHint'); }
+    else { hintEl.hidden = true; hintEl.textContent = ''; }
+  }
+  function refreshBasisUI() {
+    document.querySelectorAll('.basis-btn').forEach(function (b) {
+      var on = b.getAttribute('data-basis') === state.basis;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var label = el('sizeLabel');
+    var suffix = el('sizeSuffix');
+    var key = state.basis === 'cm' ? 'sizeLabelCm' : 'sizeLabelRows';
+    label.setAttribute('data-i18n', key);
+    label.textContent = t(key);
+    suffix.textContent = t(state.basis === 'cm' ? 'sizeUnitCm' : 'sizeUnitRows');
+  }
+  function refreshUnitUI() {
+    document.querySelectorAll('.unit-btn').forEach(function (b) {
+      var on = b.getAttribute('data-unit') === state.unit;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    refreshStockSuffixes();
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    refreshModeUI();
+    onFormChanged();
+  }
+
+  function onFormChanged() {
+    var res = calculate(readForm());
+    if (res.ok) {
+      renderPreview(res);
+      if (state.resultShown) renderResult(res);
+    } else {
+      renderPreview(null);
+      if (state.resultShown) {
+        state.resultShown = false;
+        el('resultCard').hidden = true;
+      }
+    }
+  }
+
+  /* ============================================================
+   * Presets
+   * ============================================================ */
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.colors = p.colors.map(function (c) { return { hex: c.hex, name: c.name || '', stock: String(c.stock), mpp: String(c.mpp) }; });
+    state.basis = p.basis;
+    state.unit = p.unit;
+    state.mode = p.mode;
+    el('stripeHeight').value = p.stripeHeight;
+    el('stitchGauge').value = p.stitchGauge;
+    el('rowGauge').value = p.rowGauge;
+    el('stitches').value = p.stitches;
+    el('sizeValue').value = p.sizeValue;
+    el('customPattern').value = '';
+    clearErrors();
+    renderColorRows();
+    refreshModeUI();
+    refreshBasisUI();
+    refreshUnitUI();
+    var res = calculate(readForm());
+    if (res.ok) {
+      renderPreview(res);
+      renderResult(res);
+    } else {
+      renderPreview(null);
+      state.resultShown = false;
+      el('resultCard').hidden = true;
+    }
+  }
+
+  /* ============================================================
+   * Language
+   * ============================================================ */
+  function setLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+    document.querySelectorAll('[data-i18n]').forEach(function (node) {
+      var key = node.getAttribute('data-i18n');
+      if (I18N[lang][key] !== undefined) node.textContent = I18N[lang][key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+      var key = node.getAttribute('data-i18n-placeholder');
+      if (I18N[lang][key] !== undefined) node.setAttribute('placeholder', I18N[lang][key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
+      var key = node.getAttribute('data-i18n-aria');
+      if (I18N[lang][key] !== undefined) node.setAttribute('aria-label', I18N[lang][key]);
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderColorRows();
+    refreshModeUI();
+    refreshBasisUI();
+    refreshUnitUI();
+    var cur = calculate(readForm());
+    if (cur.ok) {
+      renderPreview(cur);
+      if (state.resultShown) renderResult(cur);
+    } else {
+      renderPreview(null);
+    }
+    clearErrors();
+  }
+
+  /* ============================================================
+   * Event wiring
+   * ============================================================ */
+  var form = el('plannerForm');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+    var badHex = validateHexTexts();
+    if (badHex >= 0) {
+      showErrors([{ field: 'palette', code: 'hex', index: badHex }]);
+      state.resultShown = false;
+      el('resultCard').hidden = true;
+      return;
+    }
+    var res = calculate(readForm());
+    if (!res.ok) {
+      showErrors(res.errors);
+      state.resultShown = false;
+      el('resultCard').hidden = true;
+      var cur = calculate(Object.assign({}, readForm(), { colors: state.colors.map(function (c) { return Object.assign({}, c, { hex: c.hex }); }) }));
+      if (cur.ok) renderPreview(cur); else renderPreview(null);
+      return;
+    }
+    renderPreview(res);
+    renderResult(res);
+  });
+
+  form.addEventListener('input', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#colorRows')) return;
+    onFormChanged();
+  });
+
+  el('colorRows').addEventListener('input', function (e) {
+    var target = e.target;
+    var row = target.closest ? target.closest('.color-row') : null;
+    if (!row) return;
+    var i = Number(row.getAttribute('data-index'));
+    var c = state.colors[i];
+    if (!c) return;
+    if (target.classList.contains('color-pick')) {
+      c.hex = String(target.value).toLowerCase();
+      var hx = el('colorHex' + i);
+      if (hx) hx.value = String(target.value).toUpperCase();
+    } else if (target.classList.contains('hex-input')) {
+      var norm = normalizeHex(target.value);
+      if (norm) {
+        c.hex = norm;
+        var pick = el('colorPick' + i);
+        if (pick) pick.value = norm;
+      }
+    } else if (target.classList.contains('name-input')) {
+      c.name = target.value;
+    } else if (target.id && target.id.indexOf('stock') === 0) {
+      c.stock = target.value;
+    } else if (target.id && target.id.indexOf('mpp') === 0) {
+      c.mpp = target.value;
+    }
+    onFormChanged();
+  });
+
+  el('colorRows').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.remove-btn') : null;
+    if (!btn) return;
+    var row = btn.closest('.color-row');
+    var i = Number(row.getAttribute('data-index'));
+    if (state.colors.length <= 2) return;
+    state.colors.splice(i, 1);
+    renderColorRows();
+    onFormChanged();
+  });
+
+  el('addColorBtn').addEventListener('click', function () {
+    if (state.colors.length >= 5) return;
+    var palette = ['#3c6e9f', '#7a4b8f'];
+    var nextHex = palette[state.colors.length - 3] || '#3c6e9f';
+    state.colors.push({ hex: nextHex, name: '', stock: '', mpp: '200' });
+    renderColorRows();
+    onFormChanged();
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+  document.querySelectorAll('.basis-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.basis = b.getAttribute('data-basis');
+      refreshBasisUI();
+      onFormChanged();
+    });
+  });
+  document.querySelectorAll('.unit-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.unit = b.getAttribute('data-unit');
+      refreshUnitUI();
+      onFormChanged();
+    });
+  });
+  document.querySelectorAll('.preset-btn').forEach(function (b) {
+    b.addEventListener('click', function () { applyPreset(b.getAttribute('data-preset')); });
+  });
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  el('copyBtn').addEventListener('click', function () {
+    if (!state.lastResult) return;
+    var text = buildCopyText(state.lastResult);
+    var btn = el('copyBtn');
+    function done() {
+      btn.classList.add('is-copied');
+      btn.textContent = t('copyDone');
+      setTimeout(function () {
+        btn.classList.remove('is-copied');
+        btn.textContent = t('copyBtn');
+      }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ============================================================
+   * Init
+   * ============================================================ */
+  renderColorRows();
+  refreshModeUI();
+  refreshBasisUI();
+  refreshUnitUI();
+  setLang('en');
+})();
+</script>
+</body>
+</html>

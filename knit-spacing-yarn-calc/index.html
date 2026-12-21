@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knit Spacing &amp; Yarn Calculator — Even Increases/Decreases &amp; Yarn Estimate</title>
+<meta name="description" content="Free knitting calculators: spread increases or decreases evenly across a row (even when it does not divide evenly) and estimate how many balls of yarn you need, what they cost, and what is left over — plus a substitute yarn comparison.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/knit-spacing-yarn-calc/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/knit-spacing-yarn-calc/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/knit-spacing-yarn-calc/">
+<meta property="og:title" content="Knit Spacing &amp; Yarn Calculator — Even Increases/Decreases &amp; Yarn Estimate">
+<meta property="og:description" content="Free knitting calculators: spread increases or decreases evenly across a row (even when it does not divide evenly) and estimate how many balls of yarn you need, what they cost, and what is left over — plus a substitute yarn comparison.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knit Spacing & Yarn Calculator",
+  "url": "https://yeasolkim.github.io/knit-spacing-yarn-calc/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free knitting tools: evenly spaced increase/decrease calculator with a sum check, and a yarn estimate / substitute yarn calculator based on ball length, weight and price.",
+  "inLanguage": ["en", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Even increase/decrease spacing with symmetric intervals and sum check",
+    "Balls needed (rounded up), estimated cost, total length and weight, leftover",
+    "Substitute yarn comparison",
+    "EN / KR toggle, works offline in the browser"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --warn:#8a5a12;
+    --warn-bg:#fdf1df;
+    --bad:#93393a;
+    --bad-bg:#f8e7e7;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input,summary{font:inherit}
+  a{color:var(--accent-dark)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em;min-width:0}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 14px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  .tool{margin-top:22px}
+  .tool:first-of-type{margin-top:4px}
+  .tool-head{display:flex;align-items:flex-start;gap:10px;padding:0 2px 10px}
+  .tool-kicker{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;margin-top:2px;
+  }
+  .tool-title{margin:0;font-size:1.12rem;font-weight:800;line-height:1.25}
+  .tool-desc{margin:3px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+  .form-card{padding:14px 16px 16px}
+
+  .form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .form-title{margin:0;font-size:.95rem;font-weight:800}
+  .unit-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .unit-label{font-size:.78rem;color:var(--muted);font-weight:700}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin:0 0 10px;min-width:0}
+  .field-grid .field{margin:0}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+  .sub-label{display:block;font-weight:600;font-size:.72rem;color:var(--muted)}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .label-row .label{margin:0}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;min-width:0;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:48px;padding:0 6px 0 12px;font-size:1.08rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+
+  .op-row{margin:0 0 10px}
+  .op-row .label{margin-bottom:5px}
+  .op-group{display:flex;gap:8px}
+  .op-btn{
+    flex:1 1 0;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:46px;
+    font-weight:800;font-size:.86rem;color:var(--muted);cursor:pointer;padding:0 8px;white-space:nowrap;
+  }
+  .op-btn.is-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+
+  .hint{margin:2px 0 10px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:4px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+
+  .fieldset{border:1px dashed #d9c7b8;border-radius:14px;padding:10px 12px 12px;margin:4px 0 10px;background:#fbf8f4}
+  .fieldset legend{font-size:.8rem;font-weight:800;color:var(--ink);padding:0 6px}
+  .fieldset .field-desc{margin:0 0 8px;font-size:.74rem;color:var(--muted);line-height:1.4}
+
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .btn-copy{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;
+    font-weight:800;font-size:.8rem;color:var(--accent-dark);cursor:pointer;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:var(--accent)}
+  .btn-copy.is-copied{background:var(--sage-bg);border-color:#b7d7c3;color:var(--sage)}
+  .summary-line{margin:0 0 10px;font-size:.9rem;font-weight:700;line-height:1.4}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.1rem;color:var(--accent-dark)}
+  .stat-value-sm{font-size:.98rem;letter-spacing:-0.01em}
+  .nowrap{white-space:nowrap}
+  .stat-value-md{font-size:1.18rem}
+  .stat-sub{font-size:.74rem;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+  .unit-small{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .badge{display:inline-block;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .badge.match{background:var(--sage-bg);color:var(--sage)}
+  .badge.looser{background:var(--warn-bg);color:var(--warn)}
+
+  .chips-block{margin-top:10px}
+  .mini-title{margin:0 0 5px;font-size:.78rem;font-weight:800;color:var(--ink)}
+  .chips{
+    display:flex;flex-wrap:wrap;gap:5px;max-height:170px;overflow-y:auto;padding:8px;
+    border:1px solid var(--line);border-radius:12px;background:#fbf8f4;
+  }
+  .chip{
+    display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:8px;background:#f1e6dc;
+    font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .chip.alt{background:var(--accent-soft);color:var(--accent-dark)}
+  .chip-idx{font-size:.62rem;font-weight:700;color:var(--muted)}
+
+  .check-box{margin-top:10px;border:1px dashed #d9c7b8;border-radius:14px;padding:10px 12px;background:#fbf8f4}
+  .check-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .check-title{font-size:.82rem;font-weight:800}
+  .check-flag{font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:999px}
+  .check-flag.ok{background:var(--sage-bg);color:var(--sage)}
+  .check-flag.bad{background:var(--bad-bg);color:var(--bad)}
+  .check-row{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;padding:2px 0;border-bottom:1px solid #efe4d9}
+  .check-row span{color:var(--muted)}
+  .check-row b{font-variant-numeric:tabular-nums;text-align:right}
+  .check-eq{margin-top:6px;font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.4}
+
+  .order-block{margin-top:12px}
+  .steps{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:#fffdfb}
+  .steps li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f1e8df;font-size:.84rem}
+  .steps li:last-child{border-bottom:0}
+  .step-no{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:999px;background:#f3ece4;color:var(--muted);font-size:.7rem;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .step-txt{font-weight:700;line-height:1.35}
+
+  .note-fixed{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f6efe7;font-size:.76rem;color:#5b4d44;line-height:1.45}
+
+  .comp{margin-top:12px}
+  .comp-title{margin:0 0 6px;font-size:.84rem;font-weight:800}
+  .comp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .comp-table th,.comp-table td{padding:6px 4px;font-size:.78rem;text-align:right;border-bottom:1px solid #efe4d9;font-variant-numeric:tabular-nums;vertical-align:top}
+  .comp-table thead th{color:var(--muted);font-weight:800}
+  .comp-table th:first-child,.comp-table td:first-child{text-align:left;width:30%;font-weight:800;color:var(--muted)}
+  .comp-table td{font-weight:800}
+  .comp-diff{margin:8px 0 0;font-size:.84rem;font-weight:800;line-height:1.4}
+  .comp-diff.save{color:var(--sage)}
+  .comp-diff.more{color:var(--bad)}
+  .comp-diff.same{color:var(--muted)}
+
+  .notice-card{margin-top:24px;border-color:#efcfc4;background:linear-gradient(180deg,#fffaf7,#ffffff)}
+  .notice-badge{display:inline-block;font-size:.8rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;padding:4px 9px;margin-bottom:8px}
+  .notice-body{margin:0 0 10px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .notice-links{display:grid;gap:8px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:13px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;
+    padding:10px 14px;line-height:1.3;box-shadow:0 4px 12px rgba(176,73,47,.22);
+  }
+  .btn-primary:hover{background:var(--accent-dark)}
+  .notice-desc{margin:0 2px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .btn-secondary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;color:var(--accent-dark);font-weight:800;font-size:.86rem;
+    text-decoration:none;padding:8px 12px;line-height:1.3;
+  }
+  .btn-secondary:hover{border-color:var(--accent)}
+  .link-secondary{
+    display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:800;
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .divider{height:1px;background:var(--line);margin:4px 0}
+  .proto-note{margin:10px 0 0;font-size:.72rem;color:#94867b;line-height:1.45}
+
+  .faq{margin-top:20px;padding:0 2px}
+  .faq h2{font-size:1rem;margin:0 0 6px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:8px}
+  .faq summary{cursor:pointer;font-weight:800;font-size:.86rem;padding:8px 2px;min-height:44px;display:flex;align-items:center}
+  .faq details p{margin:0 2px 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:8px 16px 28px;font-size:.76rem;color:var(--muted)}
+  .footer-note{margin:0;border-top:1px solid var(--line);padding-top:10px}
+
+  @media (min-width:560px){
+    .stat-primary .stat-value{font-size:2.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Spacing &amp; Yarn Calc</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 data-i18n="h1">Even Spacing &amp; Yarn Calculator</h1>
+    <p class="lede" data-i18n="lede">Two free knitting calculators: spread increases or decreases evenly across a row, and estimate how many balls of yarn you need — and what a substitute yarn would cost.</p>
+  </div>
+
+  <!-- ================= A. Even increase / decrease spacing ================= -->
+  <section class="tool" id="toolA" aria-labelledby="titleA">
+    <div class="tool-head">
+      <span class="tool-kicker" aria-hidden="true">A</span>
+      <div>
+        <h2 class="tool-title" id="titleA" data-i18n="titleA">Even increase / decrease spacing</h2>
+        <p class="tool-desc" data-i18n="descA">Spread a number of increases or decreases evenly across your current stitches — even when it does not divide evenly.</p>
+      </div>
+    </div>
+
+    <form class="card form-card" id="spacingForm" novalidate>
+      <h3 class="form-title" data-i18n="formTitleA" style="margin-bottom:10px">Your row</h3>
+
+      <div class="field">
+        <label class="label" for="currentStitches">
+          <span data-i18n="currentStitchesLabel">Current stitch count</span>
+          <span class="sub-label" data-i18n="currentStitchesSub">before the row</span>
+        </label>
+        <div class="input-wrap" id="wrap-currentStitches">
+          <input id="currentStitches" name="currentStitches" type="text" inputmode="numeric" autocomplete="off" placeholder="100" aria-describedby="suffix-currentStitches err-currentStitches">
+          <span class="suffix" id="suffix-currentStitches" data-i18n="unitSts">sts</span>
+        </div>
+        <p class="error" id="err-currentStitches" hidden></p>
+      </div>
+
+      <div class="op-row">
+        <span class="label" id="opLabel" data-i18n="opLabel">Operation</span>
+        <div class="op-group" role="group" aria-labelledby="opLabel">
+          <button type="button" class="op-btn" data-op="inc" aria-pressed="false" data-i18n="opInc">Increase (+1)</button>
+          <button type="button" class="op-btn is-active" data-op="dec" aria-pressed="true" data-i18n="opDec">Decrease (−1)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="opCount">
+          <span data-i18n="opCountLabel">Number of increases / decreases</span>
+          <span class="sub-label" data-i18n="opCountSub">whole number</span>
+        </label>
+        <div class="input-wrap" id="wrap-opCount">
+          <input id="opCount" name="opCount" type="text" inputmode="numeric" autocomplete="off" placeholder="7" aria-describedby="suffix-opCount err-opCount">
+          <span class="suffix" id="suffix-opCount" data-i18n="unitTimes">times</span>
+        </div>
+        <p class="error" id="err-opCount" hidden></p>
+      </div>
+
+      <p class="hint" data-i18n="hintA">Increase = M1L (+1 stitch each). Decrease = k2tog (2 sts → 1 st, −1 each).</p>
+      <button type="submit" class="btn-calc" id="spacingCalcBtn" data-i18n="btnCalcA">Calculate spacing</button>
+      <p class="form-tip" data-i18n="formTipA">Try the gray example numbers (100 sts, 7 decreases).</p>
+    </form>
+
+    <section class="card result-card" id="spacingResult" aria-live="polite" aria-atomic="true" aria-labelledby="resTitleA" hidden>
+      <div class="result-head">
+        <h3 class="card-title" id="resTitleA" data-i18n="resTitleA">Spacing result</h3>
+        <button type="button" class="btn-copy" id="copySpacingBtn" data-i18n="copyBtn">Copy result</button>
+      </div>
+      <p class="summary-line" id="spacingSummary"></p>
+
+      <div class="stat-grid">
+        <div class="stat stat-primary">
+          <div class="stat-label" data-i18n="finalLabel">Final stitch count</div>
+          <div class="stat-value"><span id="finalStsValue">93</span> <span class="unit-small" id="finalStsUnit">sts</span></div>
+          <div class="stat-sub" id="finalStsSub">= 100 − 7 ✓</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="distLabel">Interval distribution</div>
+          <div class="stat-value stat-value-sm" id="distSummary">14 sts ×5 · 15 sts ×2</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="placeLabel">Placement</div>
+          <div class="stat-value stat-value-sm"><span class="badge match" id="symBadge">Symmetric</span></div>
+        </div>
+      </div>
+      <p class="stat-sub" id="symNote" style="margin-top:6px"></p>
+
+      <div class="chips-block">
+        <h4 class="mini-title" id="chipsTitle">Interval order (1 → 7)</h4>
+        <div class="chips" id="distChips" aria-labelledby="chipsTitle"></div>
+      </div>
+
+      <div class="check-box" id="spacingCheck">
+        <div class="check-head">
+          <span class="check-title" data-i18n="checkTitle">Sum check</span>
+          <span class="check-flag ok" id="checkBadge">✓ PASS</span>
+        </div>
+        <div class="check-row"><span data-i18n="checkStart">Start stitches</span><b id="checkStartValue">100 sts</b></div>
+        <div class="check-row"><span data-i18n="checkChange">Change</span><b id="checkChangeValue">−7 (7 decreases)</b></div>
+        <div class="check-row"><span data-i18n="checkFinal">Final stitches</span><b id="checkFinalValue">93 sts</b></div>
+        <div class="check-row"><span data-i18n="checkIntervalSum">Sum of intervals</span><b id="checkSumValue">100 sts</b></div>
+        <div class="check-eq" id="spacingEq1">100 − 7 = 93 ✓</div>
+        <div class="check-eq" id="spacingEq2">14 + 15 + 14 + 14 + 14 + 15 + 14 = 100 (= start stitches 100) ✓</div>
+      </div>
+
+      <div class="order-block">
+        <h4 class="mini-title" id="orderTitleA" data-i18n="orderTitleA">Work order (one row)</h4>
+        <ol class="steps" id="spacingSteps"></ol>
+      </div>
+
+      <p class="note-fixed" data-i18n="noteA">Spacing is calculated for a single row. Sleeve and raglan row-by-row shaping is in the full calculator.</p>
+    </section>
+  </section>
+
+  <!-- ================= B. Yarn estimate & substitute yarn ================= -->
+  <section class="tool" id="toolB" aria-labelledby="titleB">
+    <div class="tool-head">
+      <span class="tool-kicker" aria-hidden="true">B</span>
+      <div>
+        <h2 class="tool-title" id="titleB" data-i18n="titleB">Yarn estimate &amp; substitute yarn</h2>
+        <p class="tool-desc" data-i18n="descB">Enter the length your pattern needs and the ball specs of the yarn you want to use. Balls are rounded up; cost, weight and leftover are shown.</p>
+      </div>
+    </div>
+
+    <form class="card form-card" id="yarnForm" novalidate>
+      <h3 class="form-title" data-i18n="formTitleB" style="margin-bottom:10px">Yarn &amp; pattern numbers</h3>
+
+      <div class="field">
+        <div class="label-row">
+          <label class="label" for="needLen">
+            <span data-i18n="needLenLabel">Length needed by the pattern</span>
+            <span class="sub-label" data-i18n="needLenSub">total length written in the pattern</span>
+          </label>
+          <div class="seg" role="group" aria-label="Length unit">
+            <button type="button" class="seg-btn is-active" data-lenunit="m" aria-pressed="true" data-i18n-aria="unitMAria">m</button>
+            <button type="button" class="seg-btn" data-lenunit="yd" aria-pressed="false" data-i18n-aria="unitYdAria">yd</button>
+          </div>
+        </div>
+        <div class="input-wrap" id="wrap-needLen">
+          <input id="needLen" name="needLen" type="text" inputmode="decimal" autocomplete="off" placeholder="1100" aria-describedby="suffix-needLen err-needLen">
+          <span class="suffix" id="suffix-needLen">m</span>
+        </div>
+        <p class="error" id="err-needLen" hidden></p>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="label" for="ballLen">
+            <span data-i18n="ballLenLabel">Yarn length per ball</span>
+            <span class="sub-label" data-i18n="ballLenSub">metres per ball</span>
+          </label>
+          <div class="input-wrap" id="wrap-ballLen">
+            <input id="ballLen" name="ballLen" type="text" inputmode="decimal" autocomplete="off" placeholder="200" aria-describedby="suffix-ballLen err-ballLen">
+            <span class="suffix" id="suffix-ballLen">m</span>
+          </div>
+          <p class="error" id="err-ballLen" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="ballWeight">
+            <span data-i18n="ballWeightLabel">Yarn weight per ball</span>
+            <span class="sub-label" data-i18n="ballWeightSub">grams per ball</span>
+          </label>
+          <div class="input-wrap" id="wrap-ballWeight">
+            <input id="ballWeight" name="ballWeight" type="text" inputmode="decimal" autocomplete="off" placeholder="100" aria-describedby="suffix-ballWeight err-ballWeight">
+            <span class="suffix" id="suffix-ballWeight">g</span>
+          </div>
+          <p class="error" id="err-ballWeight" hidden></p>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px">
+        <div class="label-row">
+          <label class="label" for="ballPrice">
+            <span data-i18n="ballPriceLabel">Price per ball</span>
+            <span class="sub-label" data-i18n="ballPriceSub">one ball</span>
+          </label>
+          <div class="seg" role="group" aria-label="Currency">
+            <button type="button" class="seg-btn" data-cur="krw" aria-pressed="false" data-i18n-aria="curKrwAria">₩ KRW</button>
+            <button type="button" class="seg-btn is-active" data-cur="usd" aria-pressed="true" data-i18n-aria="curUsdAria">$ USD</button>
+          </div>
+        </div>
+        <div class="input-wrap" id="wrap-ballPrice">
+          <input id="ballPrice" name="ballPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="12" aria-describedby="suffix-ballPrice err-ballPrice">
+          <span class="suffix" id="suffix-ballPrice">$</span>
+        </div>
+        <p class="error" id="err-ballPrice" hidden></p>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend data-i18n="subLegend">Substitute yarn comparison (optional)</legend>
+        <p class="field-desc" data-i18n="subDesc">Fill all three fields to compare a substitute yarn. Leave them blank to skip.</p>
+        <div class="field" style="margin-bottom:10px">
+          <label class="label" for="subLen" data-i18n="subLenLabel">Substitute — length per ball (m)</label>
+          <div class="input-wrap" id="wrap-subLen">
+            <input id="subLen" name="subLen" type="text" inputmode="decimal" autocomplete="off" placeholder="150" aria-describedby="suffix-subLen err-subLen">
+            <span class="suffix" id="suffix-subLen">m</span>
+          </div>
+          <p class="error" id="err-subLen" hidden></p>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="label" for="subWeight" data-i18n="subWeightLabel">Substitute — weight per ball (g)</label>
+            <div class="input-wrap" id="wrap-subWeight">
+              <input id="subWeight" name="subWeight" type="text" inputmode="decimal" autocomplete="off" placeholder="50" aria-describedby="suffix-subWeight err-subWeight">
+              <span class="suffix" id="suffix-subWeight">g</span>
+            </div>
+            <p class="error" id="err-subWeight" hidden></p>
+          </div>
+          <div class="field">
+            <label class="label" for="subPrice" data-i18n="subPriceLabel">Substitute — price per ball</label>
+            <div class="input-wrap" id="wrap-subPrice">
+              <input id="subPrice" name="subPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="8" aria-describedby="suffix-subPrice err-subPrice">
+              <span class="suffix" id="suffix-subPrice">$</span>
+            </div>
+            <p class="error" id="err-subPrice" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="hint" data-i18n="hintB">m ↔ g is estimated from the ball spec you enter (ball length and weight).</p>
+      <button type="submit" class="btn-calc" id="yarnCalcBtn" data-i18n="btnCalcB">Calculate yarn</button>
+      <p class="form-tip" data-i18n="formTipB">Try the gray example numbers (1,100 m needed · 200 m / 100 g per ball).</p>
+    </form>
+
+    <section class="card result-card" id="yarnResult" aria-live="polite" aria-atomic="true" aria-labelledby="resTitleB" hidden>
+      <div class="result-head">
+        <h3 class="card-title" id="resTitleB" data-i18n="resTitleB">Yarn result</h3>
+        <button type="button" class="btn-copy" id="copyYarnBtn" data-i18n="copyBtn">Copy result</button>
+      </div>
+      <p class="summary-line" id="yarnSummary"></p>
+
+      <div class="stat-grid">
+        <div class="stat stat-primary">
+          <div class="stat-label" data-i18n="ballsLabel">Balls to buy (rounded up)</div>
+          <div class="stat-value"><span id="ballsValue">6</span> <span class="unit-small" id="ballsUnit">balls</span></div>
+          <div class="stat-sub" id="ballsSub"></div>
+        </div>
+        <div class="stat stat-primary">
+          <div class="stat-label" data-i18n="totalCostLabel">Estimated cost</div>
+          <div class="stat-value" id="totalCostValue">$72.00</div>
+          <div class="stat-sub" id="totalCostSub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="neededWeightLabel">Estimated weight needed</div>
+          <div class="stat-value stat-value-md" id="neededWeightValue">550 g</div>
+          <div class="stat-sub" data-i18n="neededWeightSub">from ball spec</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="purchasedLenLabel">Total length you'll buy</div>
+          <div class="stat-value stat-value-md" id="purchasedLenValue">1,200 m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="purchasedWeightLabel">Total weight you'll buy</div>
+          <div class="stat-value stat-value-md" id="purchasedWeightValue">600 g</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="leftoverLabel">Left over</div>
+          <div class="stat-value stat-value-md" id="leftoverValue">100 m · 50 g</div>
+          <div class="stat-sub" data-i18n="leftoverSub">length · weight</div>
+        </div>
+      </div>
+
+      <p class="note-fixed" id="yarnSpecNote"></p>
+
+      <div class="comp" id="comparisonBlock" hidden>
+        <h4 class="comp-title" data-i18n="compTitle">Comparison with substitute yarn</h4>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col" data-i18n="compColMain">Current yarn</th>
+              <th scope="col" data-i18n="compColSub">Substitute</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="compBalls">Balls</th>
+              <td id="compBallsMain">6</td>
+              <td id="compBallsSub">8</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compCost">Cost</th>
+              <td id="compCostMain">$72.00</td>
+              <td id="compCostSub">$64.00</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compLeftover">Leftover</th>
+              <td id="compLeftMain">100 m · 50 g</td>
+              <td id="compLeftSub">100 m · 33.3 g</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="comp-diff" id="compDiff"></p>
+      </div>
+
+      <p class="note-fixed" data-i18n="noteB">Estimate only. Check your gauge and allow extra for swatching and finishing.</p>
+    </section>
+  </section>
+
+  <!-- ================= Creator's own products notice ================= -->
+  <section class="card notice-card" aria-labelledby="noticeBadge">
+    <div class="notice-badge" id="noticeBadge" data-i18n="noticeBadge">[Creator's own products]</div>
+    <p class="notice-body" data-i18n="noticeBody">This free tool is made by the maker behind Knitting in the Sauna. The links below go to the maker's own paid and free products.</p>
+    <div class="notice-links">
+      <!-- Deployed on GitHub Pages: https://yeasolkim.github.io/knit-spacing-yarn-calc/ · CTA links go to Gumroad listings with UTM -->
+      <a class="btn-primary" id="linkCalc" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=knit_spacing_yarn_calc&amp;utm_content=calculator" target="_blank" rel="noopener" data-i18n="noticeCalc">Gauge &amp; Size Calculator — $9</a>
+      <p class="notice-desc" data-i18n="noticeCalcDesc">Gauge converter, stitch &amp; row calculator, yarn estimator, sleeve &amp; raglan shaping, 6-tab workbook (EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=knit_spacing_yarn_calc&amp;utm_content=bundle" target="_blank" rel="noopener" data-i18n="noticeBundle">Planner + Calculator bundle — $17 (save $4)</a>
+      <div class="divider"></div>
+      <a class="link-secondary" id="linkTool1" href="https://yeasolkim.github.io/gauge-converter/" target="_blank" rel="noopener" data-i18n="noticeTool1">Free web tool #1: Gauge &amp; Size Converter →</a>
+      <p class="notice-desc" data-i18n="noticeTool1Note">Free — compare pattern gauge with yours and find your pattern size.</p>
+      <a class="link-secondary" id="linkTool3" href="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/" target="_blank" rel="noopener" data-i18n="noticeTool3">Free web tool #3: Needle Size &amp; Yarn Ply Helper →</a>
+      <p class="notice-desc" data-i18n="noticeTool3Note">Free — needle &amp; hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.</p>
+      <a class="link-secondary" id="linkTool4" href="https://yeasolkim.github.io/knit-stripe-color-planner/" target="_blank" rel="noopener" data-i18n="noticeTool4">Free web tool #4: Stripe &amp; Colorwork Planner →</a>
+      <p class="notice-desc" data-i18n="noticeTool4Note">Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.</p>
+    </div>
+    <p class="proto-note" data-i18n="protoNote">Free web tool #2 · Links go to the maker's own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">How are increases and decreases spaced evenly?</summary>
+      <p data-i18n="faq1a">The calculator divides the current stitches into equal sections and puts any remainder at the front and back so both ends match. For example, 100 sts with 7 decreases gives 14, 15, 14, 14, 14, 15, 14 sts between k2tog decreases.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">Why is there a maximum number of decreases?</summary>
+      <p data-i18n="faq2a">Each decrease here is one k2tog (2 stitches become 1). That uses 2 stitches, so you can decrease at most half of your current stitches in one row. Increases add 1 stitch each and can be done at most once per stitch.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">How are balls rounded and leftover shown?</summary>
+      <p data-i18n="faq3a">Balls are always rounded up to the next whole ball. Total cost = balls × price per ball; leftover length is purchased length minus the length needed, and leftover weight is converted using your ball spec.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">Is the m ↔ g conversion exact?</summary>
+      <p data-i18n="faq4a">No — it is an estimate based on the ball length and weight you enter. Fibre, gauge, washing and blocking can change the real weight. Use it as a shopping guide.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq5q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq5a">No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-note" data-i18n="footerNote">All calculations run in your browser. No inputs are sent or stored.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var YD_M = 0.9144; /* 1 yard = 0.9144 m */
+  var MAX_STITCHES = 10000;
+  var MAX_OPS = 2000;
+  var MAX_VALUE = 10000000;
+
+  var I18N = {
+    en: {
+      metaTitle: 'Knit Spacing & Yarn Calculator — Even Increases/Decreases & Yarn Estimate',
+      metaDesc: 'Free knitting calculators: spread increases or decreases evenly across a row (even when it does not divide evenly) and estimate how many balls of yarn you need, what they cost, and what is left over — plus a substitute yarn comparison.',
+      brand: '🧶 Spacing & Yarn Calc',
+      h1: 'Even Spacing & Yarn Calculator',
+      lede: 'Two free knitting calculators: spread increases or decreases evenly across a row, and estimate how many balls of yarn you need — and what a substitute yarn would cost.',
+
+      titleA: 'Even increase / decrease spacing',
+      descA: 'Spread a number of increases or decreases evenly across your current stitches — even when it does not divide evenly.',
+      formTitleA: 'Your row',
+      currentStitchesLabel: 'Current stitch count',
+      currentStitchesSub: 'before the row',
+      opLabel: 'Operation',
+      opInc: 'Increase (+1)',
+      opDec: 'Decrease (−1)',
+      opCountLabel: 'Number of increases / decreases',
+      opCountSub: 'whole number',
+      hintA: 'Increase = M1L (+1 stitch each). Decrease = k2tog (2 sts → 1 st, −1 each).',
+      unitSts: 'sts',
+      unitTimes: 'times',
+      btnCalcA: 'Calculate spacing',
+      formTipA: 'Try the gray example numbers (100 sts, 7 decreases).',
+
+      errRequired: 'Please enter a number.',
+      errNotNumber: 'Numbers only, e.g. 20 or 18.5.',
+      errPositive: 'Must be greater than 0.',
+      errPositiveInt: 'Must be a whole number of 1 or more.',
+      errWhole: 'Use a whole number, e.g. 100.',
+      errTooLarge: 'That number is too large (max {max}).',
+      errTooManyDec: 'Too many decreases. With k2tog (2 sts → 1), {n} sts allow at most {max} decreases.',
+      errTooManyInc: 'Too many increases. With {n} sts you can increase at most {n} times (one per stitch).',
+      errTooFewDec: 'Too few stitches to decrease — k2tog needs at least 2 stitches.',
+
+      resTitleA: 'Spacing result',
+      copyBtn: 'Copy result',
+      copied: '✓ Copied!',
+      copyFailed: 'Copy failed',
+      finalLabel: 'Final stitch count',
+      finalSubInc: '= {n} + {k} ✓',
+      finalSubDec: '= {n} − {k} ✓',
+      distLabel: 'Interval distribution',
+      distSummary: '{size} sts ×{count}',
+      distSummaryOne: '{size} st ×{count}',
+      placeLabel: 'Placement',
+      symBadge: 'Symmetric',
+      nearSymBadge: 'Centre-adjusted',
+      symNote: 'Extra stitches are split evenly between the front and back.',
+      nearSymNote: 'With an odd remainder and an even number of sections, one extra stitch sits at the centre.',
+      chipsTitle: 'Interval order (1 → {k}) — stitches per section',
+      checkTitle: 'Sum check',
+      checkStart: 'Start stitches',
+      checkChange: 'Change',
+      checkFinal: 'Final stitches',
+      checkIntervalSum: 'Sum of intervals',
+      changeInc: '+{k} ({k} increases)',
+      changeDec: '−{k} ({k} decreases)',
+      checkPass: '✓ PASS',
+      checkFail: '✗ FAIL',
+      eqInc: '{n} + {k} = {f}',
+      eqDec: '{n} − {k} = {f}',
+      eqSumLine: 'Interval sum: {list} = {sum} (= start stitches {n})',
+      intervalsMany: '{k} intervals',
+      orderTitleA: 'Work order (one row)',
+      stepInc: 'Knit {l}, then M1L (+1)',
+      stepDec: 'Knit {p}, then k2tog (−1)',
+      stepDecNoPlain: 'k2tog (−1)',
+      noteA: 'Spacing is calculated for a single row. Sleeve and raglan row-by-row shaping is in the full calculator.',
+      summaryInc: 'Increase {k}× across {n} sts — final {f} sts',
+      summaryDec: 'Decrease {k}× across {n} sts — final {f} sts',
+
+      titleB: 'Yarn estimate & substitute yarn',
+      descB: 'Enter the length your pattern needs and the ball specs of the yarn you want to use. Balls are rounded up; cost, weight and leftover are shown.',
+      formTitleB: 'Yarn & pattern numbers',
+      needLenLabel: 'Length needed by the pattern',
+      needLenSub: 'total length written in the pattern',
+      unitMAria: 'Metres',
+      unitYdAria: 'Yards',
+      ballLenLabel: 'Yarn length per ball',
+      ballLenSub: 'metres per ball',
+      ballWeightLabel: 'Yarn weight per ball',
+      ballWeightSub: 'grams per ball',
+      ballPriceLabel: 'Price per ball',
+      ballPriceSub: 'one ball',
+      curKrwAria: 'Korean won (KRW)',
+      curUsdAria: 'US dollar (USD)',
+      subLegend: 'Substitute yarn comparison (optional)',
+      subDesc: 'Fill all three fields to compare a substitute yarn. Leave them blank to skip.',
+      subLenLabel: 'Substitute — length per ball (m)',
+      subWeightLabel: 'Substitute — weight per ball (g)',
+      subPriceLabel: 'Substitute — price per ball',
+      hintB: 'm ↔ g is estimated from the ball spec you enter (ball length and weight).',
+      btnCalcB: 'Calculate yarn',
+      formTipB: 'Try the gray example numbers (1,100 m needed · 200 m / 100 g per ball).',
+
+      resTitleB: 'Yarn result',
+      ballsLabel: 'Balls to buy (rounded up)',
+      ballsUnit: 'balls',
+      ballsSub: '{need} ÷ {ball} = {ratio} → round up to {balls}',
+      totalCostLabel: 'Estimated cost',
+      totalCostSub: '{price} × {balls}',
+      neededWeightLabel: 'Estimated weight needed',
+      neededWeightSub: 'from ball spec',
+      purchasedLenLabel: "Total length you'll buy",
+      purchasedWeightLabel: "Total weight you'll buy",
+      leftoverLabel: 'Left over',
+      leftoverSub: 'length · weight',
+      summaryYarn: '{need} needed → {balls} balls at {ball}/ball',
+      noteSpec: 'm ↔ g conversion is based on your ball spec: {len} = {g} ({mpg} m per 1 g). Actual weight can vary with fibre, gauge and blocking.',
+      compTitle: 'Comparison with substitute yarn',
+      compColMain: 'Current yarn',
+      compColSub: 'Substitute',
+      compBalls: 'Balls',
+      compCost: 'Cost',
+      compLeftover: 'Leftover',
+      compSave: 'Save {amount} ({pct}%) vs. current yarn',
+      compMore: 'Costs {amount} more ({pct}%) than current yarn',
+      compSame: 'Same total cost as current yarn',
+      noteB: 'Estimate only. Check your gauge and allow extra for swatching and finishing.',
+
+      noticeBadge: "[Creator's own products]",
+      noticeBody: "This free tool is made by the maker behind Knitting in the Sauna. The links below go to the maker's own paid and free products.",
+      noticeCalc: 'Gauge & Size Calculator — $9',
+      noticeCalcDesc: 'Gauge converter, stitch & row calculator, yarn estimator, sleeve & raglan shaping, 6-tab workbook (EN & KR).',
+      noticeBundle: 'Planner + Calculator bundle — $17 (save $4)',
+      noticeTool1: 'Free web tool #1: Gauge & Size Converter →',
+      noticeTool1Note: 'Free — compare pattern gauge with yours and find your pattern size.',
+      noticeTool3: 'Free web tool #3: Needle Size & Yarn Ply Helper →',
+      noticeTool3Note: 'Free — needle & hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.',
+      noticeTool4: 'Free web tool #4: Stripe & Colorwork Planner →',
+      noticeTool4Note: 'Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.',
+      protoNote: 'Free web tool #2 · Links go to the maker\'s own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.',
+
+      faqTitle: 'FAQ',
+      faq1q: 'How are increases and decreases spaced evenly?',
+      faq1a: 'The calculator divides the current stitches into equal sections and puts any remainder at the front and back so both ends match. For example, 100 sts with 7 decreases gives 14, 15, 14, 14, 14, 15, 14 sts between k2tog decreases.',
+      faq2q: 'Why is there a maximum number of decreases?',
+      faq2a: 'Each decrease here is one k2tog (2 stitches become 1). That uses 2 stitches, so you can decrease at most half of your current stitches in one row. Increases add 1 stitch each and can be done at most once per stitch.',
+      faq3q: 'How are balls rounded and leftover shown?',
+      faq3a: 'Balls are always rounded up to the next whole ball. Total cost = balls × price per ball; leftover length is purchased length minus the length needed, and leftover weight is converted using your ball spec.',
+      faq4q: 'Is the m ↔ g conversion exact?',
+      faq4a: 'No — it is an estimate based on the ball length and weight you enter. Fibre, gauge, washing and blocking can change the real weight. Use it as a shopping guide.',
+      faq5q: 'Is my input sent anywhere?',
+      faq5a: 'No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.',
+      footerNote: 'All calculations run in your browser. No inputs are sent or stored.'
+    },
+    ko: {
+      metaTitle: '뜨개 균등 배분·실 소요량 계산기 — 늘림·줄임 간격과 대체 실 볼 수',
+      metaDesc: '무료 뜨개 계산기 2종: 한 단에서 늘림·줄임을 고르게 배분하고, 도안에 필요한 실 볼 수(올림)·예상 총액·남는 양과 대체 실 비용을 계산해요.',
+      brand: '🧶 균등 배분·실 소요량',
+      h1: '뜨개 균등 배분·실 소요량 계산기',
+      lede: '한 단 안에서 늘림·줄임을 고르게 배분하고, 필요한 실 볼 수와 대체 실 비용을 계산해 보세요. 브라우저에서 바로 계산돼요.',
+
+      titleA: '늘림·줄임 균등 배분',
+      descA: '현재 코수에 늘림·줄임 횟수를 고르게 배분해요. 나눠떨어지지 않아도 앞뒤 대칭으로 배치합니다.',
+      formTitleA: '이번 단 입력',
+      currentStitchesLabel: '현재 코수',
+      currentStitchesSub: '이번 단 시작 전',
+      opLabel: '종류',
+      opInc: '늘림 (+1)',
+      opDec: '줄임 (−1)',
+      opCountLabel: '늘림·줄임 횟수',
+      opCountSub: '정수',
+      hintA: '늘림 1회 = M1L (1코 추가, +1). 줄임 1회 = k2tog (2코 → 1코, −1).',
+      unitSts: '코',
+      unitTimes: '회',
+      btnCalcA: '균등 배분 계산',
+      formTipA: '회색 예시 값(100코, 줄임 7회)을 넣어 보세요.',
+
+      errRequired: '숫자를 입력해 주세요.',
+      errNotNumber: '숫자만 입력해 주세요 (예: 20, 18.5).',
+      errPositive: '0보다 커야 합니다.',
+      errPositiveInt: '1 이상의 정수를 입력해 주세요.',
+      errWhole: '정수만 입력해 주세요 (예: 100).',
+      errTooLarge: '숫자가 너무 큽니다 (최대 {max}).',
+      errTooManyDec: '줄임이 너무 많아요. k2tog(2코→1코) 기준 {n}코에서는 최대 {max}회까지 가능합니다.',
+      errTooManyInc: '늘림이 너무 많아요. {n}코에서는 최대 {n}회(코마다 1회)까지 가능합니다.',
+      errTooFewDec: '줄임할 코가 부족해요 — k2tog는 최소 2코가 필요합니다.',
+
+      resTitleA: '균등 배분 결과',
+      copyBtn: '결과 복사',
+      copied: '✓ 복사됨!',
+      copyFailed: '복사 실패',
+      finalLabel: '최종 코수',
+      finalSubInc: '= {n} + {k} ✓',
+      finalSubDec: '= {n} − {k} ✓',
+      distLabel: '간격 분포',
+      distSummary: '{size}코 ×{count}',
+      distSummaryOne: '{size}코 ×{count}',
+      placeLabel: '배치',
+      symBadge: '대칭 배분',
+      nearSymBadge: '중앙 보정',
+      symNote: '여분 코는 앞뒤에 고르게 나눠 배치했어요.',
+      nearSymNote: '짝수 구간에 홀수 여분이 남아 가운데 한 곳에 +1을 두었어요.',
+      chipsTitle: '간격 순서 (1 → {k}) — 구간별 코수',
+      checkTitle: '합계 검산',
+      checkStart: '시작 코수',
+      checkChange: '변화',
+      checkFinal: '최종 코수',
+      checkIntervalSum: '간격 합계',
+      changeInc: '+{k} ({k}회 늘림)',
+      changeDec: '−{k} ({k}회 줄임)',
+      checkPass: '✓ 통과',
+      checkFail: '✗ 불일치',
+      eqInc: '{n} + {k} = {f}',
+      eqDec: '{n} − {k} = {f}',
+      eqSumLine: '간격 합계: {list} = {sum} (= 시작 코수 {n})',
+      intervalsMany: '간격 {k}개',
+      orderTitleA: '실행 순서 (한 단)',
+      stepInc: '{l}코 뜨고 M1L (+1코)',
+      stepDec: '{p}코 뜨고 k2tog (−1코)',
+      stepDecNoPlain: 'k2tog로 바로 줄임 (−1코)',
+      noteA: '한 단 안에서의 배치예요. 소매·래글런 행별 줄임 스케줄은 전체 계산기에서 다뤄요.',
+      summaryInc: '{n}코에서 늘림 {k}회 — 최종 {f}코',
+      summaryDec: '{n}코에서 줄임 {k}회 — 최종 {f}코',
+
+      titleB: '실 소요량·대체 실 환산',
+      descB: '도안에 필요한 길이와 사용할 실의 볼 스펙을 넣으면 필요 볼 수(올림), 예상 총액, 구매 길이·무게, 남는 양을 계산해요.',
+      formTitleB: '실·도안 입력',
+      needLenLabel: '도안 필요 길이',
+      needLenSub: '도안에 적힌 총 길이',
+      unitMAria: '미터',
+      unitYdAria: '야드',
+      ballLenLabel: '볼당 길이',
+      ballLenSub: '볼당 미터',
+      ballWeightLabel: '볼당 무게',
+      ballWeightSub: '볼당 그램',
+      ballPriceLabel: '볼당 가격',
+      ballPriceSub: '한 볼 기준',
+      curKrwAria: '한국 원 (KRW)',
+      curUsdAria: '미국 달러 (USD)',
+      subLegend: '대체 실 비교 (선택)',
+      subDesc: '대체 실을 비교하려면 세 칸을 모두 채우세요. 비교하지 않으려면 비워 두세요.',
+      subLenLabel: '대체 실 — 볼당 길이 (m)',
+      subWeightLabel: '대체 실 — 볼당 무게 (g)',
+      subPriceLabel: '대체 실 — 볼당 가격',
+      hintB: 'm↔g 환산은 입력한 볼 스펙(볼당 길이·무게) 기준으로 추정합니다.',
+      btnCalcB: '실 소요량 계산',
+      formTipB: '회색 예시 값(필요 1,100 m · 볼당 200 m / 100 g)을 넣어 보세요.',
+
+      resTitleB: '실 소요량 결과',
+      ballsLabel: '필요 볼 수 (올림)',
+      ballsUnit: '볼',
+      ballsSub: '{need} ÷ {ball} = {ratio} → 올림 {balls}',
+      totalCostLabel: '예상 총액',
+      totalCostSub: '{price} × {balls}',
+      neededWeightLabel: '필요 예상 무게',
+      neededWeightSub: '볼 스펙 기준',
+      purchasedLenLabel: '총 구매 길이',
+      purchasedWeightLabel: '총 구매 무게',
+      leftoverLabel: '남는 양',
+      leftoverSub: '길이 · 무게',
+      summaryYarn: '{need} 필요 → {ball}/볼 기준 {balls}볼',
+      noteSpec: 'm↔g 환산은 입력한 볼 스펙({len} = {g}, 1 g당 {mpg} m) 기준 추정이에요. 실제 굵기·게이지·블로킹에 따라 달라질 수 있습니다.',
+      compTitle: '대체 실 비교',
+      compColMain: '사용할 실',
+      compColSub: '대체 실',
+      compBalls: '볼 수',
+      compCost: '총액',
+      compLeftover: '남는 양',
+      compSave: '사용할 실보다 {amount} 절약 ({pct}%)',
+      compMore: '사용할 실보다 {amount} 더 비쌈 ({pct}%)',
+      compSame: '사용할 실과 총액 같음',
+      noteB: '추정치예요. 게이지를 확인하고 스와치·마무리용 여유를 두세요.',
+
+      noticeBadge: '[본인 제작 상품 안내]',
+      noticeBody: '이 무료 도구는 니팅인더사우나(뜨개 도안·디지털 상품)를 운영하는 제작자가 직접 만들었어요. 아래 링크는 같은 제작자의 유료·무료 상품입니다.',
+      noticeCalc: '게이지·사이즈 계산기 — $9',
+      noticeCalcDesc: '게이지 변환, 콧수·단수 계산, 대체 실 볼 수, 소매·래글런 줄임, 6탭 통합 시트(한·영).',
+      noticeBundle: '플래너+계산기 번들 — $17 (개별 $21 → $4 절약)',
+      noticeTool1: '무료 웹툴 1탄: 뜨개 게이지·사이즈 환산기 →',
+      noticeTool1Note: '무료 — 도안 게이지와 내 게이지를 비교해 도안 사이즈를 찾아요.',
+      noticeTool3: '무료 웹툴 3탄: 바늘 호수·합사 계산기 →',
+      noticeTool3Note: '무료 — 바늘·코바늘 호수 변환(mm·US·UK·JP 号), 합사 실 굵기 계산, 한·영·일 뜨개 약어 검색.',
+      noticeTool4: '무료 웹툴 4탄: 스트라이프·배색 플래너 →',
+      noticeTool4Note: '무료 — 2~5색 스트라이프를 미리 보고 색상별 필요 단수·미터·그램을 계산해요.',
+      protoNote: '무료 웹툴 2탄 · 링크는 제작자의 Gumroad 상품으로 연결돼요 · 모든 계산은 서버·로그인·쿠키 없이 브라우저 안에서 실행됩니다.',
+
+      faqTitle: '자주 묻는 질문',
+      faq1q: '늘림·줄임은 어떻게 균등하게 배치되나요?',
+      faq1a: '현재 코수를 같은 크기의 구간으로 나누고, 남는 코는 앞뒤에 대칭으로 배치해요. 예를 들어 100코에서 줄임 7회는 14, 15, 14, 14, 14, 15, 14코 간격이 됩니다.',
+      faq2q: '줄임 횟수에 최대가 있는 이유는 뭐예요?',
+      faq2a: '줄임 1회는 k2tog(2코를 1코로) 기준이라 2코가 필요해요. 그래서 한 단에서는 현재 코수의 절반까지만 줄일 수 있어요. 늘림은 1회에 1코가 늘고 코마다 최대 1회까지 가능합니다.',
+      faq3q: '볼 수는 어떻게 올림하나요? 남는 양은요?',
+      faq3a: '필요 볼 수는 항상 다음 정수 볼로 올림해요. 예상 총액 = 볼 수 × 볼당 가격이고, 남는 길이는 구매 길이 − 필요 길이, 남는 무게는 볼 스펙으로 환산합니다.',
+      faq4q: 'm↔g 환산은 정확한가요?',
+      faq4a: '아니요. 입력하신 볼당 길이·무게를 기준으로 한 추정치예요. 실의 성분·게이지·세탁·블로킹에 따라 실제 무게가 달라질 수 있으니 구매 참고용으로만 써 주세요.',
+      faq5q: '입력한 값이 어디로 전송되나요?',
+      faq5a: '아니요. 모든 계산은 브라우저 안에서만 실행돼요. 서버·로그인·쿠키·추적이 없습니다.',
+      footerNote: '모든 계산은 브라우저 안에서만 실행되며, 입력값은 전송·저장되지 않습니다.'
+    }
+  };
+
+  var state = {
+    lang: 'en',
+    currency: 'usd',
+    currencyTouched: false,
+    needUnit: 'm',
+    spacingOp: 'dec',
+    hasSpacing: false,
+    hasYarn: false,
+    spacingResult: null,
+    yarnResult: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function t(key) {
+    var table = I18N[state.lang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (I18N.en[key] || key);
+  }
+  function fill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m;
+    });
+  }
+  function roundTo(value, d) {
+    var f = Math.pow(10, d);
+    var r = Math.round(Math.abs(value) * f + 1e-9) / f;
+    return value < 0 ? -r : r;
+  }
+  function clean(v) { return roundTo(v, 6); }
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtDecimal(v) {
+    var r = roundTo(v, 1);
+    if (r === 0) r = 0;
+    if (Math.abs(r - Math.round(r)) < 1e-9) return fmtInt(Math.round(r));
+    return r.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  function fmtRatio(v) {
+    var r = roundTo(v, 2);
+    if (Math.abs(r - Math.round(r)) < 1e-9) return fmtInt(Math.round(r));
+    return String(r);
+  }
+  function fmtMoney(v, cur) {
+    if (cur === 'krw') {
+      var tpl = state.lang === 'ko' ? '{n}원' : '₩{n}';
+      return fill(tpl, { n: fmtInt(Math.round(v)) });
+    }
+    return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtLen(m, unit) {
+    var v = unit === 'yd' ? m / YD_M : m;
+    return fmtDecimal(v) + ' ' + unit;
+  }
+  function fmtG(g) { return fmtDecimal(g) + ' g'; }
+  function trimNum(v) {
+    var r = roundTo(v, 2);
+    return String(r);
+  }
+
+  /* ================= Pure calculation: spacing ================= */
+
+  /* Split N stitches into K intervals summing to N.
+     Remainder is spread symmetrically from both ends (boundaries are rounded
+     half-up from the left, then mirrored); for an even K the centre boundary
+     takes the half-up value. All intervals are floor(N/K) or +1. */
+  function buildIntervals(N, K) {
+    var q = Math.floor(N / K);
+    var r = N % K;
+    var segs = [];
+    var i, j;
+    if (r === 0) {
+      for (i = 0; i < K; i++) segs.push(q);
+      return segs;
+    }
+    var B = new Array(K + 1);
+    B[0] = 0;
+    B[K] = N;
+    for (i = 1; i < K; i++) {
+      if (i * 2 < K) B[i] = Math.floor(i * N / K + 0.5);
+      else if (i * 2 > K) B[i] = N - B[K - i];
+    }
+    if (K % 2 === 0) B[K / 2] = Math.floor(N / 2 + 0.5);
+    for (j = 0; j < K; j++) segs.push(B[j + 1] - B[j]);
+    return segs;
+  }
+
+  function computeSpacing(N, K, op) {
+    if (op === 'dec') {
+      var maxDec = Math.floor(N / 2);
+      if (maxDec < 1) return { ok: false, error: 'errTooFewDec' };
+      if (K > maxDec) return { ok: false, error: 'errTooManyDec', max: maxDec };
+    } else {
+      if (K > N) return { ok: false, error: 'errTooManyInc' };
+    }
+    var segs = buildIntervals(N, K);
+    var sum = 0;
+    var minSeg = Infinity;
+    var i;
+    for (i = 0; i < segs.length; i++) { sum += segs[i]; if (segs[i] < minSeg) minSeg = segs[i]; }
+    var finalSts = op === 'dec' ? N - K : N + K;
+    var symmetric = true;
+    for (i = 0; i < Math.floor(K / 2); i++) {
+      if (segs[i] !== segs[K - 1 - i]) { symmetric = false; break; }
+    }
+    var steps = [];
+    for (i = 0; i < K; i++) {
+      steps.push({ i: i + 1, interval: segs[i], plain: op === 'dec' ? segs[i] - 2 : segs[i], op: op });
+    }
+    var distMap = {};
+    for (i = 0; i < segs.length; i++) distMap[segs[i]] = (distMap[segs[i]] || 0) + 1;
+    var dist = Object.keys(distMap).map(Number).sort(function (a, b) { return b - a; }).map(function (size) {
+      return { size: size, count: distMap[size] };
+    });
+    var produced = 0;
+    for (i = 0; i < segs.length; i++) produced += (op === 'dec' ? segs[i] - 1 : segs[i] + 1);
+    var checksumOk = (segs.length === K) && (sum === N) && (produced === finalSts) && (op === 'inc' || minSeg >= 2) && finalSts > 0;
+    return {
+      ok: true, op: op, N: N, K: K, finalSts: finalSts, intervals: segs, sum: sum, minSeg: minSeg,
+      symmetric: symmetric, dist: dist, steps: steps, produced: produced, checksumOk: checksumOk
+    };
+  }
+
+  /* ================= Pure calculation: yarn ================= */
+
+  function computeYarn(inp) {
+    var needM = inp.needUnit === 'yd' ? inp.need * YD_M : inp.need;
+    function calc(ballLen, ballWeight, ballPrice) {
+      var balls = Math.ceil(needM / ballLen - 1e-9);
+      if (balls < 1) balls = 1;
+      var purchasedM = balls * ballLen;
+      var purchasedG = balls * ballWeight;
+      var leftoverM = Math.max(0, clean(purchasedM - needM));
+      var mPerG = ballLen / ballWeight;
+      return {
+        balls: balls,
+        total: balls * ballPrice,
+        purchasedM: purchasedM,
+        purchasedG: purchasedG,
+        leftoverM: leftoverM,
+        leftoverG: leftoverM / mPerG,
+        neededG: needM / mPerG
+      };
+    }
+    var main = calc(inp.ballLen, inp.ballWeight, inp.ballPrice);
+    var out = {
+      ok: true,
+      need: inp.need,
+      needUnit: inp.needUnit,
+      needM: needM,
+      currency: inp.currency,
+      ballLen: inp.ballLen,
+      ballWeight: inp.ballWeight,
+      ballPrice: inp.ballPrice,
+      balls: main.balls,
+      total: main.total,
+      purchasedM: main.purchasedM,
+      purchasedG: main.purchasedG,
+      leftoverM: main.leftoverM,
+      leftoverG: main.leftoverG,
+      neededG: main.neededG,
+      mPerG: inp.ballLen / inp.ballWeight
+    };
+    if (inp.sub) {
+      var s = calc(inp.sub.ballLen, inp.sub.ballWeight, inp.sub.ballPrice);
+      out.sub = {
+        ballLen: inp.sub.ballLen,
+        ballWeight: inp.sub.ballWeight,
+        ballPrice: inp.sub.ballPrice,
+        balls: s.balls,
+        total: s.total,
+        purchasedM: s.purchasedM,
+        purchasedG: s.purchasedG,
+        leftoverM: s.leftoverM,
+        leftoverG: s.leftoverG,
+        neededG: s.neededG
+      };
+      out.diff = s.total - main.total;
+      out.diffPct = main.total > 0 ? (Math.abs(out.diff) / main.total) * 100 : 0;
+    }
+    return out;
+  }
+
+  /* ================= Input parsing & errors ================= */
+
+  var errorMap = {};
+
+  function setFieldError(id, key, vars) {
+    errorMap[id] = { key: key, vars: vars || {} };
+    var el = $(id);
+    var err = $('err-' + id);
+    var wrap = $('wrap-' + id);
+    if (!err || !wrap) return;
+    err.textContent = fill(t(key), vars || {});
+    err.hidden = false;
+    wrap.classList.add('has-error');
+    if (el) el.setAttribute('aria-invalid', 'true');
+  }
+  function clearFieldError(id) {
+    delete errorMap[id];
+    var el = $(id);
+    var err = $('err-' + id);
+    var wrap = $('wrap-' + id);
+    if (err) { err.hidden = true; err.textContent = ''; }
+    if (wrap) wrap.classList.remove('has-error');
+    if (el) el.removeAttribute('aria-invalid');
+  }
+  function clearAllErrors() {
+    Object.keys(errorMap).forEach(function (id) { clearFieldError(id); });
+  }
+  function refreshErrorTexts() {
+    Object.keys(errorMap).forEach(function (id) {
+      var err = $('err-' + id);
+      if (err) err.textContent = fill(t(errorMap[id].key), errorMap[id].vars);
+    });
+  }
+
+  /* Parse a positive number. opts: { integer:bool, max:number } */
+  function parsePositive(raw, opts) {
+    opts = opts || {};
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { err: 'errRequired' };
+    if (s.charAt(0) === '-') return { err: opts.integer ? 'errPositiveInt' : 'errPositive' };
+    if (s.indexOf(',') !== -1) {
+      if (!/^[0-9]{1,3}(,[0-9]{3})+(\.[0-9]+)?$/.test(s)) {
+        return { err: opts.integer ? 'errWhole' : 'errNotNumber' };
+      }
+      s = s.replace(/,/g, '');
+    }
+    if (!/^[0-9]+(\.[0-9]+)?$/.test(s)) {
+      return { err: opts.integer ? 'errWhole' : 'errNotNumber' };
+    }
+    var v = Number(s);
+    if (!isFinite(v) || v <= 0) return { err: opts.integer ? 'errPositiveInt' : 'errPositive' };
+    var max = opts.max || MAX_VALUE;
+    if (v > max) return { err: 'errTooLarge', max: fmtInt(max) };
+    if (opts.integer && Math.floor(v) !== v) return { err: 'errWhole' };
+    return { val: v };
+  }
+
+  /* ================= Rendering: spacing ================= */
+
+  function spacingSummaryText(r) {
+    return fill(t(r.op === 'inc' ? 'summaryInc' : 'summaryDec'), {
+      n: fmtInt(r.N), k: fmtInt(r.K), f: fmtInt(r.finalSts)
+    });
+  }
+
+  function renderSpacing(r) {
+    var inc = r.op === 'inc';
+    $('spacingSummary').textContent = spacingSummaryText(r);
+    $('finalStsValue').textContent = fmtInt(r.finalSts);
+    $('finalStsUnit').textContent = t('unitSts');
+    $('finalStsSub').textContent = fill(t(inc ? 'finalSubInc' : 'finalSubDec'), { n: fmtInt(r.N), k: fmtInt(r.K) });
+
+    var distParts = r.dist.map(function (d) {
+      var tpl = t((state.lang === 'en' && d.size === 1) ? 'distSummaryOne' : 'distSummary');
+      return '<span class="nowrap">' + fill(tpl, { size: d.size, count: d.count }) + '</span>';
+    });
+    $('distSummary').innerHTML = distParts.join(' · ');
+
+    var badge = $('symBadge');
+    badge.textContent = r.symmetric ? t('symBadge') : t('nearSymBadge');
+    badge.className = 'badge ' + (r.symmetric ? 'match' : 'looser');
+    $('symNote').textContent = r.symmetric ? t('symNote') : t('nearSymNote');
+
+    $('chipsTitle').textContent = fill(t('chipsTitle'), { k: fmtInt(r.K) });
+    var minVal = r.minSeg;
+    var chips = '';
+    for (var i = 0; i < r.intervals.length; i++) {
+      var v = r.intervals[i];
+      chips += '<span class="chip' + (v > minVal ? ' alt' : '') + '"><span class="chip-idx">' + (i + 1) + '</span>' + v + '</span>';
+    }
+    $('distChips').innerHTML = chips;
+
+    $('checkBadge').textContent = r.checksumOk ? t('checkPass') : t('checkFail');
+    $('checkBadge').className = 'check-flag ' + (r.checksumOk ? 'ok' : 'bad');
+    $('checkStartValue').textContent = fmtInt(r.N) + ' ' + t('unitSts');
+    $('checkChangeValue').textContent = fill(t(inc ? 'changeInc' : 'changeDec'), { k: fmtInt(r.K) });
+    $('checkFinalValue').textContent = fmtInt(r.finalSts) + ' ' + t('unitSts');
+    $('checkSumValue').textContent = fmtInt(r.sum) + ' ' + t('unitSts');
+    $('spacingEq1').textContent = fill(t(inc ? 'eqInc' : 'eqDec'), {
+      n: fmtInt(r.N), k: fmtInt(r.K), f: fmtInt(r.finalSts)
+    }) + (r.checksumOk ? ' ✓' : ' ✗');
+    var listStr = r.K <= 20 ? r.intervals.join(' + ') : fill(t('intervalsMany'), { k: fmtInt(r.K) });
+    $('spacingEq2').textContent = fill(t('eqSumLine'), { list: listStr, sum: fmtInt(r.sum), n: fmtInt(r.N) }) + (r.sum === r.N ? ' ✓' : ' ✗');
+
+    var stepsHtml = '';
+    for (var j = 0; j < r.steps.length; j++) {
+      var s = r.steps[j];
+      var txt;
+      if (inc) txt = fill(t('stepInc'), { l: s.interval });
+      else if (s.plain === 0) txt = t('stepDecNoPlain');
+      else txt = fill(t('stepDec'), { p: s.plain });
+      stepsHtml += '<li><span class="step-no">' + s.i + '</span><span class="step-txt">' + txt + '</span></li>';
+    }
+    $('spacingSteps').innerHTML = stepsHtml;
+  }
+
+  function spacingCopyText() {
+    var r = state.spacingResult;
+    if (!r) return '';
+    var inc = r.op === 'inc';
+    var L = [];
+    var ko = state.lang === 'ko';
+    if (ko) {
+      L.push('균등 배분 — ' + fmtInt(r.N) + '코, ' + (inc ? '늘림' : '줄임') + ' ' + fmtInt(r.K) + '회');
+      L.push('최종: ' + fmtInt(r.finalSts) + '코 (' + fmtInt(r.N) + (inc ? ' + ' : ' − ') + fmtInt(r.K) + ')');
+      L.push('간격: ' + r.intervals.join(', ') + ' (합계 ' + fmtInt(r.sum) + ' ✓)');
+      L.push('분포: ' + r.dist.map(function (d) { return d.size + '코 ×' + d.count; }).join(', '));
+      L.push('배치: ' + (r.symmetric ? '대칭' : '중앙 보정'));
+      L.push('실행 순서:');
+      for (var i = 0; i < r.steps.length; i++) {
+        var s = r.steps[i];
+        var txt;
+        if (inc) txt = fill(t('stepInc'), { l: s.interval });
+        else if (s.plain === 0) txt = t('stepDecNoPlain');
+        else txt = fill(t('stepDec'), { p: s.plain });
+        L.push('  ' + s.i + ') ' + txt);
+      }
+      L.push('검산: ' + fmtInt(r.N) + (inc ? ' + ' : ' − ') + fmtInt(r.K) + ' = ' + fmtInt(r.finalSts) + ' ✓ · 간격 합계 ' + fmtInt(r.sum) + ' ✓');
+    } else {
+      L.push('Even spacing — ' + fmtInt(r.N) + ' sts, ' + (inc ? 'increase' : 'decrease') + ' ' + fmtInt(r.K) + '×');
+      L.push('Final: ' + fmtInt(r.finalSts) + ' sts (' + fmtInt(r.N) + (inc ? ' + ' : ' − ') + fmtInt(r.K) + ')');
+      L.push('Intervals: ' + r.intervals.join(', ') + ' (sum ' + fmtInt(r.sum) + ' ✓)');
+      L.push('Distribution: ' + r.dist.map(function (d) { return d.size + ' sts ×' + d.count; }).join(', '));
+      L.push('Placement: ' + (r.symmetric ? 'symmetric' : 'centre-adjusted'));
+      L.push('Work order:');
+      for (var k = 0; k < r.steps.length; k++) {
+        var st = r.steps[k];
+        var line;
+        if (inc) line = fill(t('stepInc'), { l: st.interval });
+        else if (st.plain === 0) line = t('stepDecNoPlain');
+        else line = fill(t('stepDec'), { p: st.plain });
+        L.push('  ' + st.i + '. ' + line);
+      }
+      L.push('Check: ' + fmtInt(r.N) + (inc ? ' + ' : ' − ') + fmtInt(r.K) + ' = ' + fmtInt(r.finalSts) + ' ✓ · interval sum ' + fmtInt(r.sum) + ' ✓');
+    }
+    return L.join('\n');
+  }
+
+  function hideSpacingResult() {
+    state.hasSpacing = false;
+    state.spacingResult = null;
+    $('spacingResult').hidden = true;
+  }
+
+  function validateAndShowSpacing(focusFirst) {
+    clearAllErrors();
+    var firstInvalid = null;
+    var nRes = parsePositive($('currentStitches').value, { integer: true, max: MAX_STITCHES });
+    if (nRes.err) {
+      setFieldError('currentStitches', nRes.err, { max: nRes.max });
+      firstInvalid = firstInvalid || $('currentStitches');
+    }
+    var kRes = parsePositive($('opCount').value, { integer: true, max: MAX_OPS });
+    if (kRes.err) {
+      setFieldError('opCount', kRes.err, { max: kRes.max });
+      firstInvalid = firstInvalid || $('opCount');
+    }
+    if (!nRes.err && !kRes.err) {
+      var r = computeSpacing(nRes.val, kRes.val, state.spacingOp);
+      if (!r.ok) {
+        var vars = { n: fmtInt(nRes.val), k: fmtInt(kRes.val), max: r.max !== undefined ? fmtInt(r.max) : '' };
+        setFieldError('opCount', r.error, vars);
+        firstInvalid = firstInvalid || $('opCount');
+      } else {
+        state.spacingResult = r;
+        state.hasSpacing = true;
+        renderSpacing(r);
+        $('spacingResult').hidden = false;
+      }
+    }
+    if (firstInvalid) {
+      hideSpacingResult();
+      if (focusFirst) firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function recalcSpacingIfVisible() {
+    if (!state.hasSpacing) return;
+    validateAndShowSpacing(false);
+  }
+
+  /* ================= Rendering: yarn ================= */
+
+  function renderYarn(r) {
+    var unit = r.needUnit;
+    var cur = r.currency;
+    $('yarnSummary').textContent = fill(t('summaryYarn'), {
+      need: fmtLen(r.needM, unit),
+      balls: fmtInt(r.balls),
+      ball: fmtLen(r.ballLen, unit)
+    });
+    $('ballsValue').textContent = fmtInt(r.balls);
+    $('ballsUnit').textContent = t('ballsUnit');
+    var ratio = r.needM / r.ballLen;
+    var needDisp = unit === 'yd' ? r.needM / YD_M : r.needM;
+    var ballDisp = unit === 'yd' ? r.ballLen / YD_M : r.ballLen;
+    $('ballsSub').textContent = fill(t('ballsSub'), {
+      need: fmtDecimal(needDisp) + ' ' + unit,
+      ball: fmtDecimal(ballDisp) + ' ' + unit,
+      ratio: fmtRatio(ratio),
+      balls: fmtInt(r.balls)
+    });
+    $('totalCostValue').textContent = fmtMoney(r.total, cur);
+    $('totalCostSub').textContent = fill(t('totalCostSub'), {
+      price: fmtMoney(r.ballPrice, cur),
+      balls: fmtInt(r.balls) + ' ' + t('ballsUnit')
+    });
+    $('neededWeightValue').textContent = fmtG(r.neededG);
+    $('purchasedLenValue').textContent = fmtLen(r.purchasedM, unit);
+    $('purchasedWeightValue').textContent = fmtG(r.purchasedG);
+    $('leftoverValue').textContent = fmtLen(r.leftoverM, unit) + ' · ' + fmtG(r.leftoverG);
+    $('yarnSpecNote').textContent = fill(t('noteSpec'), {
+      len: fmtDecimal(r.ballLen) + ' m',
+      g: fmtDecimal(r.ballWeight) + ' g',
+      mpg: fmtDecimal(r.mPerG)
+    });
+
+    if (r.sub) {
+      $('comparisonBlock').hidden = false;
+      $('compBallsMain').textContent = fmtInt(r.balls);
+      $('compBallsSub').textContent = fmtInt(r.sub.balls);
+      $('compCostMain').textContent = fmtMoney(r.total, cur);
+      $('compCostSub').textContent = fmtMoney(r.sub.total, cur);
+      $('compLeftMain').textContent = fmtLen(r.leftoverM, unit) + ' · ' + fmtG(r.leftoverG);
+      $('compLeftSub').textContent = fmtLen(r.sub.leftoverM, unit) + ' · ' + fmtG(r.sub.leftoverG);
+      var diffEl = $('compDiff');
+      if (Math.abs(r.diff) < 1e-9) {
+        diffEl.textContent = t('compSame');
+        diffEl.className = 'comp-diff same';
+      } else if (r.diff < 0) {
+        diffEl.textContent = fill(t('compSave'), { amount: fmtMoney(Math.abs(r.diff), cur), pct: fmtDecimal(r.diffPct) });
+        diffEl.className = 'comp-diff save';
+      } else {
+        diffEl.textContent = fill(t('compMore'), { amount: fmtMoney(r.diff, cur), pct: fmtDecimal(r.diffPct) });
+        diffEl.className = 'comp-diff more';
+      }
+    } else {
+      $('comparisonBlock').hidden = true;
+    }
+  }
+
+  function yarnCopyText() {
+    var r = state.yarnResult;
+    if (!r) return '';
+    var unit = r.needUnit;
+    var cur = r.currency;
+    var L = [];
+    var ko = state.lang === 'ko';
+    if (ko) {
+      L.push('[실 소요량]');
+      L.push('도안 필요 길이: ' + fmtLen(r.needM, unit));
+      L.push('볼 스펙: ' + fmtDecimal(r.ballLen) + ' m / ' + fmtDecimal(r.ballWeight) + ' g / ' + fmtMoney(r.ballPrice, cur));
+      L.push('필요 볼 수(올림): ' + fmtInt(r.balls) + '볼');
+      L.push('예상 총액: ' + fmtMoney(r.total, cur));
+      L.push('필요 예상 무게: ' + fmtG(r.neededG));
+      L.push('총 구매: ' + fmtLen(r.purchasedM, unit) + ' / ' + fmtG(r.purchasedG));
+      L.push('남는 양: ' + fmtLen(r.leftoverM, unit) + ' / ' + fmtG(r.leftoverG));
+      L.push('※ m↔g 환산은 볼 스펙(' + fmtDecimal(r.ballLen) + ' m = ' + fmtDecimal(r.ballWeight) + ' g) 기준 추정입니다.');
+      if (r.sub) {
+        L.push('');
+        L.push('[대체 실 비교]');
+        L.push('대체 실 스펙: ' + fmtDecimal(r.sub.ballLen) + ' m / ' + fmtDecimal(r.sub.ballWeight) + ' g / ' + fmtMoney(r.sub.ballPrice, cur));
+        L.push('필요 볼 수: ' + fmtInt(r.sub.balls) + '볼 · 총액: ' + fmtMoney(r.sub.total, cur) + ' · 남는 양: ' + fmtLen(r.sub.leftoverM, unit) + ' / ' + fmtG(r.sub.leftoverG));
+        if (Math.abs(r.diff) < 1e-9) L.push('차이: 사용할 실과 총액 같음');
+        else if (r.diff < 0) L.push('차이: ' + fmtMoney(Math.abs(r.diff), cur) + ' 절약 (' + fmtDecimal(r.diffPct) + '%)');
+        else L.push('차이: ' + fmtMoney(r.diff, cur) + ' 더 비쌈 (' + fmtDecimal(r.diffPct) + '%)');
+      }
+    } else {
+      L.push('[Yarn estimate]');
+      L.push('Pattern length needed: ' + fmtLen(r.needM, unit));
+      L.push('Ball spec: ' + fmtDecimal(r.ballLen) + ' m / ' + fmtDecimal(r.ballWeight) + ' g / ' + fmtMoney(r.ballPrice, cur));
+      L.push('Balls needed (rounded up): ' + fmtInt(r.balls));
+      L.push('Estimated cost: ' + fmtMoney(r.total, cur));
+      L.push('Estimated weight needed: ' + fmtG(r.neededG));
+      L.push('Total you will buy: ' + fmtLen(r.purchasedM, unit) + ' / ' + fmtG(r.purchasedG));
+      L.push('Left over: ' + fmtLen(r.leftoverM, unit) + ' / ' + fmtG(r.leftoverG));
+      L.push('Note: m to g is estimated from the ball spec (' + fmtDecimal(r.ballLen) + ' m = ' + fmtDecimal(r.ballWeight) + ' g).');
+      if (r.sub) {
+        L.push('');
+        L.push('[Substitute yarn comparison]');
+        L.push('Substitute spec: ' + fmtDecimal(r.sub.ballLen) + ' m / ' + fmtDecimal(r.sub.ballWeight) + ' g / ' + fmtMoney(r.sub.ballPrice, cur));
+        L.push('Balls: ' + fmtInt(r.sub.balls) + ' · Cost: ' + fmtMoney(r.sub.total, cur) + ' · Leftover: ' + fmtLen(r.sub.leftoverM, unit) + ' / ' + fmtG(r.sub.leftoverG));
+        if (Math.abs(r.diff) < 1e-9) L.push('Difference: same total cost');
+        else if (r.diff < 0) L.push('Difference: save ' + fmtMoney(Math.abs(r.diff), cur) + ' (' + fmtDecimal(r.diffPct) + '%)');
+        else L.push('Difference: costs ' + fmtMoney(r.diff, cur) + ' more (' + fmtDecimal(r.diffPct) + '%)');
+      }
+    }
+    return L.join('\n');
+  }
+
+  function hideYarnResult() {
+    state.hasYarn = false;
+    state.yarnResult = null;
+    $('yarnResult').hidden = true;
+  }
+
+  var MAIN_YARN_FIELDS = ['needLen', 'ballLen', 'ballWeight', 'ballPrice'];
+  var SUB_YARN_FIELDS = ['subLen', 'subWeight', 'subPrice'];
+
+  function validateAndShowYarn(focusFirst) {
+    clearAllErrors();
+    var firstInvalid = null;
+    var vals = {};
+    MAIN_YARN_FIELDS.forEach(function (id) {
+      var res = parsePositive($(id).value, { max: MAX_VALUE });
+      if (res.err) {
+        setFieldError(id, res.err, { max: res.max });
+        firstInvalid = firstInvalid || $(id);
+      } else {
+        vals[id] = res.val;
+      }
+    });
+
+    var subRaw = SUB_YARN_FIELDS.map(function (id) { return $(id).value.trim(); });
+    var anySub = subRaw.some(function (v) { return v !== ''; });
+    var sub = null;
+    if (anySub) {
+      var subVals = {};
+      SUB_YARN_FIELDS.forEach(function (id) {
+        var res = parsePositive($(id).value, { max: MAX_VALUE });
+        if (res.err) {
+          setFieldError(id, res.err, { max: res.max });
+          firstInvalid = firstInvalid || $(id);
+        } else {
+          subVals[id] = res.val;
+        }
+      });
+      if (subVals.subLen !== undefined && subVals.subWeight !== undefined && subVals.subPrice !== undefined) {
+        sub = { ballLen: subVals.subLen, ballWeight: subVals.subWeight, ballPrice: subVals.subPrice };
+      }
+    }
+
+    if (firstInvalid) {
+      hideYarnResult();
+      if (focusFirst) firstInvalid.focus();
+      return false;
+    }
+
+    var r = computeYarn({
+      need: vals.needLen,
+      needUnit: state.needUnit,
+      ballLen: vals.ballLen,
+      ballWeight: vals.ballWeight,
+      ballPrice: vals.ballPrice,
+      currency: state.currency,
+      sub: sub
+    });
+    state.yarnResult = r;
+    state.hasYarn = true;
+    renderYarn(r);
+    $('yarnResult').hidden = false;
+    return true;
+  }
+
+  function recalcYarnIfVisible() {
+    if (!state.hasYarn) return;
+    validateAndShowYarn(false);
+  }
+
+  /* ================= Copy to clipboard ================= */
+
+  function copyWithFeedback(text, btn) {
+    function done(ok) {
+      btn.textContent = ok ? t('copied') : t('copyFailed');
+      btn.classList.toggle('is-copied', ok);
+      btn.setAttribute('data-copied', ok ? 'true' : 'false');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = t('copyBtn');
+        btn.classList.remove('is-copied');
+        btn.removeAttribute('data-copied');
+      }, 1800);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (err) {
+        done(false);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ================= UI updates: toggles & language ================= */
+
+  function updateOpUI() {
+    document.querySelectorAll('[data-op]').forEach(function (btn) {
+      var active = btn.getAttribute('data-op') === state.spacingOp;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function updateLenUnitUI() {
+    document.querySelectorAll('[data-lenunit]').forEach(function (btn) {
+      var active = btn.getAttribute('data-lenunit') === state.needUnit;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    $('suffix-needLen').textContent = state.needUnit;
+    $('needLen').placeholder = state.needUnit === 'yd' ? '1200' : '1100';
+  }
+
+  function updateCurrencyUI() {
+    document.querySelectorAll('[data-cur]').forEach(function (btn) {
+      var active = btn.getAttribute('data-cur') === state.currency;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var sym = state.currency === 'krw' ? '₩' : '$';
+    $('suffix-ballPrice').textContent = sym;
+    $('suffix-subPrice').textContent = sym;
+    $('ballPrice').placeholder = state.currency === 'krw' ? '12000' : '12';
+    $('subPrice').placeholder = state.currency === 'krw' ? '8000' : '8';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'en' && lang !== 'ko') return;
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = t('metaTitle');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t('metaDesc'));
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      var active = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    /* Switch the default currency with the language only until the user has
+       touched the currency toggle or entered a price. */
+    if (!state.currencyTouched && $('ballPrice').value.trim() === '' && $('subPrice').value.trim() === '') {
+      state.currency = lang === 'ko' ? 'krw' : 'usd';
+    }
+
+    refreshErrorTexts();
+    updateOpUI();
+    updateLenUnitUI();
+    updateCurrencyUI();
+
+    if (state.hasSpacing) renderSpacing(state.spacingResult);
+    if (state.hasYarn) validateAndShowYarn(false);
+    else if (state.yarnResult && $('yarnResult').hidden === false) renderYarn(state.yarnResult);
+    document.querySelectorAll('.btn-copy[data-copied="true"]').forEach(function (btn) {
+      btn.textContent = t('copied');
+    });
+  }
+
+  function setNeedUnit(unit) {
+    if (unit !== 'm' && unit !== 'yd') return;
+    if (unit === state.needUnit) return;
+    var raw = $('needLen').value;
+    var v = parseFloat(String(raw).replace(/,/g, ''));
+    if (isFinite(v) && v > 0) {
+      var conv = unit === 'yd' ? v / YD_M : v * YD_M;
+      $('needLen').value = trimNum(conv);
+    }
+    state.needUnit = unit;
+    clearFieldError('needLen');
+    updateLenUnitUI();
+    recalcYarnIfVisible();
+  }
+
+  function setCurrency(cur) {
+    if (cur !== 'krw' && cur !== 'usd') return;
+    state.currencyTouched = true;
+    state.currency = cur;
+    updateCurrencyUI();
+    recalcYarnIfVisible();
+  }
+
+  /* ================= Events ================= */
+
+  $('spacingForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    validateAndShowSpacing(true);
+  });
+  ['currentStitches', 'opCount'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      clearFieldError(id);
+      if (state.hasSpacing) hideSpacingResult();
+    });
+  });
+  document.querySelectorAll('[data-op]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.spacingOp = btn.getAttribute('data-op');
+      updateOpUI();
+      if (state.hasSpacing) validateAndShowSpacing(false);
+    });
+  });
+
+  $('yarnForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    validateAndShowYarn(true);
+  });
+  MAIN_YARN_FIELDS.concat(SUB_YARN_FIELDS).forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      clearFieldError(id);
+      if (state.hasYarn) hideYarnResult();
+    });
+  });
+  document.querySelectorAll('[data-lenunit]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setNeedUnit(btn.getAttribute('data-lenunit')); });
+  });
+  document.querySelectorAll('[data-cur]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setCurrency(btn.getAttribute('data-cur')); });
+  });
+  document.querySelectorAll('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+  });
+
+  $('copySpacingBtn').addEventListener('click', function () {
+    copyWithFeedback(spacingCopyText(), $('copySpacingBtn'));
+  });
+  $('copyYarnBtn').addEventListener('click', function () {
+    copyWithFeedback(yarnCopyText(), $('copyYarnBtn'));
+  });
+
+  /* initial state */
+  updateOpUI();
+  updateLenUnitUI();
+  updateCurrencyUI();
+
+  /* pure functions exposed for QA (no DOM dependency) */
+  window.KnitCalc = {
+    YD_M: YD_M,
+    buildIntervals: buildIntervals,
+    computeSpacing: computeSpacing,
+    computeYarn: computeYarn,
+    parsePositive: parsePositive
+  };
+})();
+</script>
+</body>
+</html>

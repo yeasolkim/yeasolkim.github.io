@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Needle Size Converter (mm · US · UK · JP) &amp; Yarn Ply Helper</title>
+<meta name="description" content="Free knitting and crochet tools: convert needle sizes between mm, US, UK and Japanese 号, calculate the weight of yarns held together (2 strands, 3 strands), and look up knitting abbreviations in English, Korean and Japanese.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/knit-needle-yarn-ply-helper/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/">
+<meta property="og:title" content="Knitting Needle Size Converter (mm · US · UK · JP) &amp; Yarn Ply Helper">
+<meta property="og:description" content="Free knitting and crochet tools: convert needle sizes between mm, US, UK and Japanese 号, calculate the weight of yarns held together (2 strands, 3 strands), and look up knitting abbreviations in English, Korean and Japanese.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knitting Needle Size Converter & Yarn Ply Helper",
+  "url": "https://yeasolkim.github.io/knit-needle-yarn-ply-helper/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free knitting and crochet tools: knit and crochet needle size conversion across mm, US, UK and Japanese 号, held-together (ply) yarn weight calculator, and an English/Korean/Japanese abbreviation glossary.",
+  "inLanguage": ["en", "ko", "ja"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Knitting needle size converter: mm, US, old UK, Japanese 号",
+    "Crochet hook size converter: mm, US letter-number, old UK, Japanese 号",
+    "Held-together yarn (2 strands, 3 strands) weight calculator with CYC yarn weight category",
+    "Knitting and crochet abbreviations in English, Korean and Japanese with search",
+    "EN / KR toggle, works offline in the browser"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --warn:#8a5a12;
+    --warn-bg:#fdf1df;
+    --bad:#93393a;
+    --bad-bg:#f8e7e7;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input,select,summary{font:inherit}
+  a{color:var(--accent-dark)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em;min-width:0}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 10px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;margin:8px 0 14px;overflow-x:auto;padding-bottom:2px}
+  .tab-btn{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;
+    min-height:46px;padding:0 14px;font-weight:800;font-size:.84rem;color:var(--muted);
+    cursor:pointer;white-space:nowrap;
+  }
+  .tab-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(176,73,47,.2)}
+  .panel{min-width:0}
+
+  .tool-head{display:flex;align-items:flex-start;gap:10px;padding:0 2px 10px}
+  .tool-kicker{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;margin-top:2px;
+  }
+  .tool-title{margin:0;font-size:1.12rem;font-weight:800;line-height:1.25}
+  .tool-desc{margin:3px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+  .form-card{padding:14px 16px 16px}
+
+  .form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .form-title{margin:0;font-size:.95rem;font-weight:800}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin:0 0 10px;min-width:0}
+  .field-grid .field{margin:0}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;min-width:0;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:48px;padding:0 6px 0 12px;font-size:1.08rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .field-select{
+    display:block;width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px;font-size:.95rem;font-weight:700;color:var(--ink);min-width:0;
+  }
+  .field-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15);outline:none}
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+
+  .hint{margin:2px 0 10px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.4}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:10px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .btn-copy{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;
+    font-weight:800;font-size:.8rem;color:var(--accent-dark);cursor:pointer;white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:var(--accent)}
+  .btn-copy.is-copied{background:var(--sage-bg);border-color:#b7d7c3;color:var(--sage)}
+  .summary-line{margin:0 0 10px;font-size:.9rem;font-weight:700;line-height:1.4}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-wide{grid-column:1/-1}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.1rem;color:var(--accent-dark)}
+  .stat-value-sm{font-size:1.02rem;letter-spacing:-0.01em}
+  .stat-value-md{font-size:1.18rem}
+  .stat-sub{font-size:.74rem;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+
+  /* Reference tables */
+  .chart-block{margin-top:18px}
+  .chart-title{margin:0 0 8px;padding:0 2px;font-size:.95rem;font-weight:800;line-height:1.3}
+  .table-scroll{
+    width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);
+  }
+  .data-table{width:100%;border-collapse:collapse}
+  #needleTable{min-width:0}
+  #weightTable{min-width:560px}
+  .data-table th,.data-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #f1e8df;font-size:.82rem;vertical-align:top;line-height:1.35}
+  .data-table thead th{position:sticky;top:0;background:#fbf6f0;color:var(--muted);font-weight:800;font-size:.74rem;white-space:nowrap;z-index:1}
+  .data-table tbody tr:last-child td{border-bottom:0}
+  .data-table td.num,.data-table th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .data-table td.muted,.data-table td.na{color:#b5a79b}
+  .data-table tbody tr.hit{background:var(--accent-soft)}
+  .data-table tbody tr.hit td{font-weight:800}
+  .data-table .abbr-code{font-weight:800;white-space:nowrap}
+  #abbrTable{min-width:600px}
+  #abbrTable td{font-size:.8rem}
+  @media (max-width:520px){
+    #abbrTable{min-width:0;display:block}
+    #abbrTable thead{display:none}
+    #abbrTable tbody{display:block}
+    #abbrTable tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px;padding:10px 12px;border-bottom:1px solid #f1e8df}
+    #abbrTable tr:last-child{border-bottom:0}
+    #abbrTable td{border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+    #abbrTable td::before{content:attr(data-label) " · ";font-size:.68rem;font-weight:800;color:var(--muted)}
+    #abbrTable td.abbr-code{font-size:.9rem}
+  }
+  .abbr-count{margin:10px 2px 8px;font-size:.78rem;color:var(--muted);font-weight:700}
+  .empty-state{margin:10px 0;padding:14px;border:1px dashed #d9c7b8;border-radius:12px;background:#fbf8f4;font-size:.84rem;color:var(--muted);text-align:center}
+
+  /* Ply rows */
+  .ply-row{border:1px dashed #d9c7b8;border-radius:14px;padding:10px 12px 2px;margin:0 0 10px;background:#fbf8f4}
+  .ply-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .ply-row-title{font-size:.82rem;font-weight:800}
+  .remove-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;min-width:44px;
+    padding:0 12px;font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer;
+  }
+  .remove-btn:hover{border-color:var(--bad);color:var(--bad)}
+  .add-row-btn{width:100%;margin-top:2px}
+  .preset-block{margin:12px 0 2px}
+  .preset-label{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .preset-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .preset-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 12px;
+    font-size:.78rem;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;
+  }
+  .preset-btn:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft)}
+
+  .split-block{margin-top:12px}
+  .mini-title{margin:0 0 5px;font-size:.78rem;font-weight:800;color:var(--ink)}
+  .split-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:#fffdfb}
+  .split-list li{padding:7px 10px;border-bottom:1px solid #f1e8df;font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+  .split-list li:last-child{border-bottom:0}
+
+  .note-fixed{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f6efe7;font-size:.76rem;color:#5b4d44;line-height:1.45}
+
+  /* Abbr search card */
+  .search-row{display:flex;flex-direction:column;gap:8px}
+  .cat-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .cat-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 12px;
+    font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .cat-btn.is-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+
+  .notice-card{margin-top:24px;border-color:#efcfc4;background:linear-gradient(180deg,#fffaf7,#ffffff)}
+  .notice-badge{display:inline-block;font-size:.8rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;padding:4px 9px;margin-bottom:8px}
+  .notice-body{margin:0 0 10px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .notice-links{display:grid;gap:8px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:13px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;
+    padding:10px 14px;line-height:1.3;box-shadow:0 4px 12px rgba(176,73,47,.22);
+  }
+  .btn-primary:hover{background:var(--accent-dark)}
+  .notice-desc{margin:0 2px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .btn-secondary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;color:var(--accent-dark);font-weight:800;font-size:.86rem;
+    text-decoration:none;padding:8px 12px;line-height:1.3;
+  }
+  .btn-secondary:hover{border-color:var(--accent)}
+  .link-secondary{
+    display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:800;
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .divider{height:1px;background:var(--line);margin:4px 0}
+  .proto-note{margin:10px 0 0;font-size:.72rem;color:#94867b;line-height:1.45}
+
+  .faq{margin-top:20px;padding:0 2px}
+  .faq h2{font-size:1rem;margin:0 0 6px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:8px}
+  .faq summary{cursor:pointer;font-weight:800;font-size:.86rem;padding:8px 2px;min-height:44px;display:flex;align-items:center}
+  .faq details p{margin:0 2px 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:8px 16px 28px;font-size:.76rem;color:var(--muted)}
+  .footer-note{margin:0;border-top:1px solid var(--line);padding-top:10px}
+
+  @media (min-width:560px){
+    .stat-primary .stat-value{font-size:2.4rem}
+    .stat-grid{grid-template-columns:repeat(3,1fr)}
+    .stat-primary,.stat-wide{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Needle &amp; Yarn Helper</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <h1 data-i18n="h1">Needle Size &amp; Yarn Ply Helper</h1>
+    <p class="lede" data-i18n="lede">Convert knitting and crochet needle sizes across mm, US, UK and Japanese 号 — work out the weight of yarns held together, and look up abbreviations in English, Korean and Japanese.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button type="button" class="tab-btn is-active" id="tabBtnNeedle" role="tab" aria-selected="true" aria-controls="panelNeedle" data-tab="needle" data-i18n="tabNeedle">Needle sizes</button>
+    <button type="button" class="tab-btn" id="tabBtnPly" role="tab" aria-selected="false" aria-controls="panelPly" data-tab="ply" data-i18n="tabPly">Hold together</button>
+    <button type="button" class="tab-btn" id="tabBtnAbbr" role="tab" aria-selected="false" aria-controls="panelAbbr" data-tab="abbr" data-i18n="tabAbbr">Abbreviations</button>
+  </nav>
+
+  <!-- ====================== PANEL 1: NEEDLE SIZE ====================== -->
+  <section id="panelNeedle" class="panel" role="tabpanel" aria-labelledby="tabBtnNeedle">
+    <form class="card form-card" id="needleForm" novalidate>
+      <div class="form-head">
+        <h3 class="form-title" data-i18n="needleFormTitle">Find a needle size</h3>
+        <div class="seg" role="group" aria-label="Tool kind">
+          <button type="button" class="seg-btn is-active" data-kind="knit" aria-pressed="true" data-i18n="kindKnit">Knitting needles</button>
+          <button type="button" class="seg-btn" data-kind="crochet" aria-pressed="false" data-i18n="kindCrochet">Crochet hooks</button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="needleFormDesc">Pick a size system, then enter or choose a size. The result shows the same needle or hook in every system.</p>
+      <div class="field-grid">
+        <div class="field">
+          <label class="label" for="needleSystem" data-i18n="systemLabel">Size system</label>
+          <select id="needleSystem" class="field-select">
+            <option value="mm" data-i18n="systemMm">Metric (mm)</option>
+            <option value="us" data-i18n="systemUs">US</option>
+            <option value="uk" data-i18n="systemUk">Old UK</option>
+            <option value="jp" data-i18n="systemJp">Japan (号)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="needleValue" data-i18n="valueLabel">Size</label>
+          <div class="input-wrap" id="wrap-needleValue">
+            <input id="needleValue" name="needleValue" type="text" inputmode="decimal" autocomplete="off" list="needleOptions" placeholder="e.g. 4.5" aria-describedby="err-needleValue">
+          </div>
+          <datalist id="needleOptions"></datalist>
+          <p class="error" id="err-needleValue" hidden></p>
+        </div>
+      </div>
+      <button type="submit" class="btn-calc" id="needleConvertBtn" data-i18n="convertBtn">Convert size</button>
+      <p class="form-tip" data-i18n="needleTip">Try a size from the list, or type a millimetre value such as 4.25 to find the closest standard size.</p>
+    </form>
+
+    <section class="card result-card" id="needleResult" aria-live="polite" aria-atomic="true" hidden>
+      <div class="result-head">
+        <h3 class="card-title" data-i18n="resultTitle">Converted size</h3>
+        <button type="button" class="btn-copy" id="copyNeedleBtn" data-i18n="copyBtn">Copy result</button>
+      </div>
+      <p class="summary-line" id="needleSummary"></p>
+      <div class="stat-grid">
+        <div class="stat stat-primary">
+          <div class="stat-label" data-i18n="resMm">Metric</div>
+          <div class="stat-value" id="needleMmValue">4.5 mm</div>
+          <div class="stat-sub" id="needleMatchNote">Exact match</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="resUs">US</div>
+          <div class="stat-value stat-value-md" id="needleUsValue">US 7</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="resUk">Old UK</div>
+          <div class="stat-value stat-value-md" id="needleUkValue">UK 7</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="resJp">Japan</div>
+          <div class="stat-value stat-value-md" id="needleJpValue">JP 8号</div>
+        </div>
+        <div class="stat stat-wide">
+          <div class="stat-label" data-i18n="weightLabel">Typical yarn weight</div>
+          <div class="stat-value stat-value-sm" id="needleWeightValue"></div>
+        </div>
+        <div class="stat stat-wide">
+          <div class="stat-label" data-i18n="weightRangeLabel">Weight range</div>
+          <div class="stat-value stat-value-sm" id="needleWeightSub"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-block">
+      <h3 class="chart-title" id="titleKnit" data-i18n="tableTitleKnit">Knitting needle size chart (mm · US · UK · Japan)</h3>
+      <h3 class="chart-title" id="titleCrochet" data-i18n="tableTitleCrochet" hidden>Crochet hook size chart (mm · US · UK · Japan)</h3>
+      <div class="table-scroll">
+        <table class="data-table" id="needleTable">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colMm">mm</th>
+              <th scope="col" data-i18n="colUs">US</th>
+              <th scope="col" data-i18n="colUk">Old UK</th>
+              <th scope="col" data-i18n="colJp">Japan (号)</th>
+            </tr>
+          </thead>
+          <tbody id="needleTbody"></tbody>
+        </table>
+      </div>
+      <p class="note-fixed" id="noteKnit" data-i18n="noteKnit">mm is the actual needle diameter — trust it first. US sizes go up as needles get thicker; old UK numbers go down. Japanese 号 runs 0号 (2.1 mm) to 15号 (6.6 mm) in 0.3 mm steps; thicker needles are labelled in mm. Some brands list 0号 as 2.0 mm, and US 6 covers both 4.0 and 4.25 mm.</p>
+      <p class="note-fixed" id="noteCrochet" data-i18n="noteCrochet" hidden>mm is the actual hook diameter. US crochet labels use a letter and number (G-6 = 4.0 mm); old UK numbers run backwards. Japanese crochet hooks are written 2/0号 to 10/0号 — 7/0号 is 4.0 mm, 7.5/0号 is 4.5 mm, 8/0号 is 5.0 mm. Brand charts differ slightly (e.g. 3/0号 is 2.2–2.3 mm).</p>
+    </section>
+  </section>
+
+  <!-- ====================== PANEL 2: HOLD TOGETHER ====================== -->
+  <section id="panelPly" class="panel" role="tabpanel" aria-labelledby="tabBtnPly" hidden>
+    <form class="card form-card" id="plyForm" novalidate>
+      <div class="form-head">
+        <h3 class="form-title" data-i18n="plyFormTitle">Your yarns</h3>
+      </div>
+      <p class="hint" data-i18n="plyDesc">Enter the length per 100 g of each yarn and how many strands you hold together. The calculator gives the combined weight (m and yd per 100 g) and the standard yarn weight category.</p>
+      <div id="plyRows" class="ply-rows"></div>
+      <button type="button" class="btn-secondary add-row-btn" id="addPlyRow" data-i18n="addYarnBtn">＋ Add another yarn</button>
+      <div class="preset-block">
+        <span class="preset-label" data-i18n="presetsLabel">Try an example</span>
+        <div class="preset-chips">
+          <button type="button" class="preset-btn" data-preset="0" data-i18n="preset1">Fingering 400 m ×2</button>
+          <button type="button" class="preset-btn" data-preset="1" data-i18n="preset2">DK 250 m ×2</button>
+          <button type="button" class="preset-btn" data-preset="2" data-i18n="preset3">Lace 800 m ×3</button>
+          <button type="button" class="preset-btn" data-preset="3" data-i18n="preset4">Sport 300 + Lace 800</button>
+        </div>
+      </div>
+      <button type="submit" class="btn-calc" id="plyCalcBtn" data-i18n="plyCalcBtn">Calculate combined weight</button>
+      <p class="form-tip" data-i18n="plyTip">Combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g).</p>
+    </form>
+
+    <section class="card result-card" id="plyResult" aria-live="polite" aria-atomic="true" hidden>
+      <div class="result-head">
+        <h3 class="card-title" data-i18n="plyResultTitle">Combined yarn</h3>
+        <button type="button" class="btn-copy" id="copyPlyBtn" data-i18n="copyBtn">Copy result</button>
+      </div>
+      <p class="summary-line" id="plySummary"></p>
+      <div class="stat-grid">
+        <div class="stat stat-primary">
+          <div class="stat-label" data-i18n="resM">Meters per 100 g</div>
+          <div class="stat-value" id="plyMValue">200 m</div>
+          <div class="stat-sub" data-i18n="plyMSub">1 ÷ Σ(strands ÷ m per 100 g)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="resYd">Yards per 100 g</div>
+          <div class="stat-value stat-value-md" id="plyYdValue">218.7 yd</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="resEnds">Strands held</div>
+          <div class="stat-value stat-value-md" id="plyEndsValue">2</div>
+        </div>
+        <div class="stat stat-wide">
+          <div class="stat-label" data-i18n="resCategory">Yarn weight</div>
+          <div class="stat-value stat-value-sm" id="plyCatBadge">Worsted (4)</div>
+          <div class="stat-sub" id="plyCatDetail"></div>
+        </div>
+      </div>
+      <div class="split-block">
+        <h4 class="mini-title" data-i18n="plySplitTitle">What 100 g of the combined yarn uses</h4>
+        <ul class="split-list" id="plySplit"></ul>
+      </div>
+      <p class="note-fixed" data-i18n="plyNote">Formula: combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g). Yarn length per 100 g varies by fibre and twist, so treat the category as a starting point and check your gauge.</p>
+    </section>
+
+    <section class="chart-block">
+      <h3 class="chart-title" data-i18n="weightChartTitle">Yarn weight categories at a glance</h3>
+      <div class="table-scroll">
+        <table class="data-table" id="weightTable">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colCat">Category</th>
+              <th scope="col" class="num" data-i18n="colM">m / 100 g</th>
+              <th scope="col" data-i18n="colKnitNeedle">Knitting needles</th>
+              <th scope="col" data-i18n="colCrochetHook">Crochet hooks</th>
+              <th scope="col" data-i18n="colNames">Also called</th>
+            </tr>
+          </thead>
+          <tbody id="weightTbody"></tbody>
+        </table>
+      </div>
+      <p class="note-fixed" data-i18n="weightChartNote">Ranges are practical guides based on published metreage per 100 g; fibre density changes the numbers. CYC category 0–7.</p>
+    </section>
+  </section>
+
+  <!-- ====================== PANEL 3: ABBREVIATIONS ====================== -->
+  <section id="panelAbbr" class="panel" role="tabpanel" aria-labelledby="tabBtnAbbr" hidden>
+    <section class="card form-card">
+      <div class="search-row">
+        <div class="field" style="margin:0">
+          <label class="label" for="abbrSearch" data-i18n="abbrSearchLabel">Search abbreviations</label>
+          <div class="input-wrap">
+            <input id="abbrSearch" type="search" autocomplete="off" placeholder="Try 'k2tog', '겉뜨기', 'かけ目'..." data-i18n-placeholder="abbrSearchPlaceholder">
+          </div>
+        </div>
+        <div class="cat-chips" role="group" aria-label="Category">
+          <button type="button" class="cat-btn is-active" data-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+          <button type="button" class="cat-btn" data-cat="basics" aria-pressed="false" data-i18n="catBasics">Basics</button>
+          <button type="button" class="cat-btn" data-cat="shaping" aria-pressed="false" data-i18n="catShaping">Shaping</button>
+          <button type="button" class="cat-btn" data-cat="techniques" aria-pressed="false" data-i18n="catTechniques">Techniques</button>
+          <button type="button" class="cat-btn" data-cat="finishing" aria-pressed="false" data-i18n="catFinishing">Finishing</button>
+          <button type="button" class="cat-btn" data-cat="crochet" aria-pressed="false" data-i18n="catCrochet">Crochet</button>
+        </div>
+      </div>
+    </section>
+    <p class="abbr-count" id="abbrCount"></p>
+    <div class="table-scroll">
+      <table class="data-table" id="abbrTable">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="colAbbr">Abbr.</th>
+            <th scope="col" data-i18n="colEn">English</th>
+            <th scope="col" data-i18n="colKo">Korean</th>
+            <th scope="col" data-i18n="colJp">Japanese</th>
+          </tr>
+        </thead>
+        <tbody id="abbrTbody"></tbody>
+      </table>
+    </div>
+    <p class="empty-state" id="abbrEmpty" data-i18n="abbrEmpty" hidden>No matching terms. Try a shorter search.</p>
+  </section>
+
+  <!-- ================= Creator's own products notice ================= -->
+  <section class="card notice-card" aria-labelledby="noticeBadge">
+    <div class="notice-badge" id="noticeBadge" data-i18n="noticeBadge">[Creator's own products]</div>
+    <p class="notice-body" data-i18n="noticeBody">This free tool is made by the maker behind Knitting in the Sauna. The links below go to the maker's own free and paid products.</p>
+    <div class="notice-links">
+      <!-- Deployed on GitHub Pages: https://yeasolkim.github.io/knit-needle-yarn-ply-helper/ · CTA links go to Gumroad listings with UTM -->
+      <a class="btn-primary" id="linkFreeLog" href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=needle_yarn_helper&amp;utm_content=free_log" target="_blank" rel="noopener" data-i18n="noticeFree">Free: Gauge &amp; Swatch Log (PDF) — $0</a>
+      <p class="notice-desc" data-i18n="noticeFreeDesc">Free 5-page printable gauge and swatch log (EN &amp; KR) — record swatches, needle size and blocked measurements.</p>
+      <a class="btn-secondary" id="linkCalc" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=needle_yarn_helper&amp;utm_content=calculator" target="_blank" rel="noopener" data-i18n="noticeCalc">Gauge &amp; Size Calculator — $9</a>
+      <p class="notice-desc" data-i18n="noticeCalcDesc">Gauge converter, stitch &amp; row calculator, yarn estimator, sleeve &amp; raglan shaping, 6-tab workbook (EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkPlanner" href="https://knittinginthesauna.gumroad.com/l/kpuznf?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=needle_yarn_helper&amp;utm_content=planner" target="_blank" rel="noopener" data-i18n="noticePlanner">Knitting Planner (Notion + PDF) — $12</a>
+      <p class="notice-desc" data-i18n="noticePlannerDesc">Project planner with yarn, needle and gauge fields — Notion template and printable PDF.</p>
+      <a class="btn-secondary" id="linkBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=needle_yarn_helper&amp;utm_content=bundle" target="_blank" rel="noopener" data-i18n="noticeBundle">Planner + Calculator bundle — $17 (save $4)</a>
+      <div class="divider"></div>
+      <a class="link-secondary" id="linkTool1" href="https://yeasolkim.github.io/gauge-converter/" target="_blank" rel="noopener" data-i18n="noticeTool1">Free web tool #1: Gauge &amp; Size Converter →</a>
+      <p class="notice-desc" data-i18n="noticeTool1Note">Free — compare pattern gauge with yours and find your pattern size.</p>
+      <a class="link-secondary" id="linkTool2" href="https://yeasolkim.github.io/knit-spacing-yarn-calc/" target="_blank" rel="noopener" data-i18n="noticeTool2">Free web tool #2: Even Spacing &amp; Yarn Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool2Note">Free — spread increases/decreases evenly across a row, and estimate balls of yarn &amp; substitute yarn cost.</p>
+      <a class="link-secondary" id="linkTool4" href="https://yeasolkim.github.io/knit-stripe-color-planner/" target="_blank" rel="noopener" data-i18n="noticeTool4">Free web tool #4: Stripe &amp; Colorwork Planner →</a>
+      <p class="notice-desc" data-i18n="noticeTool4Note">Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.</p>
+    </div>
+    <p class="proto-note" data-i18n="protoNote">Free web tool #3 · Links go to the maker's own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">Why is US 8 different from UK 8?</summary>
+      <p data-i18n="faq1a">US and old UK numbering run in opposite directions: US 8 = 5.0 mm, while old UK 8 = 4.0 mm. Always convert to millimetres first, then check your gauge.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">Which size should I trust if the chart and the brand disagree?</summary>
+      <p data-i18n="faq2a">The millimetre figure — it is the physical diameter of the shaft. Charts differ slightly at the edges (US 6, 0号, 3/0号), so use the mm printed on the needle and swatch.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">How is the held-together (ply) weight calculated?</summary>
+      <p data-i18n="faq3a">For each yarn, divide its strands by its length per 100 g, add those values up, then take the reciprocal: combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g). For example, 400 m/100 g held double gives 200 m/100 g.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">Is the yarn weight category exact?</summary>
+      <p data-i18n="faq4a">No. Metreage per 100 g changes with fibre (cotton and alpaca are denser than wool), twist and loft. Use the category and needle range as a starting point, then match gauge.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq5q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq5a">No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-note" data-i18n="footerNote">All calculations run in your browser. No inputs are sent or stored.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var YD_PER_M = 1.0936133;
+
+  /* ---------------------------------------------------------------
+   * Standard needle & hook conversion tables
+   * mm is the anchor. null = no standard label in that system.
+   * Knitting: CYC / KnitPro / Clover (JIS).
+   * Crochet: CYC / DMC / Clover.
+   * ------------------------------------------------------------- */
+  var KNIT_TABLE = [
+    { mm: 1.5,   us: '000', uk: null,  jp: null },
+    { mm: 1.75,  us: '00',  uk: null,  jp: null },
+    { mm: 2.0,   us: '0',   uk: '14',  jp: null },
+    { mm: 2.1,   us: null,  uk: null,  jp: '0' },
+    { mm: 2.25,  us: '1',   uk: '13',  jp: null },
+    { mm: 2.4,   us: null,  uk: null,  jp: '1' },
+    { mm: 2.5,   us: '1.5', uk: null,  jp: null },
+    { mm: 2.7,   us: null,  uk: null,  jp: '2' },
+    { mm: 2.75,  us: '2',   uk: '12',  jp: null },
+    { mm: 3.0,   us: '2.5', uk: '11',  jp: '3' },
+    { mm: 3.25,  us: '3',   uk: '10',  jp: null },
+    { mm: 3.3,   us: null,  uk: null,  jp: '4' },
+    { mm: 3.5,   us: '4',   uk: null,  jp: null },
+    { mm: 3.6,   us: null,  uk: null,  jp: '5' },
+    { mm: 3.75,  us: '5',   uk: '9',   jp: null },
+    { mm: 3.9,   us: null,  uk: null,  jp: '6' },
+    { mm: 4.0,   us: '6',   uk: '8',   jp: null },
+    { mm: 4.2,   us: null,  uk: null,  jp: '7' },
+    { mm: 4.5,   us: '7',   uk: '7',   jp: '8' },
+    { mm: 4.8,   us: null,  uk: null,  jp: '9' },
+    { mm: 5.0,   us: '8',   uk: '6',   jp: null },
+    { mm: 5.1,   us: null,  uk: null,  jp: '10' },
+    { mm: 5.4,   us: null,  uk: null,  jp: '11' },
+    { mm: 5.5,   us: '9',   uk: '5',   jp: null },
+    { mm: 5.7,   us: null,  uk: null,  jp: '12' },
+    { mm: 6.0,   us: '10',  uk: '4',   jp: '13' },
+    { mm: 6.3,   us: null,  uk: null,  jp: '14' },
+    { mm: 6.5,   us: '10.5', uk: '3',  jp: null },
+    { mm: 6.6,   us: null,  uk: null,  jp: '15' },
+    { mm: 7.0,   us: null,  uk: '2',   jp: null },
+    { mm: 7.5,   us: null,  uk: '1',   jp: null },
+    { mm: 8.0,   us: '11',  uk: '0',   jp: null },
+    { mm: 9.0,   us: '13',  uk: '00',  jp: null },
+    { mm: 10.0,  us: '15',  uk: '000', jp: null },
+    { mm: 12.75, us: '17',  uk: null,  jp: null },
+    { mm: 15.0,  us: '19',  uk: null,  jp: null },
+    { mm: 19.0,  us: '35',  uk: null,  jp: null },
+    { mm: 25.0,  us: '50',  uk: null,  jp: null }
+  ];
+
+  var CROCHET_TABLE = [
+    { mm: 2.0,   us: null,     uk: '14', jp: '2/0' },
+    { mm: 2.25,  us: 'B-1',    uk: '13', jp: null },
+    { mm: 2.3,   us: null,     uk: null, jp: '3/0' },
+    { mm: 2.5,   us: null,     uk: '12', jp: '4/0' },
+    { mm: 2.75,  us: 'C-2',    uk: null, jp: null },
+    { mm: 3.0,   us: null,     uk: '11', jp: '5/0' },
+    { mm: 3.25,  us: 'D-3',    uk: '10', jp: null },
+    { mm: 3.5,   us: 'E-4',    uk: '9',  jp: '6/0' },
+    { mm: 3.75,  us: 'F-5',    uk: null, jp: null },
+    { mm: 4.0,   us: 'G-6',    uk: '8',  jp: '7/0' },
+    { mm: 4.5,   us: '7',      uk: '7',  jp: '7.5/0' },
+    { mm: 5.0,   us: 'H-8',    uk: '6',  jp: '8/0' },
+    { mm: 5.5,   us: 'I-9',    uk: '5',  jp: '9/0' },
+    { mm: 6.0,   us: 'J-10',   uk: '4',  jp: '10/0' },
+    { mm: 6.5,   us: 'K-10.5', uk: '3',  jp: null },
+    { mm: 8.0,   us: 'L-11',   uk: null, jp: null },
+    { mm: 9.0,   us: 'M/N-13', uk: null, jp: null },
+    { mm: 10.0,  us: 'N/P-15', uk: null, jp: null },
+    { mm: 11.5,  us: 'P-16',   uk: null, jp: null },
+    { mm: 15.0,  us: 'P/Q',    uk: null, jp: null },
+    { mm: 15.75, us: 'Q',      uk: null, jp: null },
+    { mm: 19.0,  us: 'S',      uk: null, jp: null },
+    { mm: 25.0,  us: 'T/U/X',  uk: null, jp: null }
+  ];
+
+  /* CYC 0–7 yarn weight categories (practical bands). */
+  var WEIGHTS = [
+    { code: 0, en: 'Lace', ko: '레이스', mRange: '550+', nRange: '1.5–2.25 mm · US 000–1', hRange: '1.4–2.25 mm · US B-1',
+      alsoEn: 'Lace, cobweb · JP 極細 · UK 1–2 ply', alsoKo: '레이스, 코브웹 · JP 極細 · UK 1~2합' },
+    { code: 1, en: 'Fingering', ko: '핑거링', mRange: '320–550', nRange: '2.25–3.25 mm · US 1–3', hRange: '2.25–3.5 mm · US B-1–E-4',
+      alsoEn: 'Fingering, sock · JP 合細 · UK 4 ply', alsoKo: '핑거링, 양말실 · JP 合細 · UK 4합' },
+    { code: 2, en: 'Sport', ko: '스포츠', mRange: '245–320', nRange: '3.25–3.75 mm · US 3–5', hRange: '3.5–4.5 mm · US E-4–7',
+      alsoEn: 'Sport, baby · JP 中細 · UK 5 ply', alsoKo: '스포츠, 베이비 · JP 中細 · UK 5합' },
+    { code: 3, en: 'DK', ko: 'DK', mRange: '185–245', nRange: '3.75–4.5 mm · US 5–7', hRange: '4.5–5.5 mm · US 7–I-9',
+      alsoEn: 'DK, light worsted · JP 合太 · UK 8 ply', alsoKo: 'DK, 라이트 워스티드 · JP 合太 · UK 8합' },
+    { code: 4, en: 'Worsted', ko: '워스티드', mRange: '135–185', nRange: '4.5–5.5 mm · US 7–9', hRange: '5.5–6.5 mm · US I-9–K-10.5',
+      alsoEn: 'Worsted, Aran · JP 並太 · UK 10 ply', alsoKo: '워스티드, 아란 · JP 並太 · UK 10합' },
+    { code: 5, en: 'Bulky', ko: '벌키', mRange: '90–135', nRange: '5.5–8 mm · US 9–11', hRange: '6.5–9 mm · US K-10.5–M-13',
+      alsoEn: 'Bulky, chunky · JP 極太 · UK 12 ply', alsoKo: '벌키, 청키 · JP 極太 · UK 12합' },
+    { code: 6, en: 'Super Bulky', ko: '슈퍼 벌키', mRange: '35–90', nRange: '8–12.75 mm · US 11–17', hRange: '9–15 mm · US M-13–Q',
+      alsoEn: 'Super bulky, roving · JP 超極太 · UK 14+ ply', alsoKo: '슈퍼 벌키, 로빙 · JP 超極太 · UK 14합 이상' },
+    { code: 7, en: 'Jumbo', ko: '점보', mRange: 'under 35', nRange: '12.75 mm+ · US 17+', hRange: '15 mm+ · US Q+',
+      alsoEn: 'Jumbo · JP ジャンボ', alsoKo: '점보 · JP ジャンボ' }
+  ];
+
+  /* Abbreviation glossary (EN · KO · JP). cat: basics | shaping | techniques | finishing | crochet */
+  var ABBR = [
+    { abbr: 'k', en: 'knit', ko: '겉뜨기', jp: '表編み（表目）', cat: 'basics' },
+    { abbr: 'p', en: 'purl', ko: '안뜨기', jp: '裏編み（裏目）', cat: 'basics' },
+    { abbr: 'st / sts', en: 'stitch(es)', ko: '코', jp: '目', cat: 'basics' },
+    { abbr: 'row / rnd', en: 'row / round', ko: '단 / 원형단', jp: '段', cat: 'basics' },
+    { abbr: 'RS / WS', en: 'right side / wrong side', ko: '겉면 / 안면', jp: '表側 / 裏側', cat: 'basics' },
+    { abbr: 'CO', en: 'cast on', ko: '코잡기', jp: '作り目', cat: 'basics' },
+    { abbr: 'BO', en: 'bind off (UK: cast off)', ko: '코막음', jp: '伏せ止め', cat: 'basics' },
+    { abbr: 'rep', en: 'repeat', ko: '반복', jp: '繰り返す', cat: 'basics' },
+    { abbr: 'sl', en: 'slip', ko: '걸러뜨기', jp: 'すべり目', cat: 'basics' },
+    { abbr: 'sl1k', en: 'slip 1 knitwise', ko: '겉뜨기 방향으로 걸러뜨기', jp: '表編み方向にすべり目', cat: 'basics' },
+    { abbr: 'sl1p', en: 'slip 1 purlwise', ko: '안뜨기 방향으로 걸러뜨기', jp: '裏編み方向にすべり目', cat: 'basics' },
+    { abbr: 'tbl', en: 'through back loop', ko: '꼬아뜨기 (뒷고리)', jp: 'ねじり目', cat: 'basics' },
+    { abbr: 'wyif / wyib', en: 'with yarn in front / in back', ko: '실을 앞에 / 뒤에 두고', jp: '糸を手前 / 向こうに置く', cat: 'basics' },
+    { abbr: 'pm / sm', en: 'place marker / slip marker', ko: '마커 걸기 / 마커 옮기기', jp: 'マーカーを置く / 移す', cat: 'basics' },
+    { abbr: 'BOR', en: 'beginning of round', ko: '원통 뜨기 시작점', jp: '段の始まり', cat: 'basics' },
+
+    { abbr: 'yo', en: 'yarn over', ko: '바늘비우기', jp: 'かけ目', cat: 'shaping' },
+    { abbr: 'k2tog', en: 'knit 2 together (right-leaning)', ko: '왼코 겹쳐 2코 모아뜨기', jp: '左上2目一度', cat: 'shaping' },
+    { abbr: 'p2tog', en: 'purl 2 together', ko: '안뜨기 2코 모아뜨기', jp: '裏目の左上2目一度', cat: 'shaping' },
+    { abbr: 'ssk', en: 'slip, slip, knit (left-leaning)', ko: '오른코 겹쳐 2코 모아뜨기', jp: '右上2目一度', cat: 'shaping' },
+    { abbr: 'ssp', en: 'slip, slip, purl', ko: '왼쪽 기울임 안뜨기 2코 모아뜨기', jp: '裏目の右上2目一度', cat: 'shaping' },
+    { abbr: 'skp / sl1, k1, psso', en: 'slip 1, knit 1, pass over', ko: '1코 걸러 1코 뜨고 덮어씌우기', jp: '右上2目一度（すべり目）', cat: 'shaping' },
+    { abbr: 'k3tog', en: 'knit 3 together', ko: '3코 모아뜨기', jp: '左上3目一度', cat: 'shaping' },
+    { abbr: 'sk2p', en: 'slip 1, k2tog, pass over', ko: '1코 걸러 2코 모아뜨고 덮어씌우기', jp: '右上3目一度', cat: 'shaping' },
+    { abbr: 'cdd / s2kp', en: 'centered double decrease', ko: '중심 2코 줄임', jp: '中上3目一度', cat: 'shaping' },
+    { abbr: 'M1', en: 'make 1', ko: '사이 실로 1코 늘리기', jp: 'ねじり目（増し目）', cat: 'shaping' },
+    { abbr: 'M1L / M1R', en: 'make 1 left / right', ko: '왼쪽 / 오른쪽 1코 늘리기', jp: '左増し目 / 右増し目', cat: 'shaping' },
+    { abbr: 'kfb', en: 'knit front and back', ko: '한 코에서 겉뜨기로 2코 늘리기', jp: '編み出し増し目', cat: 'shaping' },
+    { abbr: 'inc / dec', en: 'increase / decrease', ko: '코늘림 / 코줄임', jp: '増し目 / 減らし目', cat: 'shaping' },
+
+    { abbr: 'St st', en: 'stockinette stitch (UK: stocking stitch)', ko: '메리야스뜨기', jp: 'メリヤス編み', cat: 'techniques' },
+    { abbr: 'g st', en: 'garter stitch', ko: '가터뜨기', jp: 'ガーター編み', cat: 'techniques' },
+    { abbr: 'rib', en: 'ribbing', ko: '고무뜨기', jp: 'ゴム編み', cat: 'techniques' },
+    { abbr: 'seed st', en: 'seed stitch (UK: moss stitch)', ko: '멍석뜨기', jp: 'かのこ編み', cat: 'techniques' },
+    { abbr: '1×1 rib', en: '1×1 ribbing', ko: '1코 고무뜨기', jp: '一目ゴム編み', cat: 'techniques' },
+    { abbr: 'C4F / C4B', en: 'cable 4 front / back', ko: '4코 꽈배기 (앞 / 뒤)', jp: '4目交差（手前 / 奥）', cat: 'techniques' },
+    { abbr: 'cn', en: 'cable needle', ko: '꽈배기바늘', jp: 'なわ編み針', cat: 'techniques' },
+    { abbr: 'dpn(s)', en: 'double pointed needles', ko: '장갑바늘', jp: '4本・5本の棒針', cat: 'techniques' },
+    { abbr: 'MC / CC', en: 'main color / contrast color', ko: '바탕색 / 배색', jp: '地色 / 配色', cat: 'techniques' },
+    { abbr: 'W&T', en: 'wrap and turn', ko: '경사뜨기 (되돌아뜨기)', jp: '引き返し編み', cat: 'techniques' },
+
+    { abbr: 'pu', en: 'pick up and knit', ko: '코줍기', jp: '拾い目', cat: 'finishing' },
+    { abbr: 'graft / Kitchener', en: 'Kitchener stitch', ko: '메리야스 잇기', jp: 'メリヤスはぎ', cat: 'finishing' },
+    { abbr: '3-needle BO', en: 'three-needle bind off', ko: '3바늘 코막음', jp: '3本針の伏せ止め', cat: 'finishing' },
+    { abbr: 'weave in ends', en: 'weave in ends', ko: '실 끝 정리', jp: '糸始末', cat: 'finishing' },
+
+    { abbr: 'ch', en: 'chain', ko: '사슬뜨기', jp: '鎖編み', cat: 'crochet' },
+    { abbr: 'sl st', en: 'slip stitch', ko: '빼뜨기', jp: '引き抜き編み', cat: 'crochet' },
+    { abbr: 'sc (UK: dc)', en: 'single crochet', ko: '짧은뜨기', jp: '細編み', cat: 'crochet' },
+    { abbr: 'hdc (UK: htr)', en: 'half double crochet', ko: '중간긴뜨기', jp: '中長編み', cat: 'crochet' },
+    { abbr: 'dc (UK: tr)', en: 'double crochet', ko: '긴뜨기 (1길 긴뜨기)', jp: '長編み', cat: 'crochet' },
+    { abbr: 'tr (UK: dtr)', en: 'treble crochet', ko: '2길 긴뜨기', jp: '長々編み', cat: 'crochet' },
+    { abbr: 'dtr (UK: trtr)', en: 'double treble crochet', ko: '3길 긴뜨기', jp: '三つ巻き長編み', cat: 'crochet' },
+    { abbr: 'inc (2 sc in one st)', en: 'increase', ko: '한 코에 2코 늘리기', jp: '細編みの増し目', cat: 'crochet' },
+    { abbr: 'dec / sc2tog', en: 'single crochet 2 together', ko: '짧은뜨기 2코 모아뜨기', jp: '細編み2目一度', cat: 'crochet' },
+    { abbr: 'dc2tog', en: 'double crochet 2 together', ko: '긴뜨기 2코 모아뜨기', jp: '長編み2目一度', cat: 'crochet' },
+    { abbr: 'MR', en: 'magic ring', ko: '매직링 (원형 코잡기)', jp: '輪の作り目', cat: 'crochet' },
+    { abbr: 'FPdc / BPdc', en: 'front / back post double crochet', ko: '앞 / 뒤 걸어 긴뜨기', jp: '表 / 裏引き上げ長編み', cat: 'crochet' },
+    { abbr: 'BLO / FLO', en: 'back / front loop only', ko: '뒤 / 앞 반코만', jp: '向こう / 手前の半目のみ', cat: 'crochet' },
+    { abbr: 'picot', en: 'picot', ko: '피코트', jp: 'ピコット', cat: 'crochet' }
+  ];
+
+  var I18N = {
+    en: {
+      metaTitle: 'Knitting Needle Size Converter (mm · US · UK · JP) & Yarn Ply Helper',
+      metaDesc: 'Free knitting and crochet tools: convert needle sizes between mm, US, UK and Japanese 号, calculate the weight of yarns held together (2 strands, 3 strands), and look up knitting abbreviations in English, Korean and Japanese.',
+      brand: '🧶 Needle & Yarn Helper',
+      h1: 'Needle Size & Yarn Ply Helper',
+      lede: 'Convert knitting and crochet needle sizes across mm, US, UK and Japanese 号 — work out the weight of yarns held together, and look up abbreviations in English, Korean and Japanese.',
+      tabNeedle: 'Needle sizes',
+      tabPly: 'Hold together',
+      tabAbbr: 'Abbreviations',
+
+      needleFormTitle: 'Find a needle size',
+      needleFormDesc: 'Pick a size system, then enter or choose a size. The result shows the same needle or hook in every system.',
+      kindKnit: 'Knitting needles',
+      kindCrochet: 'Crochet hooks',
+      systemLabel: 'Size system',
+      systemMm: 'Metric (mm)',
+      systemUs: 'US',
+      systemUk: 'Old UK',
+      systemJp: 'Japan (号)',
+      valueLabel: 'Size',
+      convertBtn: 'Convert size',
+      needleTip: 'Try a size from the list, or type a millimetre value such as 4.25 to find the closest standard size.',
+      resultTitle: 'Converted size',
+      copyBtn: 'Copy result',
+      copiedBtn: '✓ Copied!',
+      resMm: 'Metric',
+      resUs: 'US',
+      resUk: 'Old UK',
+      resJp: 'Japan',
+      weightLabel: 'Typical yarn weight',
+      weightRangeLabel: 'Weight range',
+      matchExact: 'Exact match',
+      matchNearest: 'Closest standard size — {diff} mm away from {input}.',
+      needleSummaryFmt: '{kind}: {input} = {mm} mm',
+      weightNeedleSubFmt: '{mRange} m/100 g · needles {nRange}',
+      weightHookSubFmt: '{mRange} m/100 g · hooks {hRange}',
+      tableTitleKnit: 'Knitting needle size chart (mm · US · UK · Japan)',
+      tableTitleCrochet: 'Crochet hook size chart (mm · US · UK · Japan)',
+      colMm: 'mm',
+      colUs: 'US',
+      colUk: 'Old UK',
+      colJp: 'Japan (号)',
+      noteKnit: 'mm is the actual needle diameter — trust it first. US sizes go up as needles get thicker; old UK numbers go down. Japanese 号 runs 0号 (2.1 mm) to 15号 (6.6 mm) in 0.3 mm steps; thicker needles are labelled in mm. Some brands list 0号 as 2.0 mm, and US 6 covers both 4.0 and 4.25 mm.',
+      noteCrochet: 'mm is the actual hook diameter. US crochet labels use a letter and number (G-6 = 4.0 mm); old UK numbers run backwards. Japanese crochet hooks are written 2/0号 to 10/0号 — 7/0号 is 4.0 mm, 7.5/0号 is 4.5 mm, 8/0号 is 5.0 mm. Brand charts differ slightly (e.g. 3/0号 is 2.2–2.3 mm).',
+      errNeedleRequired: 'Please enter a size.',
+      errNeedleInvalid: 'Not a standard size. Check the chart below.',
+      phKnitMm: 'e.g. 4.5', phKnitUs: 'e.g. 7 or 10.5', phKnitUk: 'e.g. 7', phKnitJp: 'e.g. 8',
+      phCrochetMm: 'e.g. 4.5', phCrochetUs: 'e.g. G-6 or H-8', phCrochetUk: 'e.g. 7', phCrochetJp: 'e.g. 7.5/0',
+      needleCopyHeader: '[Needle size]',
+      needleCopyLineFmt: '{kind}: {input} = {mm} mm · US {us} · UK {uk} · JP {jp}号',
+
+      plyFormTitle: 'Your yarns',
+      plyDesc: 'Enter the length per 100 g of each yarn and how many strands you hold together. The calculator gives the combined weight (m and yd per 100 g) and the standard yarn weight category.',
+      plyRowTitle: 'Yarn {n}',
+      plyLenLabel: 'Length per 100 g',
+      plyCountLabel: 'Strands',
+      addYarnBtn: '＋ Add another yarn',
+      removeBtn: 'Remove',
+      plyCalcBtn: 'Calculate combined weight',
+      plyTip: 'Combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g).',
+      presetsLabel: 'Try an example',
+      preset1: 'Fingering 400 m ×2',
+      preset2: 'DK 250 m ×2',
+      preset3: 'Lace 800 m ×3',
+      preset4: 'Sport 300 + Lace 800',
+      plyResultTitle: 'Combined yarn',
+      resM: 'Meters per 100 g',
+      resYd: 'Yards per 100 g',
+      resEnds: 'Strands held',
+      resCategory: 'Yarn weight',
+      plyMSub: '1 ÷ Σ(strands ÷ m per 100 g)',
+      plySummaryFmt: '{inputs} → {m} m per 100 g',
+      plyCatDetailFmt: '{also} · needles {nRange} · {mRange} m/100 g',
+      plySplitTitle: 'What 100 g of the combined yarn uses',
+      plySplitFmt: '{name}: {g} g',
+      plyNote: 'Formula: combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g). Yarn length per 100 g varies by fibre and twist, so treat the category as a starting point and check your gauge.',
+      weightChartTitle: 'Yarn weight categories at a glance',
+      colCat: 'Category',
+      colM: 'm / 100 g',
+      colKnitNeedle: 'Knitting needles',
+      colCrochetHook: 'Crochet hooks',
+      colNames: 'Also called',
+      weightChartNote: 'Ranges are practical guides based on published metreage per 100 g; fibre density changes the numbers. CYC category 0–7.',
+      errPlyRequired: 'Please enter a length.',
+      errPlyInvalid: 'Enter a number greater than 0.',
+      errPlyTooLarge: 'Too large (max 20,000 m per 100 g).',
+      plyCopyHeader: '[Held-together yarn]',
+      plyCopyLineFmt: '{n} m/100 g ×{c}',
+      plyCopyResultFmt: 'Combined: {m} m/100 g · {yd} yd/100 g · {ends} strands',
+      plyCopyCatFmt: 'Yarn weight: {cat} ({code}) · {mRange} m/100 g',
+
+      abbrSearchLabel: 'Search abbreviations',
+      abbrSearchPlaceholder: "Try 'k2tog', '겉뜨기', 'かけ目'...",
+      catAll: 'All',
+      catBasics: 'Basics',
+      catShaping: 'Shaping',
+      catTechniques: 'Techniques',
+      catFinishing: 'Finishing',
+      catCrochet: 'Crochet',
+      colAbbr: 'Abbr.',
+      colEn: 'English',
+      colKo: 'Korean',
+      colJp: 'Japanese',
+      abbrCountFmt: 'Showing {shown} of {total} terms',
+      abbrEmpty: 'No matching terms. Try a shorter search.',
+
+      noticeBadge: "[Creator's own products]",
+      noticeBody: "This free tool is made by the maker behind Knitting in the Sauna. The links below go to the maker's own free and paid products.",
+      noticeFree: 'Free: Gauge & Swatch Log (PDF) — $0',
+      noticeFreeDesc: 'Free 5-page printable gauge and swatch log (EN & KR) — record swatches, needle size and blocked measurements.',
+      noticeCalc: 'Gauge & Size Calculator — $9',
+      noticeCalcDesc: 'Gauge converter, stitch & row calculator, yarn estimator, sleeve & raglan shaping, 6-tab workbook (EN & KR).',
+      noticePlanner: 'Knitting Planner (Notion + PDF) — $12',
+      noticePlannerDesc: 'Project planner with yarn, needle and gauge fields — Notion template and printable PDF.',
+      noticeBundle: 'Planner + Calculator bundle — $17 (save $4)',
+      noticeTool1: 'Free web tool #1: Gauge & Size Converter →',
+      noticeTool1Note: 'Free — compare pattern gauge with yours and find your pattern size.',
+      noticeTool2: 'Free web tool #2: Even Spacing & Yarn Calculator →',
+      noticeTool2Note: 'Free — spread increases/decreases evenly across a row, and estimate balls of yarn & substitute yarn cost.',
+      noticeTool4: 'Free web tool #4: Stripe & Colorwork Planner →',
+      noticeTool4Note: 'Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.',
+      protoNote: 'Free web tool #3 · Links go to the maker\'s own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.',
+
+      faqTitle: 'FAQ',
+      faq1q: 'Why is US 8 different from UK 8?',
+      faq1a: 'US and old UK numbering run in opposite directions: US 8 = 5.0 mm, while old UK 8 = 4.0 mm. Always convert to millimetres first, then check your gauge.',
+      faq2q: 'Which size should I trust if the chart and the brand disagree?',
+      faq2a: 'The millimetre figure — it is the physical diameter of the shaft. Charts differ slightly at the edges (US 6, 0号, 3/0号), so use the mm printed on the needle and swatch.',
+      faq3q: 'How is the held-together (ply) weight calculated?',
+      faq3a: 'For each yarn, divide its strands by its length per 100 g, add those values up, then take the reciprocal: combined m/100 g = 1 ÷ Σ(strands ÷ m per 100 g). For example, 400 m/100 g held double gives 200 m/100 g.',
+      faq4q: 'Is the yarn weight category exact?',
+      faq4a: 'No. Metreage per 100 g changes with fibre (cotton and alpaca are denser than wool), twist and loft. Use the category and needle range as a starting point, then match gauge.',
+      faq5q: 'Is my input sent anywhere?',
+      faq5a: 'No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.',
+      footerNote: 'All calculations run in your browser. No inputs are sent or stored.'
+    },
+    ko: {
+      metaTitle: '뜨개 바늘 호수 변환(mm·US·UK·JP) & 합사·약어 도우미',
+      metaDesc: '무료 뜨개 도구: 대바늘·코바늘 호수를 mm·US·UK·일본 号로 서로 바꾸고, 합사(2합·3합) 실 굵기와 한·영·일 뜨개 약어를 찾아보세요.',
+      brand: '🧶 바늘·실 도우미',
+      h1: '바늘 호수 변환 & 합사·약어 도우미',
+      lede: '대바늘·코바늘 호수를 mm·US·UK·일본 号로 서로 바꾸고, 합사(2합·3합)한 실의 굵기와 한·영·일 뜨개 약어를 함께 찾아보세요.',
+      tabNeedle: '바늘 호수',
+      tabPly: '합사·실 굵기',
+      tabAbbr: '약어 사전',
+
+      needleFormTitle: '바늘 호수 찾기',
+      needleFormDesc: '호수 체계를 고르고 호수를 입력하거나 목록에서 선택하세요. 같은 바늘의 다른 체계 호수를 보여 드려요.',
+      kindKnit: '대바늘',
+      kindCrochet: '코바늘',
+      systemLabel: '호수 체계',
+      systemMm: '미터법 (mm)',
+      systemUs: '미국 (US)',
+      systemUk: '옛 영국 (UK)',
+      systemJp: '일본 (号)',
+      valueLabel: '호수',
+      convertBtn: '호수 변환',
+      needleTip: '목록에서 고르거나 4.25처럼 mm 값을 직접 적으면 가장 가까운 표준 호수를 찾아 드려요.',
+      resultTitle: '변환 결과',
+      copyBtn: '결과 복사',
+      copiedBtn: '✓ 복사됨',
+      resMm: 'mm',
+      resUs: '미국 (US)',
+      resUk: '옛 영국 (UK)',
+      resJp: '일본 (号)',
+      weightLabel: '대표 실 굵기',
+      weightRangeLabel: '굵기 범위',
+      matchExact: '정확히 일치',
+      matchNearest: "'{input}'에 가장 가까운 표준 호수예요 ({diff} mm 차이).",
+      needleSummaryFmt: '{kind}: {input} = {mm} mm',
+      weightNeedleSubFmt: '{mRange} m/100 g · 대바늘 {nRange}',
+      weightHookSubFmt: '{mRange} m/100 g · 코바늘 {hRange}',
+      tableTitleKnit: '대바늘 호수 환산표 (mm · US · UK · 일본)',
+      tableTitleCrochet: '코바늘 호수 환산표 (mm · US · UK · 일본)',
+      colMm: 'mm',
+      colUs: '미국 (US)',
+      colUk: '옛 영국 (UK)',
+      colJp: '일본 (号)',
+      noteKnit: 'mm가 바늘의 실제 지름이라 가장 믿을 만한 기준이에요. 미국(US)은 굵을수록 숫자가 커지고, 옛 영국(UK)은 굵을수록 숫자가 작아져요. 일본 号는 0号(2.1 mm)~15号(6.6 mm)까지 0.3 mm 간격이고, 더 굵은 바늘은 mm로 적어요. 브랜드에 따라 0号를 2.0 mm로 적거나 US 6을 4.0·4.25 mm에 함께 두기도 해요.',
+      noteCrochet: 'mm가 코바늘의 실제 지름이에요. 미국(US) 코바늘은 글자와 숫자로 적고(G-6 = 4.0 mm), 옛 영국(UK)은 굵을수록 숫자가 작아져요. 일본 코바늘은 2/0号~10/0号로 적으며 7/0号=4.0 mm, 7.5/0号=4.5 mm, 8/0号=5.0 mm예요. 3/0号(2.2~2.3 mm)처럼 브랜드마다 조금씩 달라요.',
+      errNeedleRequired: '호수를 입력해 주세요.',
+      errNeedleInvalid: '표준 호수가 아니에요. 아래 표를 확인해 주세요.',
+      phKnitMm: '예: 4.5', phKnitUs: '예: 7 또는 10.5', phKnitUk: '예: 7', phKnitJp: '예: 8',
+      phCrochetMm: '예: 4.5', phCrochetUs: '예: G-6 또는 H-8', phCrochetUk: '예: 7', phCrochetJp: '예: 7.5/0',
+      needleCopyHeader: '[바늘 호수]',
+      needleCopyLineFmt: '{kind}: {input} = {mm} mm · US {us} · UK {uk} · JP {jp}号',
+
+      plyFormTitle: '합칠 실',
+      plyDesc: '각 실의 100 g당 길이와 합칠 올림 수를 입력하세요. 합친 실의 굵기(m·yd/100 g)와 표준 실 굵기 분류를 알려 드려요.',
+      plyRowTitle: '실 {n}',
+      plyLenLabel: '100 g당 길이',
+      plyCountLabel: '올림 수',
+      addYarnBtn: '＋ 실 추가',
+      removeBtn: '삭제',
+      plyCalcBtn: '합친 굵기 계산',
+      plyTip: '합친 m/100 g = 1 ÷ Σ(올 수 ÷ 100 g당 m).',
+      presetsLabel: '예시로 채워보기',
+      preset1: '핑거링 400 m ×2',
+      preset2: 'DK 250 m ×2',
+      preset3: '레이스 800 m ×3',
+      preset4: '스포츠 300 + 레이스 800',
+      plyResultTitle: '합친 실',
+      resM: '100 g당 미터',
+      resYd: '100 g당 야드',
+      resEnds: '합친 올 수',
+      resCategory: '실 굵기 분류',
+      plyMSub: '1 ÷ Σ(올 수 ÷ 100 g당 m)',
+      plySummaryFmt: '{inputs} → 100 g당 {m} m',
+      plyCatDetailFmt: '{also} · 대바늘 {nRange} · {mRange} m/100 g',
+      plySplitTitle: '합친 실 100 g을 만드는 구성',
+      plySplitFmt: '{name}: {g} g',
+      plyNote: '계산식: 합친 m/100 g = 1 ÷ Σ(올 수 ÷ 100 g당 m). 100 g당 길이는 섬유와 꼬임에 따라 달라지니 분류는 출발점으로만 쓰고 게이지를 확인하세요.',
+      weightChartTitle: '실 굵기 분류 한눈에 보기',
+      colCat: '분류',
+      colM: 'm / 100 g',
+      colKnitNeedle: '대바늘',
+      colCrochetHook: '코바늘',
+      colNames: '다른 이름',
+      weightChartNote: '범위는 공개된 100 g당 미터 자료를 바탕으로 한 실용 기준이며 섬유 밀도에 따라 달라져요. CYC 분류 0~7.',
+      errPlyRequired: '길이를 입력해 주세요.',
+      errPlyInvalid: '0보다 큰 숫자를 입력해 주세요.',
+      errPlyTooLarge: '너무 커요 (100 g당 최대 20,000 m).',
+      plyCopyHeader: '[합사 실 굵기]',
+      plyCopyLineFmt: '{n} m/100 g ×{c}',
+      plyCopyResultFmt: '합친 굵기: {m} m/100 g · {yd} yd/100 g · {ends}올',
+      plyCopyCatFmt: '실 굵기: {cat} ({code}) · {mRange} m/100 g',
+
+      abbrSearchLabel: '약어 검색',
+      abbrSearchPlaceholder: "'k2tog', '겉뜨기', 'かけ目' 검색",
+      catAll: '전체',
+      catBasics: '기본',
+      catShaping: '늘림·줄임',
+      catTechniques: '무늬·기법',
+      catFinishing: '마무리',
+      catCrochet: '코바늘',
+      colAbbr: '약어',
+      colEn: '영어',
+      colKo: '한국어',
+      colJp: '일본어',
+      abbrCountFmt: '용어 {total}개 중 {shown}개 표시',
+      abbrEmpty: '검색 결과가 없어요. 짧은 단어로 검색해 보세요.',
+
+      noticeBadge: '[본인 제작 상품 안내]',
+      noticeBody: '이 무료 도구는 니팅인더사우나를 운영하는 제작자가 직접 만들었어요. 아래 링크는 제작자의 무료·유료 상품으로 연결돼요.',
+      noticeFree: '무료: 게이지 & 스와치 기록지 (PDF) — $0',
+      noticeFreeDesc: '무료 5p 인쇄용 게이지·스와치 기록지(한·영) — 스와치, 바늘 호수, 물세탁 후 치수를 기록해요.',
+      noticeCalc: '게이지·사이즈 자동 계산기 — $9',
+      noticeCalcDesc: '게이지 변환, 코·단 계산, 실 소요량 추정, 소매·라글란 늘림 계산, 6탭 워크북(한·영).',
+      noticePlanner: '뜨개 플래너 (노션 + PDF) — $12',
+      noticePlannerDesc: '실·바늘·게이지 칸이 있는 프로젝트 플래너 — 노션 템플릿과 인쇄용 PDF.',
+      noticeBundle: '플래너 + 계산기 번들 — $17 ($4 절약)',
+      noticeTool1: '무료 웹툴 1탄: 게이지·사이즈 변환기 →',
+      noticeTool1Note: '무료 — 도안 게이지와 내 게이지를 비교해 뜰 사이즈를 찾아요.',
+      noticeTool2: '무료 웹툴 2탄: 코 늘림·줄임 균등 배분 & 실 소요량 계산기 →',
+      noticeTool2Note: '무료 — 한 단 안에서 늘림·줄임을 균등하게 배분하고, 실 볼 수와 대체 실 비용을 계산해요.',
+      noticeTool4: '무료 웹툴 4탄: 스트라이프·배색 플래너 →',
+      noticeTool4Note: '무료 — 2~5색 스트라이프를 미리 보고 색상별 필요 단수·미터·그램을 계산해요.',
+      protoNote: '무료 웹툴 3탄 · 링크는 제작자의 Gumroad 상품으로 연결돼요 · 모든 계산은 서버·로그인·쿠키 없이 브라우저 안에서 실행됩니다.',
+
+      faqTitle: '자주 묻는 질문',
+      faq1q: '미국 8과 영국 8은 왜 다른가요?',
+      faq1a: '미국식과 옛 영국식은 번호 방향이 반대예요. US 8 = 5.0 mm, 옛 UK 8 = 4.0 mm예요. 먼저 mm로 바꾼 뒤 게이지를 확인하세요.',
+      faq2q: '표와 브랜드 표기가 다르면 무엇을 믿나요?',
+      faq2a: '바늘에 적힌 mm를 믿으세요. 실제 몸통 지름이거든요. US 6, 0号, 3/0号처럼 경계값은 표마다 조금 다르니 바늘에 적힌 mm와 게이지 스와치로 확인하세요.',
+      faq3q: '합사 굵기는 어떻게 계산되나요?',
+      faq3a: '각 실의 올 수를 100 g당 길이로 나눈 값을 모두 더한 뒤 역수를 취해요. 합친 m/100 g = 1 ÷ Σ(올 수 ÷ 100 g당 m). 예를 들어 400 m/100 g 실을 2합하면 200 m/100 g이 돼요.',
+      faq4q: '실 굵기 분류는 정확한가요?',
+      faq4a: '아니요. 100 g당 길이는 섬유(면·알파카는 울보다 밀도가 높음), 꼬임, 부피에 따라 달라져요. 분류와 바늘 범위는 출발점으로 쓰고 게이지를 맞춰 보세요.',
+      faq5q: '입력한 값이 어디로 전송되나요?',
+      faq5a: '아니요. 모든 계산은 브라우저 안에서만 이뤄져요. 서버·로그인·쿠키·추적이 없어요.',
+      footerNote: '모든 계산은 브라우저에서만 실행되며 입력값은 전송·저장되지 않아요.'
+    }
+  };
+
+  var state = {
+    lang: 'en',
+    kind: 'knit',
+    needleSystem: 'mm',
+    lastNeedle: null,
+    needleErrorKey: null,
+    lastPly: null,
+    lastPlyItems: null,
+    plyErrors: [],
+    abbrQuery: '',
+    abbrCat: 'all',
+    tab: 'needle'
+  };
+
+  var plyState = [{ len: '', strands: 2 }];
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function fmtNum(x, d) {
+    if (d == null) d = 1;
+    if (!isFinite(x)) return '—';
+    var r = Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
+    if (Math.abs(r - Math.round(r)) < 1e-9) {
+      return String(Math.round(r)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    return r.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d });
+  }
+
+  function fmtMm(mm) {
+    return String(mm);
+  }
+
+  function t(key, vars) {
+    var s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split('{' + k + '}').join(String(vars[k]));
+      });
+    }
+    return s;
+  }
+
+  function parseNum(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return NaN;
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+    return parseFloat(s);
+  }
+
+  function normUs(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/½/g, '.5').replace(/[–—]/g, '-');
+  }
+
+  function usAliases(label) {
+    if (!label) return [];
+    var base = normUs(label);
+    var set = {};
+    set[base] = 1;
+    set[base.replace(/\//g, '-')] = 1;
+    set[base.replace(/[-\/]/g, '')] = 1;
+    var m = base.match(/^([a-z]+)/);
+    if (m && m[1] !== base) set[m[1]] = 1;
+    return Object.keys(set);
+  }
+
+  function normUk(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/^uk\s*/, '').replace(/\s+/g, '');
+  }
+
+  function normJp(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/japan|jp|gou|no\.?|号|호|#/g, '').replace(/\s+/g, '').trim();
+  }
+
+  function convertNeedle(kind, system, raw) {
+    var table = kind === 'crochet' ? CROCHET_TABLE : KNIT_TABLE;
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { ok: false, error: 'errNeedleRequired' };
+    var i, r;
+
+    if (system === 'mm') {
+      var v = parseNum(s.replace(/mm/ig, '').trim());
+      if (isNaN(v) || v <= 0 || v > 100) return { ok: false, error: 'errNeedleInvalid' };
+      for (i = 0; i < table.length; i++) {
+        if (Math.abs(table[i].mm - v) < 1e-9) {
+          return { ok: true, exact: true, row: table[i], inputMm: v, diff: 0, input: s };
+        }
+      }
+      var nearest = null, best = Infinity;
+      for (i = 0; i < table.length; i++) {
+        var dd = Math.abs(table[i].mm - v);
+        if (dd < best) { best = dd; nearest = table[i]; }
+      }
+      return { ok: true, exact: false, row: nearest, inputMm: v, diff: Math.round(best * 100) / 100, input: s };
+    }
+
+    if (system === 'us') {
+      var inAliases = usAliases(s);
+      for (i = 0; i < table.length; i++) {
+        if (!table[i].us) continue;
+        var rowAliases = usAliases(table[i].us);
+        for (var a = 0; a < inAliases.length; a++) {
+          if (rowAliases.indexOf(inAliases[a]) >= 0) {
+            return { ok: true, exact: true, row: table[i], inputMm: table[i].mm, diff: 0, input: s };
+          }
+        }
+      }
+      return { ok: false, error: 'errNeedleInvalid' };
+    }
+
+    if (system === 'uk') {
+      var uk = normUk(s);
+      for (i = 0; i < table.length; i++) {
+        if (table[i].uk && normUk(table[i].uk) === uk) {
+          return { ok: true, exact: true, row: table[i], inputMm: table[i].mm, diff: 0, input: s };
+        }
+      }
+      return { ok: false, error: 'errNeedleInvalid' };
+    }
+
+    if (system === 'jp') {
+      var jp = normJp(s);
+      if (jp === '') return { ok: false, error: 'errNeedleInvalid' };
+      for (i = 0; i < table.length; i++) {
+        r = table[i];
+        if (!r.jp) continue;
+        if (kind === 'knit') {
+          var n1 = parseFloat(jp);
+          if (!isNaN(n1) && Math.abs(parseFloat(r.jp) - n1) < 1e-9) {
+            return { ok: true, exact: true, row: r, inputMm: r.mm, diff: 0, input: s };
+          }
+        } else {
+          if (jp.indexOf('/') >= 0) {
+            if (normJp(r.jp) === jp) {
+              return { ok: true, exact: true, row: r, inputMm: r.mm, diff: 0, input: s };
+            }
+          } else {
+            var n2 = parseFloat(jp);
+            var baseNum = parseFloat(String(r.jp).split('/')[0]);
+            if (!isNaN(n2) && Math.abs(baseNum - n2) < 1e-9) {
+              return { ok: true, exact: true, row: r, inputMm: r.mm, diff: 0, input: s };
+            }
+          }
+        }
+      }
+      return { ok: false, error: 'errNeedleInvalid' };
+    }
+
+    return { ok: false, error: 'errNeedleInvalid' };
+  }
+
+  function classifyByMm(kind, mm) {
+    if (kind === 'crochet') {
+      if (mm < 2.25) return WEIGHTS[0];
+      if (mm <= 3.5) return WEIGHTS[1];
+      if (mm <= 4.5) return WEIGHTS[2];
+      if (mm <= 5.5) return WEIGHTS[3];
+      if (mm <= 6.5) return WEIGHTS[4];
+      if (mm <= 9) return WEIGHTS[5];
+      if (mm < 15.75) return WEIGHTS[6];
+      return WEIGHTS[7];
+    }
+    if (mm < 2.25) return WEIGHTS[0];
+    if (mm < 3.25) return WEIGHTS[1];
+    if (mm < 3.75) return WEIGHTS[2];
+    if (mm < 4.5) return WEIGHTS[3];
+    if (mm < 5.5) return WEIGHTS[4];
+    if (mm < 8) return WEIGHTS[5];
+    if (mm < 12.75) return WEIGHTS[6];
+    return WEIGHTS[7];
+  }
+
+  function classifyByM(m) {
+    if (m >= 550) return WEIGHTS[0];
+    if (m >= 320) return WEIGHTS[1];
+    if (m >= 245) return WEIGHTS[2];
+    if (m >= 185) return WEIGHTS[3];
+    if (m >= 135) return WEIGHTS[4];
+    if (m >= 90) return WEIGHTS[5];
+    if (m >= 35) return WEIGHTS[6];
+    return WEIGHTS[7];
+  }
+
+  function calcHeld(items) {
+    if (!Array.isArray(items) || items.length === 0) {
+      return { ok: false, errors: [{ index: 0, key: 'errPlyRequired' }] };
+    }
+    if (items.length > 3) {
+      return { ok: false, errors: [{ index: 0, key: 'errPlyInvalid' }] };
+    }
+    var errors = [];
+    var clean = [];
+    var i;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var raw = String(it.len == null ? '' : it.len).trim();
+      var strands = parseInt(it.strands, 10);
+      if (!(strands >= 1 && strands <= 4)) strands = 1;
+      if (raw === '') { errors.push({ index: i, key: 'errPlyRequired' }); continue; }
+      var len = parseNum(raw);
+      if (isNaN(len) || len <= 0) { errors.push({ index: i, key: 'errPlyInvalid' }); continue; }
+      if (len > 20000) { errors.push({ index: i, key: 'errPlyTooLarge' }); continue; }
+      clean.push({ len: len, strands: strands });
+    }
+    if (errors.length > 0) return { ok: false, errors: errors };
+
+    var denom = 0;
+    var ends = 0;
+    for (i = 0; i < clean.length; i++) {
+      denom += clean[i].strands / clean[i].len;
+      ends += clean[i].strands;
+    }
+    if (!(denom > 0) || !isFinite(denom)) {
+      return { ok: false, errors: [{ index: 0, key: 'errPlyInvalid' }] };
+    }
+    var mPer100g = 1 / denom;
+    var split = [];
+    for (i = 0; i < clean.length; i++) {
+      split.push(100 * (clean[i].strands / clean[i].len) / denom);
+    }
+    return {
+      ok: true,
+      mPer100g: mPer100g,
+      ydPer100g: mPer100g * YD_PER_M,
+      ends: ends,
+      split: split,
+      clean: clean,
+      weight: classifyByM(mPer100g)
+    };
+  }
+
+  function searchAbbr(query, cat) {
+    var q = String(query == null ? '' : query).trim().toLowerCase();
+    return ABBR.filter(function (a) {
+      if (cat && cat !== 'all' && a.cat !== cat) return false;
+      if (!q) return true;
+      return (a.abbr + ' ' + a.en + ' ' + a.ko + ' ' + a.jp).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  /* expose pure functions for QA */
+  window.KnitHelper = {
+    KNIT_TABLE: KNIT_TABLE,
+    CROCHET_TABLE: CROCHET_TABLE,
+    WEIGHTS: WEIGHTS,
+    ABBR: ABBR,
+    convertNeedle: convertNeedle,
+    calcHeld: calcHeld,
+    classifyByMm: classifyByMm,
+    classifyByM: classifyByM,
+    searchAbbr: searchAbbr
+  };
+
+  /* ---------- language ---------- */
+  function applyLang(lang) {
+    state.lang = (lang === 'ko') ? 'ko' : 'en';
+    var L = I18N[state.lang];
+    document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'en';
+    document.title = L.metaTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', L.metaDesc);
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      if (L[key] != null) nodes[i].textContent = L[key];
+    }
+    var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < phNodes.length; j++) {
+      var pk = phNodes[j].getAttribute('data-i18n-placeholder');
+      if (L[pk] != null) phNodes[j].setAttribute('placeholder', L[pk]);
+    }
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for (var k = 0; k < langBtns.length; k++) {
+      var on = langBtns[k].getAttribute('data-lang') === state.lang;
+      langBtns[k].classList.toggle('is-active', on);
+      langBtns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    refreshNeedlePlaceholder();
+    renderNeedleTable();
+    renderNeedleResult();
+    renderNeedleError();
+    renderPlyRows();
+    renderPlyResult();
+    renderWeightTable();
+    renderAbbr();
+  }
+
+  /* ---------- tabs ---------- */
+  function switchTab(tab) {
+    state.tab = tab;
+    var tabs = ['needle', 'ply', 'abbr'];
+    tabs.forEach(function (name) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+      var panel = $('panel' + name.charAt(0).toUpperCase() + name.slice(1));
+      var on = (name === tab);
+      if (btn) {
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      if (panel) panel.hidden = !on;
+    });
+  }
+
+  /* ---------- needle tab ---------- */
+  function refreshNeedlePlaceholder() {
+    var table = state.kind === 'crochet' ? CROCHET_TABLE : KNIT_TABLE;
+    var sys = state.needleSystem;
+    var lang = state.lang;
+    var key;
+    if (state.kind === 'crochet') {
+      key = sys === 'mm' ? 'phCrochetMm' : sys === 'us' ? 'phCrochetUs' : sys === 'uk' ? 'phCrochetUk' : 'phCrochetJp';
+    } else {
+      key = sys === 'mm' ? 'phKnitMm' : sys === 'us' ? 'phKnitUs' : sys === 'uk' ? 'phKnitUk' : 'phKnitJp';
+    }
+    $('needleValue').setAttribute('placeholder', I18N[lang][key]);
+
+    var dl = $('needleOptions');
+    dl.innerHTML = '';
+    var values = [];
+    table.forEach(function (r) {
+      if (sys === 'mm') values.push(fmtMm(r.mm));
+      else if (sys === 'us' && r.us) values.push(r.us);
+      else if (sys === 'uk' && r.uk) values.push(r.uk);
+      else if (sys === 'jp' && r.jp) values.push(r.jp + '号');
+    });
+    values.forEach(function (v) {
+      var opt = document.createElement('option');
+      opt.value = v;
+      dl.appendChild(opt);
+    });
+    var input = $('needleValue');
+    input.setAttribute('inputmode', sys === 'mm' || sys === 'uk' || sys === 'jp' ? 'decimal' : 'text');
+  }
+
+  function renderNeedleTable() {
+    var table = state.kind === 'crochet' ? CROCHET_TABLE : KNIT_TABLE;
+    var tbody = $('needleTbody');
+    tbody.innerHTML = '';
+    table.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-mm', String(r.mm));
+      var tdMm = document.createElement('td');
+      tdMm.className = 'num';
+      tdMm.textContent = fmtMm(r.mm);
+      tr.appendChild(tdMm);
+      ['us', 'uk', 'jp'].forEach(function (col) {
+        var td = document.createElement('td');
+        if (r[col] == null) {
+          td.className = 'na';
+          td.textContent = '—';
+        } else if (col === 'jp') {
+          td.textContent = r[col] + '号';
+        } else if (col === 'us' && state.kind === 'knit') {
+          td.textContent = r[col];
+        } else if (col === 'us' && state.kind === 'crochet') {
+          td.textContent = r[col];
+        } else {
+          td.textContent = r[col];
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    if (state.lastNeedle && state.lastNeedle.row) {
+      highlightNeedleRow(state.lastNeedle.row.mm);
+    }
+  }
+
+  function highlightNeedleRow(mm) {
+    var rows = document.querySelectorAll('#needleTbody tr');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.toggle('hit', parseFloat(rows[i].getAttribute('data-mm')) === mm);
+    }
+  }
+
+  function renderNeedleError() {
+    var errEl = $('err-needleValue');
+    var wrap = $('wrap-needleValue');
+    if (state.needleErrorKey) {
+      errEl.textContent = t(state.needleErrorKey);
+      errEl.hidden = false;
+      wrap.classList.add('has-error');
+    } else {
+      errEl.hidden = true;
+      errEl.textContent = '';
+      wrap.classList.remove('has-error');
+    }
+  }
+
+  function kindLabel() {
+    return state.kind === 'crochet' ? t('kindCrochet') : t('kindKnit');
+  }
+
+  function inputLabel(r) {
+    var sys = state.needleSystem;
+    if (sys === 'mm') return r.input + ' mm';
+    if (sys === 'us') return 'US ' + r.input;
+    if (sys === 'uk') return 'UK ' + r.input;
+    return 'JP ' + String(r.input).replace(/号|호/g, '') + '号';
+  }
+
+  function renderNeedleResult() {
+    var res = state.lastNeedle;
+    if (!res) return;
+    var row = res.row;
+    var w = classifyByMm(state.kind, row.mm);
+    var mmStr = fmtMm(row.mm) + ' mm';
+    $('needleMmValue').textContent = mmStr;
+    $('needleUsValue').textContent = row.us ? ('US ' + row.us) : '—';
+    $('needleUkValue').textContent = row.uk ? ('UK ' + row.uk) : '—';
+    $('needleJpValue').textContent = row.jp ? ('JP ' + row.jp + '号') : '—';
+    $('needleSummary').textContent = t('needleSummaryFmt', { kind: kindLabel(), input: inputLabel(res), mm: fmtMm(row.mm) });
+    if (res.exact) {
+      $('needleMatchNote').textContent = t('matchExact');
+    } else {
+      $('needleMatchNote').textContent = t('matchNearest', { input: res.input, diff: res.diff });
+    }
+    $('needleWeightValue').textContent = (state.lang === 'ko' ? w.ko : w.en) + ' (' + w.code + ')';
+    $('needleWeightSub').textContent = state.kind === 'crochet'
+      ? t('weightHookSubFmt', { mRange: w.mRange, hRange: w.hRange })
+      : t('weightNeedleSubFmt', { mRange: w.mRange, nRange: w.nRange });
+  }
+
+  function submitNeedle() {
+    var sys = $('needleSystem').value;
+    state.needleSystem = sys;
+    var raw = $('needleValue').value;
+    var res = convertNeedle(state.kind, sys, raw);
+    if (!res.ok) {
+      state.lastNeedle = null;
+      state.needleErrorKey = res.error;
+      $('needleResult').hidden = true;
+      renderNeedleError();
+      highlightNeedleRow(null);
+      $('needleValue').focus();
+      return;
+    }
+    state.needleErrorKey = null;
+    state.lastNeedle = res;
+    renderNeedleError();
+    renderNeedleResult();
+    $('needleResult').hidden = false;
+    highlightNeedleRow(res.row.mm);
+  }
+
+  function needleCopyText() {
+    var res = state.lastNeedle;
+    if (!res) return '';
+    var row = res.row;
+    var w = classifyByMm(state.kind, row.mm);
+    var L = I18N[state.lang];
+    var lines = [L.needleCopyHeader];
+    lines.push(L.needleCopyLineFmt.split('{kind}').join(kindLabel())
+      .split('{input}').join(inputLabel(res))
+      .split('{mm}').join(fmtMm(row.mm))
+      .split('{us}').join(row.us || '—')
+      .split('{uk}').join(row.uk || '—')
+      .split('{jp}').join(row.jp || '—'));
+    lines.push(L.weightLabel + ': ' + (state.lang === 'ko' ? w.ko : w.en) + ' (' + w.code + ')');
+    return lines.join('\n');
+  }
+
+  /* ---------- ply tab ---------- */
+  function renderPlyRows() {
+    var host = $('plyRows');
+    host.innerHTML = '';
+    for (var i = 0; i < plyState.length; i++) {
+      var row = plyState[i];
+      var div = document.createElement('div');
+      div.className = 'ply-row';
+      div.setAttribute('data-row', String(i));
+
+      var head = document.createElement('div');
+      head.className = 'ply-row-head';
+      var title = document.createElement('span');
+      title.className = 'ply-row-title';
+      title.textContent = t('plyRowTitle', { n: i + 1 });
+      head.appendChild(title);
+      if (plyState.length > 1) {
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'remove-btn';
+        rm.setAttribute('data-remove', String(i));
+        rm.textContent = t('removeBtn');
+        head.appendChild(rm);
+      }
+      div.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'field-grid';
+
+      var f1 = document.createElement('div');
+      f1.className = 'field';
+      var l1 = document.createElement('label');
+      l1.className = 'label';
+      l1.setAttribute('for', 'plyLen' + i);
+      l1.textContent = t('plyLenLabel');
+      f1.appendChild(l1);
+      var wrap = document.createElement('div');
+      wrap.className = 'input-wrap';
+      wrap.id = 'wrap-plyLen' + i;
+      var inp = document.createElement('input');
+      inp.id = 'plyLen' + i;
+      inp.type = 'text';
+      inp.setAttribute('inputmode', 'decimal');
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('placeholder', i === 0 ? '400' : '800');
+      inp.setAttribute('aria-describedby', 'err-plyLen' + i);
+      inp.value = row.len;
+      wrap.appendChild(inp);
+      var suf = document.createElement('span');
+      suf.className = 'suffix';
+      suf.textContent = 'm';
+      wrap.appendChild(suf);
+      f1.appendChild(wrap);
+      var err = document.createElement('p');
+      err.className = 'error';
+      err.id = 'err-plyLen' + i;
+      err.hidden = true;
+      f1.appendChild(err);
+      grid.appendChild(f1);
+
+      var f2 = document.createElement('div');
+      f2.className = 'field';
+      var l2 = document.createElement('label');
+      l2.className = 'label';
+      l2.setAttribute('for', 'plyCount' + i);
+      l2.textContent = t('plyCountLabel');
+      f2.appendChild(l2);
+      var sel = document.createElement('select');
+      sel.className = 'field-select';
+      sel.id = 'plyCount' + i;
+      for (var c = 1; c <= 4; c++) {
+        var opt = document.createElement('option');
+        opt.value = String(c);
+        opt.textContent = '×' + c;
+        if (c === row.strands) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      f2.appendChild(sel);
+      grid.appendChild(f2);
+
+      div.appendChild(grid);
+      host.appendChild(div);
+    }
+    $('addPlyRow').hidden = plyState.length >= 3;
+    renderPlyErrors();
+  }
+
+  function renderPlyErrors() {
+    var errs = state.plyErrors || [];
+    var rows = document.querySelectorAll('#plyRows .ply-row');
+    for (var i = 0; i < rows.length; i++) {
+      var e = null;
+      for (var j = 0; j < errs.length; j++) if (errs[j].index === i) { e = errs[j]; break; }
+      var errEl = $('err-plyLen' + i);
+      var wrap = $('wrap-plyLen' + i);
+      if (errEl) {
+        if (e) {
+          errEl.textContent = t(e.key);
+          errEl.hidden = false;
+          if (wrap) wrap.classList.add('has-error');
+        } else {
+          errEl.hidden = true;
+          errEl.textContent = '';
+          if (wrap) wrap.classList.remove('has-error');
+        }
+      }
+      var inp = $('plyLen' + i);
+      if (inp) inp.setAttribute('aria-invalid', e ? 'true' : 'false');
+    }
+  }
+
+  function plySummaryInputs(clean) {
+    var parts = [];
+    for (var i = 0; i < clean.length; i++) {
+      parts.push(fmtNum(clean[i].len) + ' m ×' + clean[i].strands);
+    }
+    return parts.join(' + ');
+  }
+
+  function renderPlyResult() {
+    var res = state.lastPly;
+    if (!res) return;
+    var w = res.weight;
+    $('plyMValue').textContent = fmtNum(res.mPer100g) + ' m';
+    $('plyYdValue').textContent = fmtNum(res.ydPer100g) + ' yd';
+    $('plyEndsValue').textContent = String(res.ends);
+    $('plySummary').textContent = t('plySummaryFmt', { inputs: plySummaryInputs(res.clean), m: fmtNum(res.mPer100g) });
+    $('plyCatBadge').textContent = (state.lang === 'ko' ? w.ko : w.en) + ' (' + w.code + ')';
+    $('plyCatDetail').textContent = t('plyCatDetailFmt', {
+      also: state.lang === 'ko' ? w.alsoKo : w.alsoEn,
+      nRange: w.nRange,
+      mRange: w.mRange
+    });
+    var ul = $('plySplit');
+    ul.innerHTML = '';
+    for (var i = 0; i < res.split.length; i++) {
+      var li = document.createElement('li');
+      var nameSpan = document.createElement('span');
+      nameSpan.textContent = t('plyRowTitle', { n: i + 1 }) + ' (' + fmtNum(res.clean[i].len) + ' m ×' + res.clean[i].strands + ')';
+      var gSpan = document.createElement('span');
+      gSpan.textContent = t('plySplitFmt', { name: '', g: fmtNum(res.split[i]) }).replace(/^:\s*/, '');
+      li.appendChild(nameSpan);
+      li.appendChild(gSpan);
+      ul.appendChild(li);
+    }
+  }
+
+  function calculatePly() {
+    var res = calcHeld(plyState);
+    if (!res.ok) {
+      state.lastPly = null;
+      state.plyErrors = res.errors;
+      $('plyResult').hidden = true;
+      renderPlyErrors();
+      var first = res.errors.length ? res.errors[0].index : 0;
+      var el = $('plyLen' + first);
+      if (el) el.focus();
+      return;
+    }
+    state.plyErrors = [];
+    state.lastPly = res;
+    renderPlyErrors();
+    renderPlyResult();
+    $('plyResult').hidden = false;
+  }
+
+  function plyCopyText() {
+    var res = state.lastPly;
+    if (!res) return '';
+    var L = I18N[state.lang];
+    var w = res.weight;
+    var lines = [L.plyCopyHeader];
+    for (var i = 0; i < res.clean.length; i++) {
+      lines.push((i + 1) + '. ' + L.plyCopyLineFmt.split('{n}').join(fmtNum(res.clean[i].len)).split('{c}').join(res.clean[i].strands));
+    }
+    lines.push(L.plyCopyResultFmt.split('{m}').join(fmtNum(res.mPer100g)).split('{yd}').join(fmtNum(res.ydPer100g)).split('{ends}').join(res.ends));
+    lines.push(L.plyCopyCatFmt.split('{cat}').join(state.lang === 'ko' ? w.ko : w.en).split('{code}').join(w.code).split('{mRange}').join(w.mRange));
+    return lines.join('\n');
+  }
+
+  /* ---------- weight chart ---------- */
+  function renderWeightTable() {
+    var tbody = $('weightTbody');
+    tbody.innerHTML = '';
+    var lang = state.lang;
+    WEIGHTS.forEach(function (w) {
+      var tr = document.createElement('tr');
+      var tdCat = document.createElement('td');
+      tdCat.innerHTML = '<strong>' + (lang === 'ko' ? w.ko : w.en) + ' (' + w.code + ')</strong>';
+      tr.appendChild(tdCat);
+      var tdM = document.createElement('td');
+      tdM.className = 'num';
+      tdM.textContent = w.mRange;
+      tr.appendChild(tdM);
+      var tdN = document.createElement('td');
+      tdN.textContent = w.nRange;
+      tr.appendChild(tdN);
+      var tdH = document.createElement('td');
+      tdH.textContent = w.hRange;
+      tr.appendChild(tdH);
+      var tdA = document.createElement('td');
+      tdA.textContent = lang === 'ko' ? w.alsoKo : w.alsoEn;
+      tr.appendChild(tdA);
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ---------- abbr tab ---------- */
+  function renderAbbr() {
+    var list = searchAbbr(state.abbrQuery, state.abbrCat);
+    var tbody = $('abbrTbody');
+    tbody.innerHTML = '';
+    var labels = state.lang === 'ko' ? ['약어', '영어', '한국어', '일본어'] : ['Abbr.', 'English', 'Korean', 'Japanese'];
+    list.forEach(function (a) {
+      var tr = document.createElement('tr');
+      var tdA = document.createElement('td');
+      tdA.className = 'abbr-code';
+      tdA.setAttribute('data-label', labels[0]);
+      tdA.textContent = a.abbr;
+      tr.appendChild(tdA);
+      var tdE = document.createElement('td');
+      tdE.setAttribute('data-label', labels[1]);
+      tdE.textContent = a.en;
+      tr.appendChild(tdE);
+      var tdK = document.createElement('td');
+      tdK.setAttribute('data-label', labels[2]);
+      tdK.textContent = a.ko;
+      tr.appendChild(tdK);
+      var tdJ = document.createElement('td');
+      tdJ.setAttribute('data-label', labels[3]);
+      tdJ.textContent = a.jp;
+      tr.appendChild(tdJ);
+      tbody.appendChild(tr);
+    });
+    $('abbrCount').textContent = t('abbrCountFmt', { shown: list.length, total: ABBR.length });
+    $('abbrEmpty').hidden = list.length > 0;
+  }
+
+  /* ---------- copy helper ---------- */
+  function copyText(btn, text) {
+    function done() {
+      var original = t('copyBtn');
+      btn.textContent = t('copiedBtn');
+      btn.classList.add('is-copied');
+      btn.setAttribute('data-copied', 'true');
+      setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+        btn.removeAttribute('data-copied');
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- event wiring ---------- */
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+
+  document.querySelectorAll('.seg-btn[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.kind = b.getAttribute('data-kind');
+      document.querySelectorAll('.seg-btn[data-kind]').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('titleKnit').hidden = state.kind !== 'knit';
+      $('titleCrochet').hidden = state.kind !== 'crochet';
+      $('noteKnit').hidden = state.kind !== 'knit';
+      $('noteCrochet').hidden = state.kind !== 'crochet';
+      state.lastNeedle = null;
+      state.needleErrorKey = null;
+      $('needleResult').hidden = true;
+      renderNeedleError();
+      refreshNeedlePlaceholder();
+      renderNeedleTable();
+    });
+  });
+
+  $('needleSystem').addEventListener('change', function () {
+    state.needleSystem = $('needleSystem').value;
+    refreshNeedlePlaceholder();
+    $('needleValue').value = '';
+    state.lastNeedle = null;
+    state.needleErrorKey = null;
+    $('needleResult').hidden = true;
+    renderNeedleError();
+    highlightNeedleRow(null);
+  });
+
+  $('needleValue').addEventListener('input', function () {
+    state.lastNeedle = null;
+    state.needleErrorKey = null;
+    $('needleResult').hidden = true;
+    renderNeedleError();
+    highlightNeedleRow(null);
+  });
+
+  $('needleForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitNeedle();
+  });
+
+  $('copyNeedleBtn').addEventListener('click', function () {
+    if (state.lastNeedle) copyText($('copyNeedleBtn'), needleCopyText());
+  });
+
+  $('plyRows').addEventListener('input', function (e) {
+    var id = e.target.id || '';
+    if (id.indexOf('plyLen') === 0) {
+      var i = parseInt(id.replace('plyLen', ''), 10);
+      if (!isNaN(i) && plyState[i]) plyState[i].len = e.target.value;
+      state.lastPly = null;
+      state.plyErrors = [];
+      $('plyResult').hidden = true;
+      renderPlyErrors();
+    }
+  });
+
+  $('plyRows').addEventListener('change', function (e) {
+    var id = e.target.id || '';
+    if (id.indexOf('plyCount') === 0) {
+      var i = parseInt(id.replace('plyCount', ''), 10);
+      if (!isNaN(i) && plyState[i]) plyState[i].strands = parseInt(e.target.value, 10) || 1;
+      state.lastPly = null;
+      $('plyResult').hidden = true;
+    }
+  });
+
+  $('plyRows').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    var i = parseInt(btn.getAttribute('data-remove'), 10);
+    if (isNaN(i)) return;
+    plyState.splice(i, 1);
+    if (plyState.length === 0) plyState.push({ len: '', strands: 2 });
+    state.lastPly = null;
+    state.plyErrors = [];
+    $('plyResult').hidden = true;
+    renderPlyRows();
+  });
+
+  $('addPlyRow').addEventListener('click', function () {
+    if (plyState.length >= 3) return;
+    plyState.push({ len: '', strands: 1 });
+    state.lastPly = null;
+    state.plyErrors = [];
+    $('plyResult').hidden = true;
+    renderPlyRows();
+    var n = plyState.length - 1;
+    var el = $('plyLen' + n);
+    if (el) el.focus();
+  });
+
+  var PRESETS = [
+    [{ len: '400', strands: 2 }],
+    [{ len: '250', strands: 2 }],
+    [{ len: '800', strands: 3 }],
+    [{ len: '300', strands: 1 }, { len: '800', strands: 1 }]
+  ];
+
+  document.querySelectorAll('.preset-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = parseInt(b.getAttribute('data-preset'), 10);
+      if (isNaN(p) || !PRESETS[p]) return;
+      plyState = PRESETS[p].map(function (x) { return { len: x.len, strands: x.strands }; });
+      state.lastPly = null;
+      state.plyErrors = [];
+      $('plyResult').hidden = true;
+      renderPlyRows();
+      calculatePly();
+    });
+  });
+
+  $('plyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    calculatePly();
+  });
+
+  $('copyPlyBtn').addEventListener('click', function () {
+    if (state.lastPly) copyText($('copyPlyBtn'), plyCopyText());
+  });
+
+  $('abbrSearch').addEventListener('input', function () {
+    state.abbrQuery = $('abbrSearch').value;
+    renderAbbr();
+  });
+
+  document.querySelectorAll('.cat-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.abbrCat = b.getAttribute('data-cat');
+      document.querySelectorAll('.cat-btn').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderAbbr();
+    });
+  });
+
+  /* initial render */
+  applyLang('en');
+  renderNeedleTable();
+  refreshNeedlePlaceholder();
+  renderWeightTable();
+  renderAbbr();
+  switchTab('needle');
+
+})();
+</script>
+</body>
+</html>
