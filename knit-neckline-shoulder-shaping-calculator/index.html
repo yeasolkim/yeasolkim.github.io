@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Neckline &amp; Shoulder Shaping Calculator — Round &amp; V-Neck Decreases and Short Row Shoulder Slope</title>
+<meta name="description" content="Free knitting neckline and shoulder shaping calculator: split total stitches into two equal shoulders and the neck opening, get the center bind-off and stepwise neck decreases for round and V-necks, and turn the shoulder slope into short-row segments with a live diagram.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/">
+<meta property="og:title" content="Knitting Neckline &amp; Shoulder Shaping Calculator — Round &amp; V-Neck Decreases and Short Row Shoulder Slope">
+<meta property="og:description" content="Free knitting neckline and shoulder shaping calculator: split total stitches into two equal shoulders and the neck opening, get the center bind-off and stepwise neck decreases for round and V-necks, and turn the shoulder slope into short-row segments with a live diagram.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knitting Neckline & Shoulder Shaping Calculator",
+  "url": "https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free knitting neckline and shoulder shaping calculator: split total stitches into two equal shoulders and the neck opening, get the center bind-off and stepwise neck decreases for round and V-necks, and turn the shoulder slope into short-row segments with a live diagram.",
+  "inLanguage": ["en", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Split total stitches into two equal shoulders and the neck opening (2 x shoulder + neck = total, exact)",
+    "Round neck: center bind-off plus stepwise neck-edge decreases in rows-stitches-times notation (e.g. 2-1-9)",
+    "V-neck: 1-2 stitch V point plus evenly spaced neck-edge decreases",
+    "Shoulder slope as short rows: turns, per-segment shoulder stitches and turning rows, German short rows or wrap & turn",
+    "Row-by-row execution table with neckline and shoulder short-row actions on every row",
+    "Live SVG diagram of the neckline curve and stepped shoulder slope, EN / KR toggle, cm / inch toggle, works offline"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --warn:#8a5a12;
+    --warn-bg:#fdf1df;
+    --bad:#93393a;
+    --bad-bg:#f8e7e7;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input,summary{font:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent-dark)}
+  button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em;min-width:0}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 10px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+  .form-card{padding:14px 16px 16px}
+
+  .block{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #f1e8df;min-width:0}
+  .block:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .block-title{margin:0 0 8px;font-size:.98rem;font-weight:800;line-height:1.25}
+  .block-head .block-title{margin:0}
+
+  .unit-switch{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .unit-label{font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+  .seg.has-error{border-color:#c0392b}
+
+  .mode-grid,.type-grid,.wmode-grid,.method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:2px 0 10px}
+  .mode-btn,.type-btn,.wmode-btn,.method-btn{
+    min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 8px;
+    font-weight:800;font-size:.84rem;color:var(--muted);line-height:1.25;
+  }
+  .mode-btn.is-active,.type-btn.is-active,.wmode-btn.is-active,.method-btn.is-active{
+    background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(176,73,47,.2);
+  }
+  .type-grid.has-error .type-btn,.method-grid.has-error .method-btn{border-color:#c0392b}
+
+  .field{margin:0 0 10px;min-width:0}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .field-grid .field{margin:0}
+  .field-wide{grid-column:1/-1}
+  .field-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+  .field-row .label{margin:0}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;min-width:0;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:46px;padding:0 6px 0 12px;font-size:1.05rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.68rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+  .hint{margin:2px 0 8px;font-size:.78rem;color:var(--muted);line-height:1.45}
+  .note-fixed{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.4}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:12px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .btn-copy{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;
+    font-weight:800;font-size:.8rem;color:var(--accent-dark);white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:var(--accent)}
+  .btn-copy.is-copied{background:var(--sage-bg);border-color:#b7d7c3;color:var(--sage)}
+  .summary-line{margin:0 0 10px;font-size:.88rem;font-weight:700;line-height:1.42}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-span2{grid-column:1/-1}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.05rem;color:var(--accent-dark)}
+  .stat-value-md{font-size:1.16rem}
+  .stat-sub{font-size:.72rem;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+
+  .adjust-box{margin-top:12px;border:1px solid #f0d9c4;background:var(--warn-bg);border-radius:13px;padding:10px 12px}
+  .adjust-title{margin:0 0 4px;font-size:.84rem;font-weight:800;color:var(--warn)}
+  .adjust-list{margin:0;padding-left:18px;font-size:.8rem;color:var(--ink);line-height:1.5;font-weight:600}
+  .adjust-list li{margin:0 0 3px}
+  .adjust-list li:last-child{margin-bottom:0}
+
+  .table-title{margin:14px 0 6px;font-size:.84rem;font-weight:800;color:var(--ink)}
+  .svg-wrap{margin-top:4px;border:1px solid var(--line);border-radius:14px;background:#fffdfb;padding:8px}
+  #neckSvg{display:block;width:100%;height:auto}
+
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:13px;background:#fff}
+  .table-scroll{max-height:320px;overflow-y:auto}
+  .breakdown{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+  .breakdown th,.breakdown td{padding:7px 8px;text-align:right;border-bottom:1px solid #f1e8df;white-space:nowrap}
+  .breakdown th:first-child,.breakdown td:first-child{text-align:left;font-weight:800}
+  .breakdown thead th{font-size:.68rem;color:var(--muted);font-weight:800;background:#fbf6f0;line-height:1.25;white-space:normal;vertical-align:bottom;position:sticky;top:0}
+  .breakdown tbody tr:last-child td{border-bottom:0}
+  .breakdown tbody td:first-child{font-weight:800}
+  .breakdown th.text-cell,.breakdown td.text-cell{text-align:left;white-space:normal;min-width:88px;line-height:1.35}
+  .breakdown td.num-cell{white-space:nowrap}
+
+  .seq-box{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:#fbf6f0;min-width:0}
+  .seq-box .mini-title{margin-top:0}
+  .mini-title{margin:0 0 5px;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.3}
+  .seq-text{margin:0 0 4px;font-size:.86rem;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .seq-note{margin:4px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .seq-box .table-wrap{margin:6px 0 6px}
+
+  .guide-list{margin:4px 0 0;padding-left:18px;font-size:.8rem;color:var(--muted);line-height:1.5}
+  .guide-list li{margin:0 0 4px}
+  .guide-list li:last-child{margin-bottom:0}
+
+  .notice-card{margin-top:16px;border-color:#efcfc4;background:linear-gradient(180deg,#fffaf7,#ffffff)}
+  .notice-badge{display:inline-block;font-size:.8rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;padding:4px 9px;margin-bottom:8px}
+  .notice-body{margin:0 0 10px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .notice-links{display:grid;gap:8px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:13px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;
+    padding:10px 14px;line-height:1.3;box-shadow:0 4px 12px rgba(176,73,47,.22);
+  }
+  .btn-primary:hover{background:var(--accent-dark)}
+  .notice-desc{margin:0 2px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .btn-secondary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;color:var(--accent-dark);font-weight:800;font-size:.86rem;
+    text-decoration:none;padding:8px 12px;line-height:1.3;
+  }
+  .btn-secondary:hover{border-color:var(--accent)}
+  .link-secondary{
+    display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:800;color:var(--accent-dark);
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .divider{height:1px;background:var(--line);margin:4px 0}
+  .proto-note{margin:10px 0 0;font-size:.72rem;color:#94867b;line-height:1.45}
+
+  .faq{margin-top:16px}
+  .faq h2{margin:0 0 6px;padding:0 2px;font-size:.98rem;font-weight:800}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 12px;margin-bottom:8px}
+  .faq summary{min-height:46px;display:flex;align-items:center;font-weight:800;font-size:.85rem;cursor:pointer;line-height:1.3}
+  .faq details p{margin:0 0 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:4px 16px 28px}
+  .footer-note{margin:0;font-size:.74rem;color:#9a8b7e;text-align:center;line-height:1.45}
+
+  @media (max-width:520px){
+    .stat-primary .stat-value{font-size:1.7rem}
+    .breakdown{font-size:.74rem}
+    .breakdown th,.breakdown td{padding:6px 6px}
+    .breakdown th.text-cell,.breakdown td.text-cell{min-width:76px}
+  }
+  @media (min-width:560px){
+    .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stat-primary{grid-column:1/-1}
+    .stat-span2{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Neckline &amp; Shoulder Shaping</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <h1 data-i18n="h1">Knitting Neckline &amp; Shoulder Shaping Calculator</h1>
+    <p class="lede" data-i18n="lede">Plan a flat-knit sweater neckline and shoulder slope: split the total stitches into two equal shoulders and the neck opening, get the center bind-off and stepwise neck decreases (notation like 2-1-9), turn the shoulder slope into short-row segments, and preview the neckline and shoulder steps.</p>
+  </header>
+
+  <form class="card form-card" id="neckForm" novalidate>
+
+    <!-- 1. NECKLINE TYPE & GAUGE -->
+    <section class="block" aria-labelledby="sec1Title">
+      <div class="block-head">
+        <h2 class="block-title" id="sec1Title" data-i18n="sec1">1 · Neckline type &amp; gauge</h2>
+        <div class="unit-switch">
+          <span class="unit-label" data-i18n="unitLabel">Length unit</span>
+          <div class="seg" role="group" aria-label="Length unit">
+            <button type="button" class="seg-btn unit-btn is-active" data-unit="cm" aria-pressed="true">cm</button>
+            <button type="button" class="seg-btn unit-btn" data-unit="in" aria-pressed="false">in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="label-type" data-i18n="typeLabel">Neckline type</span>
+        <div class="type-grid" role="group" aria-labelledby="label-type" id="typeGroup">
+          <button type="button" class="type-btn is-active" data-necktype="round" aria-pressed="true" data-i18n="typeRound">Round neck</button>
+          <button type="button" class="type-btn" data-necktype="vneck" aria-pressed="false" data-i18n="typeVneck">V-neck</button>
+        </div>
+        <p class="error" id="err-neckType" hidden></p>
+        <p class="hint" data-i18n="typeHint">Round neck: a center bind-off (about 40% of the neck) followed by a curved series of neck-edge decreases. V-neck: a 1–2 stitch point at the center, then straight decreases along each side of the V.</p>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="label" for="stitchGauge" data-i18n="stitchGaugeLabel">Stitch gauge (sts / 10 cm)</label>
+          <div class="input-wrap" id="wrap-stitchGauge">
+            <input id="stitchGauge" name="stitchGauge" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="err-stitchGauge">
+            <span class="suffix" data-i18n="unitSts10">sts/10cm</span>
+          </div>
+          <p class="error" id="err-stitchGauge" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="rowGauge" data-i18n="rowGaugeLabel">Row gauge (rows / 10 cm)</label>
+          <div class="input-wrap" id="wrap-rowGauge">
+            <input id="rowGauge" name="rowGauge" type="text" inputmode="decimal" autocomplete="off" value="28" aria-describedby="err-rowGauge">
+            <span class="suffix" data-i18n="unitRows10">rows/10cm</span>
+          </div>
+          <p class="error" id="err-rowGauge" hidden></p>
+        </div>
+      </div>
+      <p class="note-fixed" data-i18n="gaugeHint">Gauge is entered per 10 cm. Every count is rounded to a whole stitch or row; a tie rounds up.</p>
+    </section>
+
+    <!-- 2. WIDTH, NECKLINE & SHOULDER SLOPE -->
+    <section class="block" aria-labelledby="sec2Title">
+      <h2 class="block-title" id="sec2Title" data-i18n="sec2">2 · Width, neckline &amp; shoulder slope</h2>
+
+      <div class="wmode-grid" role="group" aria-label="Body width input">
+        <button type="button" class="wmode-btn is-active" data-widthmode="width" aria-pressed="true" data-i18n="wmodeWidth">Shoulder width</button>
+        <button type="button" class="wmode-btn" data-widthmode="sts" aria-pressed="false" data-i18n="wmodeSts">Total stitches</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field" id="field-bodyWidth">
+          <label class="label" for="bodyWidth" id="label-bodyWidth" data-i18n="bodyWidthLabel">Total shoulder width ({u})</label>
+          <div class="input-wrap" id="wrap-bodyWidth">
+            <input id="bodyWidth" name="bodyWidth" type="text" inputmode="decimal" autocomplete="off" value="50" aria-describedby="err-bodyWidth">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-bodyWidth" hidden></p>
+        </div>
+        <div class="field" id="field-totalSts" hidden>
+          <label class="label" for="totalSts" data-i18n="totalStsLabel">Total stitches at the shoulder line</label>
+          <div class="input-wrap" id="wrap-totalSts">
+            <input id="totalSts" name="totalSts" type="text" inputmode="numeric" autocomplete="off" value="100" aria-describedby="err-totalSts">
+            <span class="suffix" data-i18n="unitStsSuffix">sts</span>
+          </div>
+          <p class="error" id="err-totalSts" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="neckWidth" id="label-neckWidth" data-i18n="neckWidthLabel">Neck opening width ({u})</label>
+          <div class="input-wrap" id="wrap-neckWidth">
+            <input id="neckWidth" name="neckWidth" type="text" inputmode="decimal" autocomplete="off" value="15" aria-describedby="err-neckWidth">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-neckWidth" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="neckDepth" id="label-neckDepth" data-i18n="neckDepthLabel">Neckline depth ({u})</label>
+          <div class="input-wrap" id="wrap-neckDepth">
+            <input id="neckDepth" name="neckDepth" type="text" inputmode="decimal" autocomplete="off" value="7" aria-describedby="err-neckDepth">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-neckDepth" hidden></p>
+        </div>
+        <div class="field field-wide">
+          <label class="label" for="slopeHeight" id="label-slopeHeight" data-i18n="slopeHeightLabel">Shoulder slope height ({u})</label>
+          <div class="input-wrap" id="wrap-slopeHeight">
+            <input id="slopeHeight" name="slopeHeight" type="text" inputmode="decimal" autocomplete="off" value="2.4" aria-describedby="err-slopeHeight">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-slopeHeight" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="label-method" data-i18n="methodLabel">Shoulder short-row method</span>
+        <div class="method-grid" role="group" aria-labelledby="label-method" id="methodGroup">
+          <button type="button" class="method-btn is-active" data-srmethod="german" aria-pressed="true" data-i18n="methodGerman">German short rows (GSD)</button>
+          <button type="button" class="method-btn" data-srmethod="wt" aria-pressed="false" data-i18n="methodWT">Wrap &amp; turn (W&amp;T)</button>
+        </div>
+        <p class="hint" data-i18n="methodHint">Both create the same sloped shoulder. German short rows pull the yarn into a double stitch; wrap &amp; turn wraps the next stitch.</p>
+      </div>
+
+      <button type="submit" class="btn-calc" id="calcBtn" data-i18n="calcBtn">Calculate neckline &amp; shoulder plan</button>
+      <p class="form-tip" data-i18n="formTip">Everything runs in your browser — nothing is sent or stored.</p>
+    </section>
+  </form>
+
+  <!-- RESULT -->
+  <section class="card result-card" id="resultCard" aria-live="polite" hidden>
+    <div class="result-head">
+      <h2 class="card-title" data-i18n="resultTitle">Your neckline &amp; shoulder plan</h2>
+      <button type="button" class="btn-copy" id="copyBtn" data-i18n="copyBtn">Copy result</button>
+    </div>
+    <p class="summary-line" id="resultSummary"></p>
+
+    <div class="stat-grid">
+      <div class="stat stat-primary">
+        <div class="stat-label" data-i18n="statSplit">Shoulder split (shoulder · neck · shoulder)</div>
+        <div class="stat-value" id="splitValue">35 · 30 · 35</div>
+        <div class="stat-sub" id="splitSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statNeck">Neck opening</div>
+        <div class="stat-value stat-value-md" id="neckValue">30 sts</div>
+        <div class="stat-sub" id="neckSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statCenter">Center bind-off</div>
+        <div class="stat-value stat-value-md" id="centerValue">12 sts</div>
+        <div class="stat-sub" id="centerSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statSideDec">Side neck decreases</div>
+        <div class="stat-value stat-value-md" id="sideDecValue">9 sts</div>
+        <div class="stat-sub" id="sideDecSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statDepth">Neckline depth</div>
+        <div class="stat-value stat-value-md" id="depthValue">20 rows</div>
+        <div class="stat-sub" id="depthSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statSlope">Shoulder slope</div>
+        <div class="stat-value stat-value-md" id="slopeValue">3 turns</div>
+        <div class="stat-sub" id="slopeSub"></div>
+      </div>
+    </div>
+
+    <div class="adjust-box" id="adjustBox" hidden>
+      <h3 class="adjust-title" data-i18n="adjTitle">Adjustments made</h3>
+      <ul class="adjust-list" id="adjustList"></ul>
+    </div>
+
+    <h3 class="table-title" data-i18n="svgTitle">Neckline &amp; shoulder diagram</h3>
+    <div class="svg-wrap">
+      <svg id="neckSvg" viewBox="0 0 320 400" role="img" aria-label="Neckline and shoulder diagram"></svg>
+    </div>
+
+    <div class="seq-box" id="neckBox">
+      <h3 class="mini-title" data-i18n="neckPlanTitle">Neckline shaping schedule</h3>
+      <p class="seq-text" id="neckNotation"></p>
+      <p class="seq-note" data-i18n="notationNote">Notation rows–stitches–times: 2-1-9 = every 2 rows, decrease 1 st, 9 times.</p>
+      <p class="seq-note" id="neckSummary"></p>
+      <div class="table-wrap table-scroll">
+        <table class="breakdown">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colStep">Step</th>
+              <th scope="col" data-i18n="colRow">Row</th>
+              <th scope="col" class="text-cell" data-i18n="colAction">Neckline action</th>
+              <th scope="col" data-i18n="colNeckLeft">Neck sts left</th>
+            </tr>
+          </thead>
+          <tbody id="neckTableBody"></tbody>
+        </table>
+      </div>
+      <p class="seq-note" data-i18n="neckHowNote">Neck sts left = neck opening stitches still to remove across both sides after that row. Decrease rows are always RS (odd) rows, counted from row 1 = the center bind-off row.</p>
+    </div>
+
+    <div class="seq-box" id="slopeBox">
+      <h3 class="mini-title" data-i18n="slopePlanTitle">Shoulder slope — short rows</h3>
+      <p class="seq-text" id="slopeSummary"></p>
+      <p class="seq-note" id="turnList"></p>
+      <div class="table-wrap">
+        <table class="breakdown">
+          <thead>
+            <tr>
+              <th scope="col" class="text-cell" data-i18n="colSeg">Segment (neck → outer)</th>
+              <th scope="col" data-i18n="colSegSts">Shoulder sts</th>
+              <th scope="col" data-i18n="colCum">Cumulative</th>
+              <th scope="col" data-i18n="colSegRows">Rows worked</th>
+              <th scope="col" class="text-cell" data-i18n="colTurn">Turn row</th>
+            </tr>
+          </thead>
+          <tbody id="segTableBody"></tbody>
+        </table>
+      </div>
+      <p class="seq-note" data-i18n="slopeNote">Segments run from the neck edge to the outer (armhole) edge. Each turn adds 2 rows of height, so the neck side ends up taller than the outer shoulder edge — that is the shoulder slope.</p>
+    </div>
+
+    <div class="seq-box" id="rowBox">
+      <h3 class="mini-title" data-i18n="rowPlanTitle">Row-by-row execution table</h3>
+      <p class="seq-note" data-i18n="rowNote">Rows count from row 1 = center bind-off row. On rows with both entries, work the neckline decrease first (at the neck edge), then the shoulder short row. RS = right side, WS = wrong side.</p>
+      <div class="table-wrap table-scroll">
+        <table class="breakdown">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colRow">Row</th>
+              <th scope="col" data-i18n="colSide">Side</th>
+              <th scope="col" class="text-cell" data-i18n="colNeckline">Neckline</th>
+              <th scope="col" class="text-cell" data-i18n="colShoulder">Shoulder short row</th>
+            </tr>
+          </thead>
+          <tbody id="rowTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="seq-box" id="guideBox">
+      <h3 class="mini-title" data-i18n="guideTitle">How to work it</h3>
+      <ul class="guide-list">
+        <li id="guideAtSameTime"></li>
+        <li id="guideMethod"></li>
+        <li id="guideBindOffAlt"></li>
+        <li data-i18n="guideDouble">When you reach a double stitch (GSD) or a wrap (W&amp;T), work it together with its stitch as one stitch so there is no hole.</li>
+        <li data-i18n="guideNeckband">Neckband: pick up stitches around the finished neck edge (about 1 st per bound-off st and 3 of every 4 rows along the sloped edges), then work ribbing to the depth you like.</li>
+      </ul>
+    </div>
+
+    <p class="note-fixed" data-i18n="resultNote">Estimates use the gauge and measurements you entered. Stitch and row counts are rounded to whole numbers (a tie rounds up). Shoulder short rows are counted from the neck edge toward the armhole.</p>
+  </section>
+
+  <!-- Deployed on GitHub Pages: https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/ · CTA links go to Gumroad listings with UTM · Cross-links go to free web tools #1–#4 -->
+  <section class="card notice-card" aria-labelledby="noticeBadge">
+    <div class="notice-badge" id="noticeBadge" data-i18n="noticeBadge">[Creator's own products]</div>
+    <p class="notice-body" data-i18n="noticeBody">This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.</p>
+    <div class="notice-links">
+      <a class="btn-primary" id="linkFreeLog" href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=free_log" target="_blank" rel="noopener" data-i18n="noticeFree">Free: Gauge &amp; Swatch Log (PDF) — $0</a>
+      <p class="notice-desc" data-i18n="noticeFreeDesc">Free 5-page printable gauge and swatch log plus abbreviation chart (EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkCalc" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=calculator" target="_blank" rel="noopener" data-i18n="noticeCalc">Gauge &amp; Size Calculator — $9</a>
+      <p class="notice-desc" data-i18n="noticeCalcDesc">4-in-1 spreadsheet: gauge converter, stitch &amp; row calculator, yarn estimator, sleeve &amp; raglan shaping (Excel + Google Sheets, EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkPlanner" href="https://knittinginthesauna.gumroad.com/l/kpuznf?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=planner" target="_blank" rel="noopener" data-i18n="noticePlanner">Knitting Planner (Notion + PDF) — $12</a>
+      <p class="notice-desc" data-i18n="noticePlannerDesc">Project planner with yarn, needle and gauge fields — Notion template and printable PDF.</p>
+      <a class="btn-secondary" id="linkBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=bundle" target="_blank" rel="noopener" data-i18n="noticeBundle">Planner + Calculator bundle — $17 (save $4)</a>
+      <p class="notice-desc" data-i18n="noticeBundleDesc">Both products together at a lower price.</p>
+      <div class="divider"></div>
+      <a class="btn-secondary" id="linkDesignerKit" href="https://knittinginthesauna.gumroad.com/l/designer-grading-tester-kit?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=designer_kit" target="_blank" rel="noopener" data-i18n="noticeDesignerKit">Designer Grading &amp; Tester Kit — $12</a>
+      <p class="notice-desc" data-i18n="noticeDesignerKitDesc">S–5XL grading sheet, tester pack and launch timeline for pattern designers (Excel + PDF + Notion spec).</p>
+      <a class="btn-secondary" id="linkDesignerBundle" href="https://knittinginthesauna.gumroad.com/l/designer-launch-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=neckline_shoulder_shaping_calculator&amp;utm_content=designer_bundle" target="_blank" rel="noopener" data-i18n="noticeDesignerBundle">Designer Launch All-in-One Bundle — $24 (save $7)</a>
+      <p class="notice-desc" data-i18n="noticeDesignerBundleDesc">Grading &amp; tester kit plus the Indie Creator IP Checklist at a lower price.</p>
+      <div class="divider"></div>
+      <a class="link-secondary" id="linkTool1" href="https://yeasolkim.github.io/gauge-converter/" target="_blank" rel="noopener" data-i18n="noticeTool1">Free web tool #1: Gauge &amp; Size Converter →</a>
+      <p class="notice-desc" data-i18n="noticeTool1Note">Free — compare pattern gauge with yours and find your pattern size.</p>
+      <a class="link-secondary" id="linkTool2" href="https://yeasolkim.github.io/knit-spacing-yarn-calc/" target="_blank" rel="noopener" data-i18n="noticeTool2">Free web tool #2: Even Spacing &amp; Yarn Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool2Note">Free — spread increases/decreases evenly across a row, and estimate balls of yarn &amp; substitute yarn cost.</p>
+      <a class="link-secondary" id="linkTool3" href="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/" target="_blank" rel="noopener" data-i18n="noticeTool3">Free web tool #3: Needle Size &amp; Yarn Ply Helper →</a>
+      <p class="notice-desc" data-i18n="noticeTool3Note">Free — needle &amp; hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.</p>
+      <a class="link-secondary" id="linkTool4" href="https://yeasolkim.github.io/knit-stripe-color-planner/" target="_blank" rel="noopener" data-i18n="noticeTool4">Free web tool #4: Stripe &amp; Colorwork Planner →</a>
+      <p class="notice-desc" data-i18n="noticeTool4Note">Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.</p>
+      <a class="link-secondary" id="linkTool5" href="https://yeasolkim.github.io/knit-raglan-yoke-calculator/" target="_blank" rel="noopener" data-i18n="noticeTool5">Free web tool #5: Raglan &amp; Circular Yoke Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool5Note">Free — raglan &amp; circular yoke stitch split, increase rounds, underarm cast-on and final bust &amp; sleeve sizes.</p>
+      <a class="link-secondary" id="linkTool6" href="https://yeasolkim.github.io/knit-sleeve-decrease-cuff-calculator/" target="_blank" rel="noopener" data-i18n="noticeTool6">Free web tool #6: Sleeve Decrease &amp; Cuff Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool6Note">Free — top-down sleeve decreases, cuff rib count check and sleeve silhouette.</p>
+    </div>
+    <p class="proto-note" data-i18n="protoNote">Free web tool #7 · Links go to the maker's own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">How are the shoulders and neck opening split?</summary>
+      <p data-i18n="faq1a">Total stitches − neck opening stitches = the two shoulders; each shoulder gets half. The neck count is rounded to the nearest stitch, and if the remainder would be odd it shifts by 1 stitch so both shoulders are exactly equal (2 × shoulder + neck = total).</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">What does notation like 2-1-9 mean?</summary>
+      <p data-i18n="faq2a">Rows–stitches–times: every 2 rows, decrease 1 stitch (at each neck edge), 9 times. Example 2-3-1, 2-2-3 = every 2 rows, 3 sts 1 time, then every 2 rows, 2 sts 3 times. All decrease rows are odd (RS) rows counted from row 1 = the center bind-off row.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">How do short rows make the shoulder slope?</summary>
+      <p data-i18n="faq3a">The shoulder is split into segments from the neck edge to the outer (armhole) edge. Each turn adds 2 rows to the neck side, so the neck side ends up taller than the outer shoulder edge — that height difference is the shoulder slope. Turns = slope rows ÷ 2, and the segments are the turn count + 1.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">What if the numbers don’t divide evenly?</summary>
+      <p data-i18n="faq4a">The tool distributes the remainder evenly: neck decreases that don’t fit the row count become larger decreases first (round neck curves steepest near the center, e.g. 2-3-1, 2-2-3); extra rows go to the later intervals (flatter near the shoulder); short-row stitches are split across the segments with the extra stitches on the neck-side segments first.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq5q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq5a">No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-note" data-i18n="footerNote">All calculations run in your browser. No inputs are sent or stored.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * i18n
+   * ============================================================ */
+  var I18N = {
+    en: {
+      docTitle: 'Knitting Neckline & Shoulder Shaping Calculator — Round & V-Neck Decreases and Short Row Shoulder Slope',
+      brand: '🧶 Neckline & Shoulder Shaping',
+      h1: 'Knitting Neckline & Shoulder Shaping Calculator',
+      lede: 'Plan a flat-knit sweater neckline and shoulder slope: split the total stitches into two equal shoulders and the neck opening, get the center bind-off and stepwise neck decreases (notation like 2-1-9), turn the shoulder slope into short-row segments, and preview the neckline and shoulder steps.',
+      sec1: '1 · Neckline type & gauge',
+      sec2: '2 · Width, neckline & shoulder slope',
+      unitLabel: 'Length unit',
+      typeLabel: 'Neckline type',
+      typeRound: 'Round neck',
+      typeVneck: 'V-neck',
+      typeHint: 'Round neck: a center bind-off (about 40% of the neck) followed by a curved series of neck-edge decreases. V-neck: a 1–2 stitch point at the center, then straight decreases along each side of the V.',
+      stitchGaugeLabel: 'Stitch gauge (sts / 10 cm)',
+      rowGaugeLabel: 'Row gauge (rows / 10 cm)',
+      unitSts10: 'sts/10cm',
+      unitRows10: 'rows/10cm',
+      gaugeHint: 'Gauge is entered per 10 cm. Every count is rounded to a whole stitch or row; a tie rounds up.',
+      wmodeWidth: 'Shoulder width',
+      wmodeSts: 'Total stitches',
+      bodyWidthLabel: 'Total shoulder width ({u})',
+      totalStsLabel: 'Total stitches at the shoulder line',
+      unitStsSuffix: 'sts',
+      neckWidthLabel: 'Neck opening width ({u})',
+      neckDepthLabel: 'Neckline depth ({u})',
+      slopeHeightLabel: 'Shoulder slope height ({u})',
+      methodLabel: 'Shoulder short-row method',
+      methodGerman: 'German short rows (GSD)',
+      methodWT: 'Wrap & turn (W&T)',
+      methodHint: 'Both create the same sloped shoulder. German short rows pull the yarn into a double stitch; wrap & turn wraps the next stitch.',
+      calcBtn: 'Calculate neckline & shoulder plan',
+      formTip: 'Everything runs in your browser — nothing is sent or stored.',
+      resultTitle: 'Your neckline & shoulder plan',
+      copyBtn: 'Copy result',
+      copyDone: 'Copied!',
+      statSplit: 'Shoulder split (shoulder · neck · shoulder)',
+      statNeck: 'Neck opening',
+      statCenter: 'Center bind-off',
+      statSideDec: 'Side neck decreases',
+      statDepth: 'Neckline depth',
+      statSlope: 'Shoulder slope',
+      stsValueTpl: '{n} sts',
+      rowsValueTpl: '{n} rows',
+      turnsValueTpl: '{t} turns',
+      slopeValueNone: 'Straight',
+      splitValueTpl: '{s} · {n} · {s}',
+      splitSubTpl: '{s} + {s} shoulders + {n} neck = {t} sts total — exact ✓',
+      summaryTpl: '{typeName} · shoulder {s} + neck {n} + shoulder {s} = {total} sts · center bind-off {c} sts (row 1) · each side {not} · depth {R} rows · shoulder slope {sr} rows / {turns} turns ({seg} segments, {method})',
+      summaryNoSlopeTpl: '{typeName} · shoulder {s} + neck {n} + shoulder {s} = {total} sts · center bind-off {c} sts (row 1) · each side {not} · depth {R} rows · straight shoulder',
+      typeNameR: 'Round neck',
+      typeNameV: 'V-neck',
+      methodNameG: 'German short rows',
+      methodNameWT: 'Wrap & turn',
+      neckSubTpl: '{w} × {g} sts/10 cm → {raw} → {n} sts',
+      neckSubAdjTpl: '{w} × {g} sts/10 cm → {raw} → {n} sts (parity adjusted)',
+      centerSubRoundTpl: 'Row 1 · 40% of neck {n} sts ≈ {raw}',
+      centerSubVneckTpl: 'Row 1 · V point (neck {n} sts)',
+      sideDecSubTpl: 'each side · {not} (rows {first} … {last})',
+      depthSubTpl: '{d} × {rg} rows/10 cm → {raw} → {R} rows',
+      slopeSubTpl: '{h} × {rg} rows/10 cm → {raw} → {sr} rows · {seg} segments',
+      slopeSubNone: 'Straight shoulder (0 cm) — bind off all shoulder sts',
+      slopeSubOneTpl: '{h} × {rg} rows/10 cm → {raw} → {sr} rows · no turns (shoulder too narrow for short rows)',
+      adjTitle: 'Adjustments made',
+      adjNeckParityTpl: 'Neck opening adjusted {from} → {to} sts so the two shoulders split evenly ({total} − {neck} = {rest} → {shoulder} sts each).',
+      adjCenterParityTpl: 'Center bind-off set to {c} sts — 40% of {neck} is {raw}; the nearest count with the same parity as the neck so both sides split evenly.',
+      adjSlopeEvenTpl: 'Shoulder slope rows rounded {raw} → {sr} rows ({t} turns) so each turn adds 2 rows.',
+      adjTurnsCapTpl: 'Turns reduced to {t} (from {rawT}) because each short-row segment needs at least 1 stitch (shoulder {s} sts).',
+      svgTitle: 'Neckline & shoulder diagram',
+      svgAriaTpl: 'Neckline and shoulder diagram: {t} stitches total, {s} stitches on each shoulder and a {n}-stitch neck opening {R} rows deep, with {turns} shoulder short-row turns.',
+      svgTotalTpl: 'Total {t} sts',
+      svgSplitTpl: '{s} shoulder + {n} neck + {s} shoulder',
+      svgShoulderTpl: 'Shoulder {s} sts',
+      svgNeckTpl: 'Neck {n} sts · depth {R} rows · {cm}',
+      svgCenterTpl: 'Center bind-off {c} sts · row 1',
+      svgSlopeTpl: 'Slope {sr} rows · {t} turns',
+      svgSlopeNone: 'Straight shoulder',
+      svgLegendTurn: 'Turning point',
+      neckPlanTitle: 'Neckline shaping schedule',
+      notationNote: 'Notation rows–stitches–times: 2-1-9 = every 2 rows, decrease 1 st, 9 times.',
+      neckNotationRoundTpl: 'Round neck · Row 1: bind off {c} center sts · Each side: {not}',
+      neckNotationVneckTpl: 'V-neck · Row 1: bind off {c} center sts (V point) · Each side: {not}',
+      neckSummaryTpl: 'Each side: {d} sts over {steps} steps · rows {first} … {last} of {R} depth rows',
+      colStep: 'Step',
+      colRow: 'Row',
+      colAction: 'Neckline action',
+      colNeckLeft: 'Neck sts left',
+      actionCenterTpl: 'Bind off {c} center sts',
+      actionDecTpl: 'Decrease {s} st at each neck edge',
+      actionDecPluralTpl: 'Decrease {s} sts at each neck edge',
+      neckHowNote: 'Neck sts left = neck opening stitches still to remove across both sides after that row. Decrease rows are always RS (odd) rows, counted from row 1 = the center bind-off row.',
+      slopePlanTitle: 'Shoulder slope — short rows',
+      slopeSummaryTpl: 'One shoulder {s} sts · slope {h} → {sr} rows (even) · {t} turns · {seg} segments ({segs}) · {method}',
+      slopeSummaryNone: 'Straight shoulder — no short rows needed. Bind off all shoulder stitches on the last row.',
+      turnListTpl: 'Turning points from the neck edge (shoulder counts in parentheses): {list}',
+      turnItemTpl: 'T{i} row {row}: {fromEdge} sts ({cum} shoulder)',
+      turnNone: 'No turning points (straight shoulder).',
+      colSeg: 'Segment (neck → outer)',
+      colSegSts: 'Shoulder sts',
+      colCum: 'Cumulative',
+      colSegRows: 'Rows worked',
+      colTurn: 'Turn row',
+      segTurnYesTpl: 'Turn at row {row}',
+      segTurnNo: '— (final)',
+      slopeNote: 'Segments run from the neck edge to the outer (armhole) edge. Each turn adds 2 rows of height, so the neck side ends up taller than the outer shoulder edge — that is the shoulder slope.',
+      rowPlanTitle: 'Row-by-row execution table',
+      rowNote: 'Rows count from row 1 = center bind-off row. On rows with both entries, work the neckline decrease first (at the neck edge), then the shoulder short row. RS = right side, WS = wrong side.',
+      colSide: 'Side',
+      colNeckline: 'Neckline',
+      colShoulder: 'Shoulder short row',
+      sideRS: 'RS',
+      sideWS: 'WS',
+      rowNeckCenterTpl: 'Bind off {c} center sts',
+      rowNeckDecTpl: 'Decrease {s} st at each neck edge',
+      rowNeckDecPluralTpl: 'Decrease {s} sts at each neck edge',
+      rowNone: '—',
+      rowShTurnTpl: 'Knit to {n} sts from the neck edge, turn ({m})',
+      rowShPurlTpl: 'Purl back {n} sts',
+      rowShFinalTpl: 'Knit all {n} sts (work the double stitch), no turn',
+      rowShFinalPurlTpl: 'Purl all {n} sts back',
+      rowShBindOffTpl: 'Bind off all {s} shoulder sts',
+      mGSD: 'GSD',
+      mWT: 'W&T',
+      guideTitle: 'How to work it',
+      guideAtSameTimeTpl: 'AT THE SAME TIME: shoulder short rows run over rows {a} … {b} together with the neckline decreases. On each RS row, work the neck-edge decrease first, then the short-row segment from the neck edge.',
+      guideAtSameTimeNone: 'No short rows: work the neckline schedule, then bind off all shoulder stitches.',
+      guideMethodGerman: 'German short rows (GSD): turn, slip the first stitch purlwise with the yarn in front, and pull the yarn tight over the needle to make a double stitch. On the next row, work the double stitch as one stitch.',
+      guideMethodWT: 'Wrap & turn (W&T): before turning, wrap the next stitch (slip purlwise, bring the yarn around, slip back), turn, and work the wrap together with its stitch later.',
+      guideBindOffAltTpl: 'Prefer bind-offs? An equivalent stepped shoulder: bind off at the armhole edge every 2 rows, outer to neck: {list} sts.',
+      guideBindOffNone: 'Straight shoulder: bind off all shoulder stitches together with the last neck row.',
+      guideDouble: 'When you reach a double stitch (GSD) or a wrap (W&T), work it together with its stitch as one stitch so there is no hole.',
+      guideNeckband: 'Neckband: pick up stitches around the finished neck edge (about 1 st per bound-off st and 3 of every 4 rows along the sloped edges), then work ribbing to the depth you like.',
+      resultNote: 'Estimates use the gauge and measurements you entered. Stitch and row counts are rounded to whole numbers (a tie rounds up). Shoulder short rows are counted from the neck edge toward the armhole.',
+      noticeBadge: "[Creator's own products]",
+      noticeBody: "This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.",
+      noticeFree: 'Free: Gauge & Swatch Log (PDF) — $0',
+      noticeFreeDesc: 'Free 5-page printable gauge and swatch log plus abbreviation chart (EN & KR).',
+      noticeCalc: 'Gauge & Size Calculator — $9',
+      noticeCalcDesc: '4-in-1 spreadsheet: gauge converter, stitch & row calculator, yarn estimator, sleeve & raglan shaping (Excel + Google Sheets, EN & KR).',
+      noticePlanner: 'Knitting Planner (Notion + PDF) — $12',
+      noticePlannerDesc: 'Project planner with yarn, needle and gauge fields — Notion template and printable PDF.',
+      noticeBundle: 'Planner + Calculator bundle — $17 (save $4)',
+      noticeBundleDesc: 'Both products together at a lower price.',
+      noticeDesignerKit: 'Designer Grading & Tester Kit — $12',
+      noticeDesignerKitDesc: 'S–5XL grading sheet, tester pack and launch timeline for pattern designers (Excel + PDF + Notion spec).',
+      noticeDesignerBundle: 'Designer Launch All-in-One Bundle — $24 (save $7)',
+      noticeDesignerBundleDesc: 'Grading & tester kit plus the Indie Creator IP Checklist at a lower price.',
+      noticeTool1: 'Free web tool #1: Gauge & Size Converter →',
+      noticeTool1Note: 'Free — compare pattern gauge with yours and find your pattern size.',
+      noticeTool2: 'Free web tool #2: Even Spacing & Yarn Calculator →',
+      noticeTool2Note: 'Free — spread increases/decreases evenly across a row, and estimate balls of yarn & substitute yarn cost.',
+      noticeTool3: 'Free web tool #3: Needle Size & Yarn Ply Helper →',
+      noticeTool3Note: 'Free — needle & hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.',
+      noticeTool4: 'Free web tool #4: Stripe & Colorwork Planner →',
+      noticeTool4Note: 'Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.',
+      noticeTool5: 'Free web tool #5: Raglan & Circular Yoke Calculator →',
+      noticeTool5Note: 'Free — raglan & circular yoke stitch split, increase rounds, underarm cast-on and final bust & sleeve sizes.',
+      noticeTool6: 'Free web tool #6: Sleeve Decrease & Cuff Calculator →',
+      noticeTool6Note: 'Free — top-down sleeve decreases, cuff rib count check and sleeve silhouette.',
+      protoNote: 'Free web tool #7 · Links go to the maker\'s own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.',
+      faqTitle: 'FAQ',
+      faq1q: 'How are the shoulders and neck opening split?',
+      faq1a: 'Total stitches − neck opening stitches = the two shoulders; each shoulder gets half. The neck count is rounded to the nearest stitch, and if the remainder would be odd it shifts by 1 stitch so both shoulders are exactly equal (2 × shoulder + neck = total).',
+      faq2q: 'What does notation like 2-1-9 mean?',
+      faq2a: 'Rows–stitches–times: every 2 rows, decrease 1 stitch (at each neck edge), 9 times. Example 2-3-1, 2-2-3 = every 2 rows, 3 sts 1 time, then every 2 rows, 2 sts 3 times. All decrease rows are odd (RS) rows counted from row 1 = the center bind-off row.',
+      faq3q: 'How do short rows make the shoulder slope?',
+      faq3a: 'The shoulder is split into segments from the neck edge to the outer (armhole) edge. Each turn adds 2 rows to the neck side, so the neck side ends up taller than the outer shoulder edge — that height difference is the shoulder slope. Turns = slope rows ÷ 2, and the segments are the turn count + 1.',
+      faq4q: 'What if the numbers don’t divide evenly?',
+      faq4a: 'The tool distributes the remainder evenly: neck decreases that don’t fit the row count become larger decreases first (round neck curves steepest near the center, e.g. 2-3-1, 2-2-3); extra rows go to the later intervals (flatter near the shoulder); short-row stitches are split across the segments with the extra stitches on the neck-side segments first.',
+      faq5q: 'Is my input sent anywhere?',
+      faq5a: 'No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.',
+      footerNote: 'All calculations run in your browser. No inputs are sent or stored.',
+      copyHeader: 'Knitting Neckline & Shoulder Shaping Calculator (local draft)',
+      copyGaugeTpl: 'Gauge: {sg} sts × {rg} rows / 10 cm',
+      copyTotalTpl: 'Total: {t} sts = shoulder {s} + neck {n} + shoulder {s}',
+      copyNeckTpl: 'Neck opening: {w} × {g} sts/10 cm → {raw} → {n} sts · depth {d} → {R} rows',
+      copyNeckPlanRoundTpl: 'Round neck: row 1 bind off {c} center sts · each side {not} (rows {first} … {last})',
+      copyNeckPlanVneckTpl: 'V-neck: row 1 bind off {c} center sts (V point) · each side {not} (rows {first} … {last})',
+      copySlopeTpl: 'Shoulder slope: {h} → {sr} rows · {t} turns · {seg} segments ({segs}) · {method}',
+      copySlopeNone: 'Shoulder slope: straight (no short rows)',
+      copyBlockTpl: 'Short-row block: rows {a} … {b} · bind off all shoulder sts on row {c}',
+      copyTurnsTpl: 'Turning points (from the neck edge): {list}',
+      copyTurnItemTpl: 'T{i} row {row} after {fromEdge} sts ({cum} shoulder)',
+      errRequired: 'Enter a number.',
+      errPositiveNumber: 'Enter a number greater than 0.',
+      errNonNegative: 'Enter 0 or more.',
+      errInteger: 'Enter a whole number.',
+      errTooLarge: 'Enter {max} or less.',
+      errStitchGauge: 'Enter a stitch gauge from 0.1 to 200 sts per 10 cm.',
+      errRowGauge: 'Enter a row gauge from 0.1 to 400 rows per 10 cm.',
+      errTotalStsRange: 'Total stitches must be a whole number from 8 to 600.',
+      errTotalOutOfRange: 'This shoulder width and gauge give {n} stitches — it must be between 8 and 600.',
+      errNeckTooNarrow: 'The neck opening gives only {n} sts — widen it so it is at least 4 sts.',
+      errNeckTooWide: 'Neck opening ({neck} sts) leaves no room for two shoulders on {total} total sts. Narrow the neck or widen the shoulders.',
+      errDepthTooShallow: 'Neckline depth is only {R} row(s) at this row gauge — at least 3 rows are needed for the neck decreases. Increase the depth.',
+      errSlopeTooDeep: 'Shoulder slope ({sr} rows) needs at least {need} neckline rows, but the neckline depth is only {R} rows. Reduce the slope height or deepen the neckline.'
+    },
+    ko: {
+      docTitle: '뜨개 목둘레·어깨 경사 계산기 — 라운드넥·V넥 코 줄임 & 어깨 단축경사(Short Rows) 배분',
+      brand: '🧶 목둘레·어깨 경사 계산기',
+      h1: '뜨개 목둘레·어깨 경사 계산기',
+      lede: '플랫으로 뜨는 스웨터의 목둘레와 어깨 경사를 한 번에 계산해요. 전체 코수를 좌우 어깨와 목둘레로 정확히 나누고, 중앙 코막음과 단계별 목둘레 코줄임(2-1-9 표기), 어깨 경사 단축경사(Short Rows) 회전 지점과 구간별 콧수를 구해 도식으로 보여 줘요.',
+      sec1: '1 · 목둘레 유형·게이지',
+      sec2: '2 · 너비·목둘레·어깨 경사',
+      unitLabel: '길이 단위',
+      typeLabel: '목둘레 유형',
+      typeRound: '라운드넥',
+      typeVneck: 'V넥',
+      typeHint: '라운드넥: 목둘레의 약 40%를 중앙에서 코막음한 뒤 목 가장자리에서 곡선으로 단계별 코줄임을 해요. V넥: 중앙에서 1~2코를 막아 V 포인트를 만들고 양쪽 가장자리에서 일정하게 줄여 내려가요.',
+      stitchGaugeLabel: '코 게이지 (코 / 10 cm)',
+      rowGaugeLabel: '단 게이지 (단 / 10 cm)',
+      unitSts10: '코/10cm',
+      unitRows10: '단/10cm',
+      gaugeHint: '게이지는 10 cm 기준으로 입력해요. 모든 코수·단수는 정수로 반올림하고, 반반이면 올려요.',
+      wmodeWidth: '어깨너비',
+      wmodeSts: '총 콧수',
+      bodyWidthLabel: '전체 어깨너비 ({u})',
+      totalStsLabel: '어깨선 전체 콧수',
+      unitStsSuffix: '코',
+      neckWidthLabel: '목둘레 너비 ({u})',
+      neckDepthLabel: '목둘레 깊이 ({u})',
+      slopeHeightLabel: '어깨 경사 높이 ({u})',
+      methodLabel: '어깨 단축경사 방식',
+      methodGerman: 'German 단축경사 (GSD)',
+      methodWT: '감아서 회전 (W&T)',
+      methodHint: '두 방식 모두 같은 어깨 경사를 만들어요. German 단축경사는 실을 잡아당겨 더블 스티치를 만들고, W&T는 다음 코를 감아서 회전해요.',
+      calcBtn: '목둘레·어깨 경사 계산하기',
+      formTip: '모든 계산은 브라우저 안에서만 이뤄져요 — 전송·저장 없음.',
+      resultTitle: '목둘레·어깨 경사 결과',
+      copyBtn: '결과 복사',
+      copyDone: '복사됨!',
+      statSplit: '어깨 배분 (어깨 · 목둘레 · 어깨)',
+      statNeck: '목둘레 코수',
+      statCenter: '중앙 코막음',
+      statSideDec: '좌우 목줄임',
+      statDepth: '목둘레 깊이',
+      statSlope: '어깨 경사',
+      stsValueTpl: '{n}코',
+      rowsValueTpl: '{n}단',
+      turnsValueTpl: '{t}회전',
+      slopeValueNone: '일자',
+      splitValueTpl: '{s} · {n} · {s}',
+      splitSubTpl: '어깨 {s} + {s} + 목둘레 {n} = 전체 {t}코 — 정확히 일치 ✓',
+      summaryTpl: '{typeName} · 어깨 {s} + 목둘레 {n} + 어깨 {s} = 전체 {total}코 · 1단 중앙 {c}코 코막음 · 좌우 {not} · 목 깊이 {R}단 · 어깨 경사 {sr}단 / 회전 {turns}회 ({seg}구간, {method})',
+      summaryNoSlopeTpl: '{typeName} · 어깨 {s} + 목둘레 {n} + 어깨 {s} = 전체 {total}코 · 1단 중앙 {c}코 코막음 · 좌우 {not} · 목 깊이 {R}단 · 일자 어깨',
+      typeNameR: '라운드넥',
+      typeNameV: 'V넥',
+      methodNameG: 'German 단축경사',
+      methodNameWT: '감아서 회전',
+      neckSubTpl: '{w} × 10 cm당 {g}코 → {raw} → {n}코',
+      neckSubAdjTpl: '{w} × 10 cm당 {g}코 → {raw} → {n}코 (홀짝 보정)',
+      centerSubRoundTpl: '1단 · 목둘레 {n}코의 40% ≈ {raw}',
+      centerSubVneckTpl: '1단 · V 포인트 (목둘레 {n}코)',
+      sideDecSubTpl: '좌우 각 {d}코 · {not} ({first}…{last}단)',
+      depthSubTpl: '{d} × 10 cm당 {rg}단 → {raw} → {R}단',
+      slopeSubTpl: '{h} × 10 cm당 {rg}단 → {raw} → {sr}단 · {seg}구간',
+      slopeSubNone: '일자 어깨 (0 cm) — 어깨 코를 한 번에 코막음',
+      slopeSubOneTpl: '{h} × 10 cm당 {rg}단 → {raw} → {sr}단 · 회전 없음 (어깨 코가 적어 단축경사 생략)',
+      adjTitle: '보정 내역',
+      adjNeckParityTpl: '목둘레 코수를 {from} → {to}코로 보정했어요. 좌우 어깨가 똑같이 나뉘도록 ({total} − {neck} = {rest} → 어깨 {shoulder}코씩).',
+      adjCenterParityTpl: '중앙 코막음을 {c}코로 맞췄어요 — 목둘레 {neck}코의 40%는 {raw}이고, 양쪽이 똑같이 나뉘도록 목둘레와 같은 홀·짝의 가장 가까운 값이에요.',
+      adjSlopeEvenTpl: '어깨 경사 단수를 {raw} → {sr}단({t}회전)으로 맞췄어요. 회전 한 번에 2단씩 높이가 생겨요.',
+      adjTurnsCapTpl: '구간마다 최소 1코가 필요해(어깨 {s}코) 회전을 {rawT} → {t}회로 줄였어요.',
+      svgTitle: '목둘레·어깨 경사 도식',
+      svgAriaTpl: '목둘레·어깨 경사 도식: 전체 {t}코, 어깨 {s}코씩과 목둘레 {n}코(깊이 {R}단), 어깨 단축경사 회전 {turns}회.',
+      svgTotalTpl: '전체 {t}코',
+      svgSplitTpl: '어깨 {s} + 목 {n} + 어깨 {s}',
+      svgShoulderTpl: '어깨 {s}코',
+      svgNeckTpl: '목 {n}코 · 깊이 {R}단 · {cm}',
+      svgCenterTpl: '중앙 코막음 {c}코 · 1단',
+      svgSlopeTpl: '경사 {sr}단 · 회전 {t}회',
+      svgSlopeNone: '일자 어깨',
+      svgLegendTurn: '회전 지점',
+      neckPlanTitle: '목둘레 코줄임 계획',
+      notationNote: '표기 순서는 단–코–횟수: 2-1-9 = 2단마다 1코씩 9회.',
+      neckNotationRoundTpl: '라운드넥 · 1단: 중앙 {c}코 코막음 · 좌우: {not}',
+      neckNotationVneckTpl: 'V넥 · 1단: 중앙 {c}코 코막음 (V 포인트) · 좌우: {not}',
+      neckSummaryTpl: '좌우 각 {d}코 · {steps}단계 · 목둘레 {R}단 중 {first}…{last}단',
+      colStep: '단계',
+      colRow: '단',
+      colAction: '목둘레 작업',
+      colNeckLeft: '남은 목 코',
+      actionCenterTpl: '중앙 {c}코 코막음',
+      actionDecTpl: '목 가장자리 양쪽 {s}코씩 줄임',
+      actionDecPluralTpl: '목 가장자리 양쪽 {s}코씩 줄임',
+      neckHowNote: '남은 목 코 = 그 단 뒤 양쪽에 아직 남아 있는 목둘레 코수(양쪽 합). 코줄임은 모두 겉단(홀수 단)에 하며, 1단 = 중앙 코막음 단부터 세요.',
+      slopePlanTitle: '어깨 경사 — 단축경사(Short Rows)',
+      slopeSummaryTpl: '어깨 한쪽 {s}코 · 경사 {h} → {sr}단(짝수) · 회전 {t}회 · {seg}구간 ({segs}) · {method}',
+      slopeSummaryNone: '일자 어깨 — 단축경사가 필요 없어요. 마지막 단에서 어깨 코를 한 번에 코막음하세요.',
+      turnListTpl: '회전 지점 — 목 가장자리에서부터 (괄호는 어깨 코 기준): {list}',
+      turnItemTpl: 'T{i} {row}단: {fromEdge}코 (어깨 {cum}코)',
+      turnNone: '회전 지점 없음 (일자 어깨).',
+      colSeg: '구간 (목 → 바깥)',
+      colSegSts: '어깨 코수',
+      colCum: '누적',
+      colSegRows: '뜨는 단수',
+      colTurn: '회전 단',
+      segTurnYesTpl: '{row}단에서 회전',
+      segTurnNo: '— (마지막 구간)',
+      slopeNote: '구간은 목 가장자리에서 바깥(암홀) 쪽으로 세요. 회전 1회마다 2단씩 높이가 더해져 목 쪽이 바깥쪽보다 높아지고, 그 차이가 어깨 경사예요.',
+      rowPlanTitle: '매 단 실행표',
+      rowNote: '1단 = 중앙 코막음 단부터 세요. 두 칸에 모두 작업이 있으면 목둘레 코줄임을 먼저(목 가장자리에서) 하고, 이어서 어깨 단축경사를 해요. RS = 겉단, WS = 안단.',
+      colSide: '면',
+      colNeckline: '목둘레',
+      colShoulder: '어깨 단축경사',
+      sideRS: '겉단',
+      sideWS: '안단',
+      rowNeckCenterTpl: '중앙 {c}코 코막음',
+      rowNeckDecTpl: '목 가장자리 양쪽 {s}코씩 줄임',
+      rowNeckDecPluralTpl: '목 가장자리 양쪽 {s}코씩 줄임',
+      rowNone: '—',
+      rowShTurnTpl: '목 가장자리에서 {n}코까지 뜨고 회전 ({m})',
+      rowShPurlTpl: '{n}코 안뜨기로 되돌아오기',
+      rowShFinalTpl: '전체 {n}코 뜨기 (더블 스티치 정리), 회전 안 함',
+      rowShFinalPurlTpl: '전체 {n}코 안뜨기로 되돌아오기',
+      rowShBindOffTpl: '어깨 {s}코 모두 코막음',
+      mGSD: 'GSD',
+      mWT: 'W&T',
+      guideTitle: '뜨는 방법',
+      guideAtSameTimeTpl: 'AT THE SAME TIME: 어깨 단축경사는 {a}…{b}단에서 목둘레 코줄임과 함께 진행해요. 겉단마다 목 가장자리 코줄임을 먼저 하고, 그다음 목 가장자리에서부터 단축경사 구간을 떠요.',
+      guideAtSameTimeNone: '단축경사 없음: 목둘레 계획대로 코줄임을 한 뒤 어깨 코를 한 번에 코막음하세요.',
+      guideMethodGerman: 'German 단축경사(GSD): 회전한 뒤 첫 코를 안뜨기 방향으로 미끄러뜨리고 실을 앞으로 가져가 당겨 더블 스티치를 만들어요. 다음 행에서 더블 스티치는 1코처럼 함께 떠요.',
+      guideMethodWT: '감아서 회전(W&T): 회전 전에 다음 코를 감고(안뜨기 방향으로 미끄러뜨려 실을 돌린 뒤 되돌리기) 회전한 뒤, 나중에 감긴 실을 코와 함께 떠요.',
+      guideBindOffAltTpl: '단축경사 대신 코막음으로 하려면: 암홀 쪽 가장자리에서 2단마다 바깥 구간부터 목 쪽 순서로 {list}코씩 코막음하세요.',
+      guideBindOffNone: '일자 어깨: 마지막 목둘레 단에서 어깨 코를 함께 코막음하세요.',
+      guideDouble: '더블 스티치(GSD)나 감긴 코(W&T)를 만나면 코와 함께 1코처럼 떠서 구멍이 생기지 않게 해요.',
+      guideNeckband: '목 밴드: 완성된 목 가장자리를 따라 코를 주워(코막은 코는 1코당 1코, 경사진 가장자리는 4단당 3코 정도) 원하는 너비만큼 고무뜨기로 마무리해요.',
+      resultNote: '입력한 게이지와 치수 기준 추정이에요. 코수·단수는 정수로 반올림하며 반반이면 올려요. 어깨 단축경사는 목 가장자리에서 암홀 쪽으로 세요.',
+      noticeBadge: '[본인 제작 상품 안내]',
+      noticeBody: '이 무료 도구는 니팅인더사우나를 운영하는 제작자가 직접 만들었어요. 아래 링크는 제작자의 무료·유료 상품으로 연결돼요.',
+      noticeFree: '무료: 게이지 & 스와치 기록지 (PDF) — $0',
+      noticeFreeDesc: '무료 5쪽 인쇄용 게이지·스와치 기록지 + 약어표 (한·영).',
+      noticeCalc: '게이지·사이즈 계산기 — $9',
+      noticeCalcDesc: '게이지 변환·코/단 계산·실 소요량 추정·소매/래글런 늘림 계산 4-in-1 스프레드시트 (엑셀·구글 시트, 한·영).',
+      noticePlanner: '뜨개 플래너 (노션 + PDF) — $12',
+      noticePlannerDesc: '실·바늘·게이지 칸이 있는 프로젝트 플래너 — 노션 템플릿과 인쇄용 PDF.',
+      noticeBundle: '플래너 + 계산기 번들 — $17 ($4 절약)',
+      noticeBundleDesc: '두 상품을 함께 더 저렴하게.',
+      noticeDesignerKit: '디자이너 그레이딩·테스터 키트 — $12',
+      noticeDesignerKitDesc: '도안 디자이너용 S~5XL 그레이딩 시트·테스터 팩·런칭 타임라인 (엑셀 + PDF + 노션 스펙).',
+      noticeDesignerBundle: '디자이너 런칭 올인원 번들 — $24 ($7 절약)',
+      noticeDesignerBundleDesc: '그레이딩·테스터 키트 + 인디 크리에이터 IP 체크리스트를 더 저렴하게.',
+      noticeTool1: '무료 웹툴 1탄: 뜨개 게이지·사이즈 환산기 →',
+      noticeTool1Note: '무료 — 도안 게이지와 내 게이지를 비교해 도안 사이즈를 찾아요.',
+      noticeTool2: '무료 웹툴 2탄: 코 늘림·줄임 균등 배분 & 실 소요량 계산기 →',
+      noticeTool2Note: '무료 — 한 단 안에서 늘림·줄임을 균등하게 배분하고, 실 볼 수와 대체 실 비용을 계산해요.',
+      noticeTool3: '무료 웹툴 3탄: 바늘 호수·합사 계산기 →',
+      noticeTool3Note: '무료 — 바늘·코바늘 호수 변환(mm·US·UK·JP 号), 합사 실 굵기 계산, 한·영·일 뜨개 약어 검색.',
+      noticeTool4: '무료 웹툴 4탄: 스트라이프·배색 플래너 →',
+      noticeTool4Note: '무료 — 2~5색 스트라이프를 미리 보고 색상별 필요 단수·미터·그램을 계산해요.',
+      noticeTool5: '무료 웹툴 5탄: 래글런·요크 코 배분 계산기 →',
+      noticeTool5Note: '무료 — 래글런·원형 요크 코 배분, 늘림 횟수, 언더암 코잡기, 최종 가슴·소매 둘레를 계산해요.',
+      noticeTool6: '무료 웹툴 6탄: 소매 감소·커프스 계산기 →',
+      noticeTool6Note: '무료 — 탑다운 소매 감소, 커프스 고무뜨기 코수 보정, 소매 실루엣 미리보기.',
+      protoNote: '무료 웹툴 7탄 · 링크는 제작자의 Gumroad 상품으로 연결돼요 · 모든 계산은 서버·로그인·쿠키 없이 브라우저 안에서 실행됩니다.',
+      faqTitle: '자주 묻는 질문',
+      faq1q: '어깨와 목둘레 코수는 어떻게 나눠지나요?',
+      faq1a: '전체 코수 − 목둘레 코수 = 좌우 어깨, 나머지 절반이 어깨 한쪽 코수예요. 목둘레 코수는 가장 가까운 정수로 반올림하고, 남는 코수가 홀수가 되면 1코 조정해 좌우 어깨가 정확히 같게(어깨 × 2 + 목둘레 = 전체) 맞춰요.',
+      faq2q: '2-1-9 같은 표기는 무슨 뜻인가요?',
+      faq2a: '단–코–횟수 순서예요: 2단마다 1코씩(목 가장자리 양쪽) 9회. 예: 2-3-1, 2-2-3 = 2단마다 3코씩 1회, 그다음 2단마다 2코씩 3회. 코줄임은 모두 1단(중앙 코막음 단)부터 센 홀수(겉)단에서 해요.',
+      faq3q: '단축경사로 어깨 경사가 어떻게 만들어지나요?',
+      faq3a: '어깨 코를 목 가장자리에서 바깥(암홀) 쪽으로 여러 구간으로 나눠요. 회전 1회마다 목 쪽에 2단이 더해져 목 쪽이 바깥 어깨 끝보다 높아지고, 그 높이 차이가 어깨 경사예요. 회전 횟수 = 경사 단수 ÷ 2, 구간 수 = 회전 + 1이에요.',
+      faq4q: '숫자가 나누어떨어지지 않으면요?',
+      faq4a: '나머지는 고르게 배분해요. 단수 안에 다 들어가지 않는 목둘레 코줄임은 초반에 더 크게 줄이고(라운드넥은 중앙 쪽이 급커브 — 예: 2-3-1, 2-2-3), 남는 단수는 뒤쪽 간격에 더해요(어깨 쪽은 완만). 단축경사 코수는 구간에 나눠 담고 남는 코는 목 쪽 구간부터 1코씩 더해요.',
+      faq5q: '입력한 값이 어디로 전송되나요?',
+      faq5a: '아니요. 모든 계산은 브라우저 안에서만 이뤄지고 서버·로그인·쿠키·추적이 없어요.',
+      footerNote: '모든 계산은 브라우저 안에서 실행돼요. 입력값은 전송·저장되지 않아요.',
+      copyHeader: '뜨개 목둘레·어깨 경사 계산기 (로컬 초안)',
+      copyGaugeTpl: '게이지: {sg}코 × {rg}단 / 10 cm',
+      copyTotalTpl: '전체: {t}코 = 어깨 {s} + 목둘레 {n} + 어깨 {s}',
+      copyNeckTpl: '목둘레: {w} × 10 cm당 {g}코 → {raw} → {n}코 · 깊이 {d} → {R}단',
+      copyNeckPlanRoundTpl: '라운드넥: 1단 중앙 {c}코 코막음 · 좌우 {not} ({first}…{last}단)',
+      copyNeckPlanVneckTpl: 'V넥: 1단 중앙 {c}코 코막음 (V 포인트) · 좌우 {not} ({first}…{last}단)',
+      copySlopeTpl: '어깨 경사: {h} → {sr}단 · 회전 {t}회 · {seg}구간 ({segs}) · {method}',
+      copySlopeNone: '어깨 경사: 일자 (단축경사 없음)',
+      copyBlockTpl: '단축경사 구간: {a}…{b}단 · {c}단에서 어깨 코 모두 코막음',
+      copyTurnsTpl: '회전 지점 (목 가장자리부터): {list}',
+      copyTurnItemTpl: 'T{i} {row}단 가장자리에서 {fromEdge}코 (어깨 {cum}코)',
+      errRequired: '숫자를 입력해 주세요.',
+      errPositiveNumber: '0보다 큰 숫자를 입력해 주세요.',
+      errNonNegative: '0 이상의 숫자를 입력해 주세요.',
+      errInteger: '정수를 입력해 주세요.',
+      errTooLarge: '{max} 이하로 입력해 주세요.',
+      errStitchGauge: '코 게이지는 10 cm당 0.1~200코 사이로 입력해 주세요.',
+      errRowGauge: '단 게이지는 10 cm당 0.1~400단 사이로 입력해 주세요.',
+      errTotalStsRange: '전체 콧수는 8~600 사이의 정수로 입력해 주세요.',
+      errTotalOutOfRange: '이 어깨너비와 게이지로는 전체가 {n}코예요 — 8~600코 사이여야 해요.',
+      errNeckTooNarrow: '목둘레 코수가 {n}코뿐이에요 — 최소 4코가 되도록 너비를 넓혀 주세요.',
+      errNeckTooWide: '목둘레({neck}코)가 너무 넓어 전체 {total}코에서 좌우 어깨가 남지 않아요. 목둘레를 줄이거나 어깨너비를 늘려 주세요.',
+      errDepthTooShallow: '이 단 게이지에서 목둘레 깊이가 {R}단뿐이에요 — 목둘레 코줄임에는 최소 3단이 필요해요. 깊이를 늘려 주세요.',
+      errSlopeTooDeep: '어깨 경사({sr}단)는 목둘레 깊이가 최소 {need}단은 되어야 들어가요. 지금 목둘레 깊이는 {R}단이에요. 경사 높이를 줄이거나 목둘레를 깊게 해 주세요.'
+    }
+  };
+
+  var state = {
+    lang: 'en',
+    unit: 'cm',
+    neckType: 'round',
+    widthMode: 'width',
+    srMethod: 'german',
+    resultShown: false,
+    lastResult: null,
+    lastErrors: []
+  };
+
+  /* ============================================================
+   * Helpers
+   * ============================================================ */
+  function $(id) { return document.getElementById(id); }
+  function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) != null ? I18N[state.lang][key] : key; }
+  function fill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return (map && map[k] != null) ? String(map[k]) : m;
+    });
+  }
+  function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+  function trimNum(n) { return String(Math.round(n * 100) / 100); }
+  function trim3(n) { return String(Math.round(n * 1000) / 1000); }
+  function fmtPx(v) { return String(Math.round(v * 10) / 10); }
+  function parseNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    if (v == null) return NaN;
+    var s = String(v).trim().replace(/,/g, '');
+    if (s === '') return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function isInt(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+  function toCm(value, unit) { return unit === 'in' ? value * 2.54 : value; }
+  function fromCm(cm, unit) { return unit === 'in' ? cm / 2.54 : cm; }
+  function fmtLen(cm) { return fmt1(fromCm(cm, state.unit)) + ' ' + state.unit; }
+  function typeName(type) { return t(type === 'vneck' ? 'typeNameV' : 'typeNameR'); }
+  function methodName(m) { return t(m === 'wt' ? 'methodNameWT' : 'methodNameG'); }
+
+  function applyLangToDom() {
+    document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'en';
+    document.title = t('docTitle');
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute('data-i18n');
+      var val = t(key);
+      if (val.indexOf('{u}') !== -1) val = val.replace('{u}', state.unit);
+      els[i].textContent = val;
+    }
+    var unitSuffixes = document.querySelectorAll('.unit-suffix');
+    for (var m = 0; m < unitSuffixes.length; m++) unitSuffixes[m].textContent = state.unit;
+  }
+
+  /* ============================================================
+   * Pure calculation (exposed on window.NeckShoulderCalc)
+   * ============================================================ */
+  function calculate(input, opts) {
+    opts = opts || {};
+    var errs = [];
+    function addErr(field, code, params) { errs.push({ field: field, code: code, params: params || {} }); }
+
+    var unit = input.unit === 'in' ? 'in' : 'cm';
+    var neckType = input.neckType === 'vneck' ? 'vneck' : 'round';
+    var widthMode = input.widthMode === 'sts' ? 'sts' : 'width';
+    var srMethod = input.srMethod === 'wt' ? 'wt' : 'german';
+
+    // --- Gauge ---
+    var sg = parseNum(input.stitchGauge);
+    var rg = parseNum(input.rowGauge);
+    if (isNaN(sg)) addErr('stitchGauge', 'errRequired');
+    else if (sg <= 0) addErr('stitchGauge', 'errPositiveNumber');
+    else if (sg > 200) addErr('stitchGauge', 'errStitchGauge');
+    if (isNaN(rg)) addErr('rowGauge', 'errRequired');
+    else if (rg <= 0) addErr('rowGauge', 'errPositiveNumber');
+    else if (rg > 400) addErr('rowGauge', 'errRowGauge');
+
+    // --- Total stitches / shoulder width ---
+    var totalSts = 0, bodyWidthCm = 0, totalInputVal = NaN;
+    if (widthMode === 'sts') {
+      var ts = parseNum(input.totalSts);
+      totalInputVal = ts;
+      if (isNaN(ts)) addErr('totalSts', 'errRequired');
+      else if (!isInt(ts)) addErr('totalSts', 'errInteger');
+      else if (ts < 8 || ts > 600) addErr('totalSts', 'errTotalStsRange');
+      else totalSts = ts;
+    } else {
+      var bw = parseNum(input.bodyWidth);
+      bodyWidthCm = toCm(bw, unit);
+      if (isNaN(bw)) addErr('bodyWidth', 'errRequired');
+      else if (bw <= 0) addErr('bodyWidth', 'errPositiveNumber');
+      else if (bodyWidthCm > 120) addErr('bodyWidth', 'errTooLarge', { max: fmt1(fromCm(120, unit)) + ' ' + unit });
+    }
+
+    // --- Neck opening width ---
+    var nw = parseNum(input.neckWidth);
+    var neckWidthCm = toCm(nw, unit);
+    if (isNaN(nw)) addErr('neckWidth', 'errRequired');
+    else if (nw <= 0) addErr('neckWidth', 'errPositiveNumber');
+    else if (neckWidthCm > 100) addErr('neckWidth', 'errTooLarge', { max: fmt1(fromCm(100, unit)) + ' ' + unit });
+
+    // --- Neck depth ---
+    var nd = parseNum(input.neckDepth);
+    var neckDepthCm = toCm(nd, unit);
+    if (isNaN(nd)) addErr('neckDepth', 'errRequired');
+    else if (nd <= 0) addErr('neckDepth', 'errPositiveNumber');
+    else if (neckDepthCm > 40) addErr('neckDepth', 'errTooLarge', { max: fmt1(fromCm(40, unit)) + ' ' + unit });
+
+    // --- Shoulder slope height ---
+    var sh = parseNum(input.slopeHeight);
+    var slopeHeightCm = toCm(sh, unit);
+    if (isNaN(sh)) addErr('slopeHeight', 'errRequired');
+    else if (sh < 0) addErr('slopeHeight', 'errNonNegative');
+    else if (slopeHeightCm > 20) addErr('slopeHeight', 'errTooLarge', { max: fmt1(fromCm(20, unit)) + ' ' + unit });
+
+    if (errs.length > 0) return { ok: false, errors: errs };
+
+    // --- Total stitches from width ---
+    var totalRaw = 0;
+    if (widthMode === 'width') {
+      totalRaw = bodyWidthCm * sg / 10;
+      totalSts = Math.round(totalRaw);
+      if (totalSts < 8 || totalSts > 600) {
+        addErr('bodyWidth', 'errTotalOutOfRange', { n: totalSts });
+        return { ok: false, errors: errs };
+      }
+    }
+
+    // --- Neck stitches & parity ---
+    var neckRaw = neckWidthCm * sg / 10;
+    var n0 = Math.round(neckRaw);
+    var neckSts = n0;
+    var neckAdjusted = false;
+    if (Math.abs(totalSts - n0) % 2 !== 0) {
+      if (Math.abs((n0 + 1) - neckRaw) <= Math.abs((n0 - 1) - neckRaw)) neckSts = n0 + 1;
+      else neckSts = n0 - 1;
+      neckAdjusted = true;
+    }
+    if (neckSts < 4) { addErr('neckWidth', 'errNeckTooNarrow', { n: neckSts }); return { ok: false, errors: errs }; }
+    if (neckSts > totalSts - 2) { addErr('neckWidth', 'errNeckTooWide', { neck: neckSts, total: totalSts }); return { ok: false, errors: errs }; }
+
+    var shoulderSts = (totalSts - neckSts) / 2;
+
+    // --- Center bind-off & side decreases ---
+    var centerTarget = neckSts * 0.4;
+    var centerSts = 0;
+    var centerAdjusted = false;
+    if (neckType === 'round') {
+      var c0 = Math.round(centerTarget);
+      if (Math.abs(c0 - neckSts) % 2 !== 0) {
+        if (Math.abs((c0 + 1) - centerTarget) <= Math.abs((c0 - 1) - centerTarget)) centerSts = c0 + 1;
+        else centerSts = c0 - 1;
+      } else {
+        centerSts = c0;
+      }
+      var minC = (neckSts % 2 === 0) ? 2 : 3;
+      var maxC = neckSts - 2;
+      if (centerSts < minC) centerSts = minC;
+      if (centerSts > maxC) centerSts = maxC;
+      centerAdjusted = centerSts !== c0;
+    } else {
+      centerSts = (neckSts % 2 === 0) ? 2 : 1;
+    }
+    var sideDec = (neckSts - centerSts) / 2;
+
+    // --- Depth rows ---
+    var depthRows = Math.round(neckDepthCm * rg / 10);
+    if (depthRows < 3) { addErr('neckDepth', 'errDepthTooShallow', { R: depthRows }); return { ok: false, errors: errs }; }
+
+    // --- Shoulder slope rows & turns ---
+    var slopeRaw = slopeHeightCm * rg / 10;
+    var slopeRows = 0, turns = 0, rawTurns = 0, turnsCapped = false, slopeEvenAdj = false;
+    if (slopeHeightCm > 0) {
+      slopeRows = Math.max(2, Math.round(slopeRaw / 2) * 2);
+      rawTurns = slopeRows / 2;
+      var maxTurns = shoulderSts - 1;
+      if (rawTurns > maxTurns) {
+        turns = Math.max(0, maxTurns);
+        slopeRows = 2 * turns;
+        turnsCapped = true;
+      } else {
+        turns = rawTurns;
+      }
+      slopeEvenAdj = !turnsCapped && Math.abs(slopeRows - slopeRaw) > 0.05 && Math.round(slopeRaw) !== slopeRows;
+    }
+    if (turns >= 1 && depthRows < slopeRows + 2) {
+      addErr('slopeHeight', 'errSlopeTooDeep', { sr: slopeRows, need: slopeRows + 2, R: depthRows });
+      return { ok: false, errors: errs };
+    }
+
+    // --- Stepwise neckline events ---
+    var Q = Math.floor((depthRows - 1) / 2);
+    var events = [];
+    var row = 1;
+    if (sideDec <= Q) {
+      var base = Math.floor(Q / sideDec), rem = Q % sideDec;
+      for (var i = 1; i <= sideDec; i++) {
+        var u = base + (i > sideDec - rem ? 1 : 0);
+        row += 2 * u;
+        events.push({ i: i, row: row, sts: 1, interval: 2 * u });
+      }
+    } else {
+      var base2 = Math.floor(sideDec / Q), rem2 = sideDec % Q;
+      for (var j = 1; j <= Q; j++) {
+        var st = base2 + (j <= rem2 ? 1 : 0);
+        row += 2;
+        events.push({ i: j, row: row, sts: st, interval: 2 });
+      }
+    }
+
+    // --- Notation blocks (rows-stitches-times) ---
+    var blocks = [];
+    for (var e = 0; e < events.length; e++) {
+      var ev = events[e];
+      var last = blocks[blocks.length - 1];
+      if (last && last.interval === ev.interval && last.sts === ev.sts) last.count++;
+      else blocks.push({ interval: ev.interval, sts: ev.sts, count: 1 });
+    }
+    var notation = blocks.map(function (b) { return b.interval + '-' + b.sts + '-' + b.count; }).join(', ');
+
+    // --- Short-row segments ---
+    var segCount = turns > 0 ? turns + 1 : 1;
+    var sbase = Math.floor(shoulderSts / segCount), srem = shoulderSts - sbase * segCount;
+    var segments = [];
+    var cum = 0;
+    for (var s = 1; s <= segCount; s++) {
+      var a = sbase + (s <= srem ? 1 : 0);
+      cum += a;
+      segments.push({ idx: s, sts: a, cum: cum, rowsWorked: turns > 0 ? 2 * (turns + 2 - s) : 0, turn: turns > 0 && s <= turns });
+    }
+
+    // --- Short-row block row numbers ---
+    var blockRows = turns > 0 ? 2 * turns + 2 : 0;
+    var blockEnd = depthRows % 2 === 0 ? depthRows : depthRows - 1;
+    var blockStart = turns > 0 ? (blockEnd - blockRows + 1) : 0;
+    var bindOffRow = blockEnd + 1;
+    var maxRow = Math.max(depthRows, bindOffRow);
+
+    // --- Row-by-row plan ---
+    var eventByRow = {};
+    for (var e2 = 0; e2 < events.length; e2++) eventByRow[events[e2].row] = events[e2];
+
+    var rowPlan = [];
+    for (var r = 1; r <= maxRow; r++) {
+      var side = (r % 2 === 1) ? 'RS' : 'WS';
+      var neck = null;
+      if (r === 1) neck = { kind: 'center', sts: centerSts };
+      else if (eventByRow[r]) neck = { kind: 'dec', sts: eventByRow[r].sts };
+      var remThrough = 0;
+      for (var e3 = 0; e3 < events.length; e3++) if (events[e3].row <= r) remThrough += events[e3].sts;
+      var neckLeft = neckSts - centerSts - 2 * remThrough;
+      var shoulder = null;
+      if (turns > 0 && r >= blockStart && r <= blockEnd) {
+        var local = r - blockStart + 1;
+        var drem = sideDec - remThrough;
+        if (local % 2 === 1) {
+          var k = (local + 1) / 2;
+          var cseg = segments[k - 1].cum;
+          shoulder = { kind: k <= turns ? 'turn' : 'final', sts: drem + cseg, cum: cseg, level: k };
+        } else {
+          var k2 = local / 2;
+          var cseg2 = segments[k2 - 1].cum;
+          shoulder = { kind: k2 <= turns ? 'purl' : 'finalPurl', sts: drem + cseg2, cum: cseg2, level: k2 };
+        }
+      } else if (r === bindOffRow) {
+        shoulder = { kind: 'bindOff', sts: shoulderSts };
+      }
+      rowPlan.push({ row: r, side: side, neck: neck, neckLeft: neckLeft, shoulder: shoulder });
+    }
+
+    // --- Turning point list ---
+    var turnList = [];
+    for (var tk = 1; tk <= turns; tk++) {
+      var trow = blockStart + 2 * (tk - 1);
+      var remAt = 0;
+      for (var e4 = 0; e4 < events.length; e4++) if (events[e4].row <= trow) remAt += events[e4].sts;
+      var fromEdge = (sideDec - remAt) + segments[tk - 1].cum;
+      turnList.push({ i: tk, row: trow, fromEdge: fromEdge, cum: segments[tk - 1].cum });
+    }
+
+    return {
+      ok: true,
+      unit: unit,
+      neckType: neckType,
+      widthMode: widthMode,
+      srMethod: srMethod,
+      stitchGauge: sg,
+      rowGauge: rg,
+      totalSts: totalSts,
+      totalRaw: totalRaw,
+      bodyWidthCm: bodyWidthCm,
+      totalInputVal: totalInputVal,
+      neckWidthCm: neckWidthCm,
+      neckRaw: neckRaw,
+      neckSts: neckSts,
+      neckStsRaw: n0,
+      neckAdjusted: neckAdjusted,
+      shoulderSts: shoulderSts,
+      centerTarget: centerTarget,
+      centerSts: centerSts,
+      centerAdjusted: centerAdjusted,
+      sideDec: sideDec,
+      depthRows: depthRows,
+      neckDepthCm: neckDepthCm,
+      slopeHeightCm: slopeHeightCm,
+      slopeRaw: slopeRaw,
+      slopeRows: slopeRows,
+      turns: turns,
+      rawTurns: rawTurns,
+      turnsCapped: turnsCapped,
+      slopeEvenAdj: slopeEvenAdj,
+      segCount: segCount,
+      segments: segments,
+      events: events,
+      blocks: blocks,
+      notation: notation,
+      Q: Q,
+      blockStart: blockStart,
+      blockEnd: blockEnd,
+      blockRows: blockRows,
+      bindOffRow: bindOffRow,
+      maxRow: maxRow,
+      rowPlan: rowPlan,
+      turnList: turnList,
+      neckFirstRow: events[0].row,
+      neckLastRow: events[events.length - 1].row
+    };
+  }
+
+  window.NeckShoulderCalc = {
+    version: '1.0',
+    calculate: calculate,
+    parseNum: parseNum,
+    toCm: toCm,
+    fromCm: fromCm,
+    fmt1: fmt1
+  };
+
+  /* ============================================================
+   * DOM input / validation
+   * ============================================================ */
+  var FIELD_IDS = ['stitchGauge', 'rowGauge', 'totalSts', 'bodyWidth', 'neckWidth', 'neckDepth', 'slopeHeight'];
+  function readInputs() {
+    return {
+      unit: state.unit,
+      neckType: state.neckType,
+      widthMode: state.widthMode,
+      srMethod: state.srMethod,
+      stitchGauge: $('stitchGauge').value,
+      rowGauge: $('rowGauge').value,
+      totalSts: $('totalSts').value,
+      bodyWidth: $('bodyWidth').value,
+      neckWidth: $('neckWidth').value,
+      neckDepth: $('neckDepth').value,
+      slopeHeight: $('slopeHeight').value
+    };
+  }
+
+  function clearErrors() {
+    var errs = document.querySelectorAll('.error');
+    for (var i = 0; i < errs.length; i++) { errs[i].textContent = ''; errs[i].hidden = true; }
+    var wraps = document.querySelectorAll('.has-error');
+    for (var j = 0; j < wraps.length; j++) wraps[j].classList.remove('has-error');
+    state.lastErrors = [];
+  }
+
+  function showErrors(errors) {
+    clearErrors();
+    state.lastErrors = errors;
+    for (var i = 0; i < errors.length; i++) {
+      var e = errors[i];
+      var el = $('err-' + e.field);
+      var txt = fill(t(e.code), e.params || {});
+      if (el) { el.textContent = txt; el.hidden = false; }
+      var wrap = $('wrap-' + e.field);
+      if (wrap) wrap.classList.add('has-error');
+    }
+  }
+
+  function hideResult() {
+    $('resultCard').hidden = true;
+    state.resultShown = false;
+  }
+
+  /* ============================================================
+   * SVG neckline & shoulder diagram
+   * ============================================================ */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs) {
+    var el = document.createElementNS(SVG_NS, name);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]);
+      }
+    }
+    return el;
+  }
+  function svgText(x, y, text, attrs) {
+    var el = svgEl('text', attrs || {});
+    el.setAttribute('x', x);
+    el.setAttribute('y', y);
+    el.textContent = text;
+    return el;
+  }
+  function pathFrom(points, close) {
+    var d = '';
+    for (var i = 0; i < points.length; i++) {
+      d += (i === 0 ? 'M ' : ' L ') + fmtPx(points[i][0]) + ' ' + fmtPx(points[i][1]);
+    }
+    return close ? (d + ' Z') : d;
+  }
+
+  function drawNeck(res) {
+    var svg = $('neckSvg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('aria-label', fill(t('svgAriaTpl'), {
+      t: res.totalSts, s: res.shoulderSts, n: res.neckSts, R: res.depthRows, turns: res.turns
+    }));
+
+    var leftX = 30, rightX = 290, cx = 160;
+    var pieceW = rightX - leftX;
+    var yTop = 58, bottomY = 376;
+    var rowsMax = Math.max(res.depthRows, res.slopeRows, 1);
+    var pxPerRow = Math.min(13, (bottomY - yTop - 40) / rowsMax);
+    var pxPerSt = pieceW / res.totalSts;
+
+    var xLN = cx - (res.neckSts / 2) * pxPerSt;
+    var xRN = cx + (res.neckSts / 2) * pxPerSt;
+    var yOuter = yTop + res.slopeRows * pxPerRow;
+    var yB = yTop + res.depthRows * pxPerRow;
+
+    // Shoulder staircase (from neck top to outer point)
+    function stair(x0, y0, dir) {
+      var pts = [[x0, y0]];
+      var x = x0, y = y0;
+      for (var j = 0; j < res.segments.length; j++) {
+        x += dir * res.segments[j].sts * pxPerSt;
+        pts.push([x, y]);
+        if (j < res.segments.length - 1) {
+          y += 2 * pxPerRow;
+          pts.push([x, y]);
+        }
+      }
+      return pts;
+    }
+    var leftStair = stair(xLN, yTop, -1);
+    var rightStair = stair(xRN, yTop, 1);
+
+    // Neck opening boundary: left top -> bottom -> right top
+    var neckPts = [];
+    var xL = xLN;
+    neckPts.push([xL, yTop]);
+    for (var k = res.events.length - 1; k >= 0; k--) {
+      var ev = res.events[k];
+      var yy = yTop + (res.depthRows - ev.row) * pxPerRow;
+      neckPts.push([xL, yy]);
+      xL += ev.sts * pxPerSt;
+      neckPts.push([xL, yy]);
+    }
+    neckPts.push([xL, yB]);
+    neckPts.push([cx + (res.centerSts / 2) * pxPerSt, yB]);
+    var xR = cx + (res.centerSts / 2) * pxPerSt;
+    for (var i = 0; i < res.events.length; i++) {
+      var ev2 = res.events[i];
+      var yy2 = yTop + (res.depthRows - ev2.row) * pxPerRow;
+      neckPts.push([xR, yy2]);
+      xR += ev2.sts * pxPerSt;
+      neckPts.push([xR, yy2]);
+    }
+    neckPts.push([xRN, yTop]);
+
+    // Piece outline
+    var outline = [[leftX, bottomY], [leftX, yOuter]];
+    outline = outline.concat(leftStair.slice().reverse());
+    outline = outline.concat(neckPts);
+    outline = outline.concat(rightStair);
+    outline = outline.concat([[rightX, yOuter], [rightX, bottomY]]);
+    svg.appendChild(svgEl('path', { d: pathFrom(outline, true), fill: '#ffffff', stroke: '#b0492f', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+    svg.appendChild(svgEl('path', { d: pathFrom(neckPts, true), fill: '#fbede8', stroke: '#b0492f', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+
+    // Turning-point dots (corner of each step)
+    for (var tk = 0; tk < res.turnList.length; tk++) {
+      var tp = res.turnList[tk];
+      var dotX = xLN - tp.cum * pxPerSt;
+      var dotY = yTop + 2 * tk * pxPerRow;
+      svg.appendChild(svgEl('circle', { cx: dotX, cy: dotY, r: 3.2, fill: '#b0492f' }));
+      svg.appendChild(svgEl('line', {
+        x1: dotX, y1: dotY, x2: dotX, y2: dotY + 2 * pxPerRow * 0, stroke: '#b0492f', 'stroke-width': 0
+      }));
+    }
+
+    // Legend
+    svg.appendChild(svgEl('circle', { cx: 14, cy: 14, r: 3.2, fill: '#b0492f' }));
+    svg.appendChild(svgText(22, 18, res.turns > 0 ? t('svgLegendTurn') : t('svgSlopeNone'), { 'font-size': 10.5, 'font-weight': 700, fill: '#6d6057' }));
+
+    // Top labels
+    svg.appendChild(svgText(cx, 18, fill(t('svgTotalTpl'), { t: res.totalSts }), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2320' }));
+    svg.appendChild(svgText(cx, 34, fill(t('svgSplitTpl'), { s: res.shoulderSts, n: res.neckSts }), { 'text-anchor': 'middle', 'font-size': 10.8, 'font-weight': 700, fill: '#6d6057' }));
+
+    // Shoulder labels
+    var leftCenter = (leftX + xLN) / 2;
+    var rightCenter = (xRN + rightX) / 2;
+    svg.appendChild(svgText(leftCenter, yOuter + 18, fill(t('svgShoulderTpl'), { s: res.shoulderSts }), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#2b2320' }));
+    svg.appendChild(svgText(rightCenter, yOuter + 18, fill(t('svgShoulderTpl'), { s: res.shoulderSts }), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#2b2320' }));
+    var slopeTxt = res.turns > 0 ? fill(t('svgSlopeTpl'), { sr: res.slopeRows, t: res.turns }) : t('svgSlopeNone');
+    svg.appendChild(svgText(leftCenter, yOuter + 34, slopeTxt, { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#6d6057' }));
+    svg.appendChild(svgText(rightCenter, yOuter + 34, slopeTxt, { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#6d6057' }));
+
+    // Neckline labels (below the neckline bottom)
+    svg.appendChild(svgText(cx, yB + 20, fill(t('svgNeckTpl'), { n: res.neckSts, R: res.depthRows, cm: fmtLen(res.neckDepthCm) }), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#2b2320' }));
+    svg.appendChild(svgText(cx, yB + 36, fill(t('svgCenterTpl'), { c: res.centerSts }), { 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: '#6d6057' }));
+  }
+
+  /* ============================================================
+   * Rendering
+   * ============================================================ */
+  function renderResult(res) {
+    state.lastResult = res;
+    state.resultShown = true;
+    clearErrors();
+    $('resultCard').hidden = false;
+
+    var tn = typeName(res.neckType);
+    var mn = methodName(res.srMethod);
+    var common = {
+      typeName: tn, s: res.shoulderSts, n: res.neckSts, total: res.totalSts, c: res.centerSts,
+      not: res.notation, R: res.depthRows, sr: res.slopeRows, seg: res.segCount, method: mn, turns: res.turns
+    };
+    var summary = fill(t(res.turns > 0 ? 'summaryTpl' : 'summaryNoSlopeTpl'), common);
+    $('resultSummary').textContent = summary;
+
+    // Stats
+    $('splitValue').textContent = fill(t('splitValueTpl'), { s: res.shoulderSts, n: res.neckSts });
+    $('splitSub').textContent = fill(t('splitSubTpl'), { s: res.shoulderSts, n: res.neckSts, t: res.totalSts });
+
+    $('neckValue').textContent = fill(t('stsValueTpl'), { n: res.neckSts });
+    $('neckSub').textContent = fill(t(res.neckAdjusted ? 'neckSubAdjTpl' : 'neckSubTpl'), {
+      w: fmtLen(res.neckWidthCm), g: trimNum(res.stitchGauge), raw: fmt1(res.neckRaw), n: res.neckSts
+    });
+
+    $('centerValue').textContent = fill(t('stsValueTpl'), { n: res.centerSts });
+    $('centerSub').textContent = res.neckType === 'vneck'
+      ? fill(t('centerSubVneckTpl'), { n: res.neckSts })
+      : fill(t('centerSubRoundTpl'), { n: res.neckSts, raw: fmt1(res.centerTarget) });
+
+    $('sideDecValue').textContent = fill(t('stsValueTpl'), { n: res.sideDec });
+    $('sideDecSub').textContent = fill(t('sideDecSubTpl'), {
+      d: res.sideDec, not: res.notation, first: res.neckFirstRow, last: res.neckLastRow
+    });
+
+    $('depthValue').textContent = fill(t('rowsValueTpl'), { n: res.depthRows });
+    $('depthSub').textContent = fill(t('depthSubTpl'), {
+      d: fmtLen(res.neckDepthCm), rg: trimNum(res.rowGauge), raw: fmt1(res.neckDepthCm * res.rowGauge / 10), R: res.depthRows
+    });
+
+    if (res.turns > 0) {
+      $('slopeValue').textContent = fill(t('turnsValueTpl'), { t: res.turns });
+      $('slopeSub').textContent = fill(t('slopeSubTpl'), {
+        h: fmtLen(res.slopeHeightCm), rg: trimNum(res.rowGauge), raw: fmt1(res.slopeRaw), sr: res.slopeRows, seg: res.segCount
+      });
+    } else if (res.slopeHeightCm <= 0) {
+      $('slopeValue').textContent = t('slopeValueNone');
+      $('slopeSub').textContent = t('slopeSubNone');
+    } else {
+      $('slopeValue').textContent = t('slopeValueNone');
+      $('slopeSub').textContent = fill(t('slopeSubOneTpl'), {
+        h: fmtLen(res.slopeHeightCm), rg: trimNum(res.rowGauge), raw: fmt1(res.slopeRaw), sr: res.slopeRows
+      });
+    }
+
+    // Adjustments
+    var adj = [];
+    if (res.neckAdjusted) {
+      adj.push(fill(t('adjNeckParityTpl'), {
+        from: res.neckStsRaw, to: res.neckSts, total: res.totalSts, neck: res.neckSts,
+        rest: res.totalSts - res.neckSts, shoulder: res.shoulderSts
+      }));
+    }
+    if (res.neckType === 'round' && res.centerAdjusted) {
+      adj.push(fill(t('adjCenterParityTpl'), { c: res.centerSts, neck: res.neckSts, raw: fmt1(res.centerTarget) }));
+    }
+    if (res.slopeEvenAdj) {
+      adj.push(fill(t('adjSlopeEvenTpl'), { raw: fmt1(res.slopeRaw), sr: res.slopeRows, t: res.turns }));
+    }
+    if (res.turnsCapped) {
+      adj.push(fill(t('adjTurnsCapTpl'), { t: res.turns, rawT: res.rawTurns, s: res.shoulderSts }));
+    }
+    var al = $('adjustList');
+    while (al.firstChild) al.removeChild(al.firstChild);
+    for (var a = 0; a < adj.length; a++) {
+      var li = document.createElement('li');
+      li.textContent = adj[a];
+      al.appendChild(li);
+    }
+    $('adjustBox').hidden = adj.length === 0;
+
+    // Neckline schedule
+    $('neckNotation').textContent = fill(t(res.neckType === 'vneck' ? 'neckNotationVneckTpl' : 'neckNotationRoundTpl'), {
+      c: res.centerSts, not: res.notation
+    });
+    $('neckSummary').textContent = fill(t('neckSummaryTpl'), {
+      d: res.sideDec, steps: res.events.length, first: res.neckFirstRow, last: res.neckLastRow, R: res.depthRows
+    });
+    var nb = $('neckTableBody');
+    while (nb.firstChild) nb.removeChild(nb.firstChild);
+    function addNeckRow(cells, isTextIdx) {
+      var tr = document.createElement('tr');
+      for (var ci = 0; ci < cells.length; ci++) {
+        var td = document.createElement('td');
+        if (ci === isTextIdx) td.className = 'text-cell';
+        td.textContent = cells[ci];
+        tr.appendChild(td);
+      }
+      nb.appendChild(tr);
+    }
+    addNeckRow(['0', '1', fill(t('actionCenterTpl'), { c: res.centerSts }), String(res.neckSts - res.centerSts)], 2);
+    var removedCum = 0;
+    for (var ni = 0; ni < res.events.length; ni++) {
+      var nev = res.events[ni];
+      removedCum += nev.sts;
+      var actTxt = fill(t(nev.sts === 1 ? 'actionDecTpl' : 'actionDecPluralTpl'), { s: nev.sts });
+      addNeckRow([String(nev.i), String(nev.row), actTxt, String(res.neckSts - res.centerSts - 2 * removedCum)], 2);
+    }
+
+    // Shoulder slope
+    if (res.turns === 0) {
+      $('slopeSummary').textContent = t('slopeSummaryNone');
+      $('turnList').textContent = t('turnNone');
+    } else {
+      var segsTxt = res.segments.map(function (sg) { return sg.sts; }).join(' / ');
+      $('slopeSummary').textContent = fill(t('slopeSummaryTpl'), {
+        s: res.shoulderSts, h: fmtLen(res.slopeHeightCm), sr: res.slopeRows, t: res.turns,
+        seg: res.segCount, segs: segsTxt, method: mn
+      });
+      var turnItems = res.turnList.map(function (x) {
+        return fill(t('turnItemTpl'), { i: x.i, row: x.row, fromEdge: x.fromEdge, cum: x.cum });
+      });
+      $('turnList').textContent = fill(t('turnListTpl'), { list: turnItems.join(' · ') });
+    }
+    var sb = $('segTableBody');
+    while (sb.firstChild) sb.removeChild(sb.firstChild);
+    for (var si = 0; si < res.segments.length; si++) {
+      var sg2 = res.segments[si];
+      var trs = document.createElement('tr');
+      var segCells = [
+        String(sg2.idx),
+        String(sg2.sts),
+        String(sg2.cum),
+        res.turns > 0 ? String(sg2.rowsWorked) : '—',
+        sg2.turn ? fill(t('segTurnYesTpl'), { row: res.blockStart + 2 * (sg2.idx - 1) }) : t('segTurnNo')
+      ];
+      for (var sc = 0; sc < segCells.length; sc++) {
+        var tds = document.createElement('td');
+        if (sc === 4) tds.className = 'text-cell';
+        tds.textContent = segCells[sc];
+        trs.appendChild(tds);
+      }
+      sb.appendChild(trs);
+    }
+
+    // Row-by-row table
+    var rb = $('rowTableBody');
+    while (rb.firstChild) rb.removeChild(rb.firstChild);
+    for (var ri = 0; ri < res.rowPlan.length; ri++) {
+      var rp = res.rowPlan[ri];
+      var neckCell = t('rowNone');
+      if (rp.neck) {
+        if (rp.neck.kind === 'center') neckCell = fill(t('rowNeckCenterTpl'), { c: rp.neck.sts });
+        else neckCell = fill(t(rp.neck.sts === 1 ? 'rowNeckDecTpl' : 'rowNeckDecPluralTpl'), { s: rp.neck.sts });
+      }
+      var shCell = t('rowNone');
+      if (rp.shoulder) {
+        var sh = rp.shoulder;
+        if (sh.kind === 'turn') shCell = fill(t('rowShTurnTpl'), { n: sh.sts, m: t(res.srMethod === 'wt' ? 'mWT' : 'mGSD') });
+        else if (sh.kind === 'purl') shCell = fill(t('rowShPurlTpl'), { n: sh.sts });
+        else if (sh.kind === 'final') shCell = fill(t('rowShFinalTpl'), { n: sh.sts });
+        else if (sh.kind === 'finalPurl') shCell = fill(t('rowShFinalPurlTpl'), { n: sh.sts });
+        else if (sh.kind === 'bindOff') shCell = fill(t('rowShBindOffTpl'), { s: sh.sts });
+      }
+      var trr = document.createElement('tr');
+      var rowCells = [String(rp.row), t(rp.side === 'RS' ? 'sideRS' : 'sideWS'), neckCell, shCell];
+      for (var rc = 0; rc < rowCells.length; rc++) {
+        var tdr = document.createElement('td');
+        if (rc >= 2) tdr.className = 'text-cell';
+        tdr.textContent = rowCells[rc];
+        trr.appendChild(tdr);
+      }
+      rb.appendChild(trr);
+    }
+
+    // Guide lines
+    if (res.turns > 0) {
+      $('guideAtSameTime').textContent = fill(t('guideAtSameTimeTpl'), { a: res.blockStart, b: res.blockEnd });
+      $('guideBindOffAlt').textContent = fill(t('guideBindOffAltTpl'), {
+        list: res.segments.slice().reverse().map(function (sg3) { return sg3.sts; }).join(', ')
+      });
+    } else {
+      $('guideAtSameTime').textContent = t('guideAtSameTimeNone');
+      $('guideBindOffAlt').textContent = t('guideBindOffNone');
+    }
+    $('guideMethod').textContent = t(res.srMethod === 'wt' ? 'guideMethodWT' : 'guideMethodGerman');
+
+    drawNeck(res);
+  }
+
+  function buildCopyText(res) {
+    var lines = [];
+    lines.push('[' + t('copyHeader') + ']');
+    lines.push(fill(t('copyGaugeTpl'), { sg: trimNum(res.stitchGauge), rg: trimNum(res.rowGauge) }));
+    lines.push(fill(t('copyTotalTpl'), { t: res.totalSts, s: res.shoulderSts, n: res.neckSts }));
+    lines.push(fill(t('copyNeckTpl'), {
+      w: fmtLen(res.neckWidthCm), g: trimNum(res.stitchGauge), raw: fmt1(res.neckRaw), n: res.neckSts,
+      d: fmtLen(res.neckDepthCm), R: res.depthRows
+    }));
+    lines.push(fill(t(res.neckType === 'vneck' ? 'copyNeckPlanVneckTpl' : 'copyNeckPlanRoundTpl'), {
+      c: res.centerSts, not: res.notation, first: res.neckFirstRow, last: res.neckLastRow
+    }));
+    if (res.turns > 0) {
+      lines.push(fill(t('copySlopeTpl'), {
+        h: fmtLen(res.slopeHeightCm), sr: res.slopeRows, t: res.turns, seg: res.segCount,
+        segs: res.segments.map(function (sg) { return sg.sts; }).join(' / '), method: methodName(res.srMethod)
+      }));
+      lines.push(fill(t('copyBlockTpl'), { a: res.blockStart, b: res.blockEnd, c: res.bindOffRow }));
+      lines.push(fill(t('copyTurnsTpl'), {
+        list: res.turnList.map(function (x) {
+          return fill(t('copyTurnItemTpl'), { i: x.i, row: x.row, fromEdge: x.fromEdge, cum: x.cum });
+        }).join(' · ')
+      }));
+    } else {
+      lines.push(t('copySlopeNone'));
+    }
+    return lines.join('\n');
+  }
+
+  function copyText(btn, text) {
+    function done() {
+      var old = btn.getAttribute('data-orig') || btn.textContent;
+      btn.setAttribute('data-orig', old);
+      btn.textContent = t('copyDone');
+      btn.classList.add('is-copied');
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('is-copied');
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+   * UI events
+   * ============================================================ */
+  function runCalculate(showScroll) {
+    var res = calculate(readInputs(), {});
+    if (!res.ok) {
+      showErrors(res.errors);
+      hideResult();
+      return res;
+    }
+    renderResult(res);
+    if (showScroll && $('resultCard').scrollIntoView) {
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return res;
+  }
+
+  function setToggleGroup(selector, attr, value) {
+    var btns = document.querySelectorAll(selector);
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === value;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function setNeckType(type) {
+    state.neckType = type === 'vneck' ? 'vneck' : 'round';
+    setToggleGroup('.type-btn', 'data-necktype', state.neckType);
+    if (state.resultShown) runCalculate(false);
+  }
+
+  function setSrMethod(m) {
+    state.srMethod = m === 'wt' ? 'wt' : 'german';
+    setToggleGroup('.method-btn', 'data-srmethod', state.srMethod);
+    if (state.resultShown) runCalculate(false);
+  }
+
+  function setWidthMode(mode) {
+    var next = mode === 'sts' ? 'sts' : 'width';
+    var prev = state.widthMode;
+    state.widthMode = next;
+    if (prev !== next) {
+      var sg = parseNum($('stitchGauge').value);
+      if (next === 'sts') {
+        var bw = parseNum($('bodyWidth').value);
+        if (!isNaN(bw) && sg > 0) $('totalSts').value = String(Math.round(toCm(bw, state.unit) * sg / 10));
+      } else {
+        var ts = parseNum($('totalSts').value);
+        if (!isNaN(ts) && sg > 0) $('bodyWidth').value = trim3(fromCm(ts * 10 / sg, state.unit));
+      }
+    }
+    setToggleGroup('.wmode-btn', 'data-widthmode', state.widthMode);
+    $('field-bodyWidth').hidden = next !== 'width';
+    $('field-totalSts').hidden = next !== 'sts';
+    if (state.resultShown) runCalculate(false);
+  }
+
+  function convertLengthInputs(factor) {
+    var ids = ['bodyWidth', 'neckWidth', 'neckDepth', 'slopeHeight'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      var n = parseNum(el.value);
+      if (!isNaN(n)) el.value = trim3(n * factor);
+    }
+  }
+
+  function setUnit(unit) {
+    if (unit === state.unit) return;
+    var factor = unit === 'in' ? (1 / 2.54) : 2.54;
+    convertLengthInputs(factor);
+    state.unit = unit;
+    setToggleGroup('.unit-btn', 'data-unit', state.unit);
+    applyLangToDom();
+    if (state.lastResult && state.resultShown) runCalculate(false);
+  }
+
+  function setLang(lang) {
+    state.lang = lang === 'ko' ? 'ko' : 'en';
+    setToggleGroup('.lang-btn', 'data-lang', state.lang);
+    applyLangToDom();
+    if (state.lastErrors.length) {
+      var errs = state.lastErrors;
+      showErrors(errs);
+    }
+    if (state.lastResult && state.resultShown) {
+      renderResult(state.lastResult);
+    }
+  }
+
+  /* ============================================================
+   * Wire events
+   * ============================================================ */
+  $('neckForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    runCalculate(true);
+  });
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  document.querySelectorAll('.unit-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setUnit(b.getAttribute('data-unit')); });
+  });
+  document.querySelectorAll('.type-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setNeckType(b.getAttribute('data-necktype')); });
+  });
+  document.querySelectorAll('.wmode-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setWidthMode(b.getAttribute('data-widthmode')); });
+  });
+  document.querySelectorAll('.method-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setSrMethod(b.getAttribute('data-srmethod')); });
+  });
+  $('copyBtn').addEventListener('click', function () {
+    if (state.lastResult) copyText($('copyBtn'), buildCopyText(state.lastResult));
+  });
+
+  /* initial render */
+  applyLangToDom();
+
+})();
+</script>
+</body>
+</html>

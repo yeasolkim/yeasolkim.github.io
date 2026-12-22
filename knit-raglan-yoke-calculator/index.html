@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Raglan &amp; Circular Yoke Calculator — Stitch Split, Increases &amp; Underarm Cast-On</title>
+<meta name="description" content="Free knitting raglan and circular yoke calculator: split neck cast-on stitches into front, back and sleeves, count increase rounds for your yoke depth, and get body, sleeve and underarm cast-on stitch counts with final bust and sleeve circumferences.">
+<meta name="theme-color" content="#f7f2ec">
+<!-- Deployed free web tool (GitHub Pages): https://yeasolkim.github.io/knit-raglan-yoke-calculator/ -->
+<link rel="canonical" href="https://yeasolkim.github.io/knit-raglan-yoke-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeasolkim.github.io/knit-raglan-yoke-calculator/">
+<meta property="og:title" content="Knitting Raglan &amp; Circular Yoke Calculator — Stitch Split, Increases &amp; Underarm Cast-On">
+<meta property="og:description" content="Free knitting raglan and circular yoke calculator: split neck cast-on stitches into front, back and sleeves, count increase rounds for your yoke depth, and get body, sleeve and underarm cast-on stitch counts with final bust and sleeve circumferences.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Knitting Raglan & Circular Yoke Calculator",
+  "url": "https://yeasolkim.github.io/knit-raglan-yoke-calculator/",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "description": "Free knitting raglan and circular yoke calculator: split neck cast-on stitches into front, back and sleeves, count increase rounds for your yoke depth, and get body, sleeve and underarm cast-on stitch counts with final bust and sleeve circumferences.",
+  "inLanguage": ["en", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Top-down raglan with 1 or 2 stitch raglan lines (4 lines) and circular yoke increase planning",
+    "Cast-on stitches from neck circumference and gauge, split by front / back / sleeve ratio presets",
+    "Increase round count from yoke depth, row gauge, neck band height and increase frequency",
+    "Body and sleeve stitches at separation with underarm cast-on, final bust and sleeve circumference",
+    "Front neck short-row guidance and an increase round schedule with even increase spacing",
+    "EN / KR toggle, cm / inch length toggle, works offline in the browser"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f2ec;
+    --surface:#ffffff;
+    --ink:#2b2320;
+    --muted:#6d6057;
+    --line:#e8ddd3;
+    --accent:#b0492f;
+    --accent-dark:#8e3925;
+    --accent-soft:#fbede8;
+    --sage:#2f6b4a;
+    --sage-bg:#e6f2ea;
+    --warn:#8a5a12;
+    --warn-bg:#fdf1df;
+    --bad:#93393a;
+    --bad-bg:#f8e7e7;
+    --focus:rgba(176,73,47,.35);
+    --shadow:0 1px 2px rgba(43,35,32,.05), 0 10px 28px rgba(43,35,32,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,"Malgun Gothic",Roboto,sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button,input,summary{font:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent-dark)}
+  button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+  .topbar{
+    max-width:680px;margin:0 auto;padding:10px 16px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{font-weight:800;font-size:.95rem;color:var(--accent-dark);letter-spacing:.01em;min-width:0}
+  .lang-toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto}
+  .lang-btn{
+    border:0;background:transparent;border-radius:999px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .lang-btn.is-active{background:var(--accent);color:#fff}
+
+  main{max-width:680px;margin:0 auto;padding:4px 16px 20px}
+  .hero{padding:6px 2px 10px}
+  h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,1.95rem);line-height:1.18;letter-spacing:-0.02em}
+  .lede{margin:0;color:var(--muted);font-size:.95rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+  .form-card{padding:14px 16px 16px}
+
+  .block{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #f1e8df;min-width:0}
+  .block:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .block-title{margin:0 0 8px;font-size:.98rem;font-weight:800;line-height:1.25}
+  .block-head .block-title{margin:0}
+
+  .unit-switch{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .unit-label{font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap}
+
+  .seg{display:inline-flex;background:#f3ece4;border:1px solid var(--line);border-radius:12px;padding:2px}
+  .seg-btn{
+    border:0;background:transparent;border-radius:10px;min-height:44px;min-width:48px;padding:0 12px;
+    font-weight:800;font-size:.82rem;color:var(--muted);cursor:pointer;white-space:nowrap;
+  }
+  .seg-btn.is-active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(43,35,32,.16)}
+  .seg.has-error{border-color:#c0392b}
+
+  .mode-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:2px 0 10px}
+  .mode-btn{
+    min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 8px;
+    font-weight:800;font-size:.84rem;color:var(--muted);line-height:1.25;
+  }
+  .mode-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(176,73,47,.2)}
+
+  .field{margin:0 0 10px;min-width:0}
+  .label{display:block;font-size:.82rem;font-weight:800;margin:0 0 5px;color:var(--ink);line-height:1.3}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .field-grid .field{margin:0}
+  .field-wide{grid-column:1/-1}
+  .field-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+  .field-row .label{margin:0}
+
+  .input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:0 8px 0 0;transition:border-color .15s, box-shadow .15s;min-width:0;
+  }
+  .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .input-wrap.has-error{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:46px;padding:0 6px 0 12px;font-size:1.05rem;font-weight:700;color:var(--ink);border-radius:12px;
+  }
+  .input-wrap input::placeholder{color:#b9aca1;font-weight:500}
+  .suffix{
+    flex:0 0 auto;font-size:.68rem;font-weight:800;color:var(--muted);white-space:nowrap;
+    background:#f6efe7;border-radius:8px;padding:4px 7px;
+  }
+  .error{margin:5px 2px 0;font-size:.78rem;font-weight:700;color:#b02a1e;line-height:1.35}
+  .hint{margin:2px 0 8px;font-size:.78rem;color:var(--muted);line-height:1.45}
+  .note-fixed{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+  .form-tip{margin:8px 0 0;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.4}
+
+  .preset-block{margin:12px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdfb;min-width:0}
+  .preset-label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);margin:0 0 6px}
+  .preset-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .preset-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 12px;
+    font-weight:700;font-size:.78rem;color:var(--muted);white-space:normal;text-align:left;line-height:1.2;
+  }
+  .preset-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .preset-btn.is-active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-weight:800}
+
+  .ratio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .ratio-field{min-width:0}
+  .ratio-label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:0 0 4px;line-height:1.2}
+  .ratio-input-wrap{
+    display:flex;align-items:center;border:1.5px solid var(--line);border-radius:11px;background:#fff;
+    padding:0 6px 0 0;min-width:0;
+  }
+  .ratio-input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,73,47,.15)}
+  .ratio-input-wrap input{
+    flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;
+    height:44px;padding:0 2px 0 8px;font-size:.98rem;font-weight:800;color:var(--ink);border-radius:11px;
+  }
+  .ratio-suffix{flex:0 0 auto;font-size:.72rem;font-weight:800;color:var(--muted)}
+  .ratio-sum{margin:8px 2px 0;font-size:.8rem;font-weight:800;color:var(--sage);line-height:1.35}
+  .ratio-sum.is-bad{color:var(--bad)}
+  .ratio-box.has-error{}
+
+  .btn-calc{
+    width:100%;min-height:50px;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-size:1.02rem;font-weight:800;letter-spacing:.01em;cursor:pointer;margin-top:12px;
+    box-shadow:0 4px 12px rgba(176,73,47,.24);
+  }
+  .btn-calc:hover{background:var(--accent-dark)}
+  .btn-calc:active{background:var(--accent-dark);transform:translateY(1px)}
+
+  .result-card{margin-top:14px;border-top:4px solid var(--accent)}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .card-title{margin:0;font-size:1rem;font-weight:800}
+  .btn-copy{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;
+    font-weight:800;font-size:.8rem;color:var(--accent-dark);white-space:nowrap;
+  }
+  .btn-copy:hover{border-color:var(--accent)}
+  .btn-copy.is-copied{background:var(--sage-bg);border-color:#b7d7c3;color:var(--sage)}
+  .summary-line{margin:0 0 10px;font-size:.88rem;font-weight:700;line-height:1.42}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;min-width:0}
+  .stat-primary{grid-column:1/-1;background:var(--accent-soft);border-color:#efcfc4}
+  .stat-wide{grid-column:1/-1}
+  .stat-label{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .stat-value{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat-primary .stat-value{font-size:2.05rem;color:var(--accent-dark)}
+  .stat-value-md{font-size:1.16rem}
+  .stat-sub{font-size:.72rem;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+
+  .table-title{margin:14px 0 6px;font-size:.84rem;font-weight:800;color:var(--ink)}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:13px;background:#fff}
+  .breakdown{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+  .breakdown th,.breakdown td{padding:7px 8px;text-align:right;border-bottom:1px solid #f1e8df;white-space:nowrap}
+  .breakdown th:first-child,.breakdown td:first-child{text-align:left;font-weight:800;position:sticky;left:0;background:#fffdfb}
+  .breakdown thead th{font-size:.68rem;color:var(--muted);font-weight:800;background:#fbf6f0;line-height:1.25;white-space:normal;vertical-align:bottom}
+  .breakdown thead th:first-child{background:#fbf6f0}
+  .breakdown tbody tr:last-child td{border-bottom:0}
+  .breakdown tr.is-total td{font-weight:800;background:#fbf6f0}
+  .breakdown tr.is-total td:first-child{background:#fbf6f0}
+
+  .seq-box{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:#fbf6f0;min-width:0}
+  .seq-box .mini-title{margin-top:0}
+  .mini-title{margin:0 0 5px;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.3}
+  .seq-text{margin:0 0 4px;font-size:.86rem;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .seq-note{margin:4px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .round-details{margin-top:8px;border-top:1px solid #eadfd4;padding-top:4px}
+  .round-details summary{
+    min-height:44px;display:flex;align-items:center;font-size:.8rem;font-weight:800;color:var(--accent-dark);cursor:pointer;
+  }
+  .round-list{max-height:250px;overflow-y:auto;border:1px solid var(--line);border-radius:11px;background:#fff;padding:4px 0;margin:4px 0 2px}
+  .round-item{padding:6px 10px;border-bottom:1px solid #f5ede5;font-size:.78rem;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+  .round-item:last-child{border-bottom:0}
+  .round-item strong{font-weight:800;color:var(--accent-dark)}
+
+  .notice-card{margin-top:16px;border-color:#efcfc4;background:linear-gradient(180deg,#fffaf7,#ffffff)}
+  .notice-badge{display:inline-block;font-size:.8rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;padding:4px 9px;margin-bottom:8px}
+  .notice-body{margin:0 0 10px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .notice-links{display:grid;gap:8px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:13px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;
+    padding:10px 14px;line-height:1.3;box-shadow:0 4px 12px rgba(176,73,47,.22);
+  }
+  .btn-primary:hover{background:var(--accent-dark)}
+  .notice-desc{margin:0 2px;font-size:.76rem;color:var(--muted);line-height:1.45}
+  .btn-secondary{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;color:var(--accent-dark);font-weight:800;font-size:.86rem;
+    text-decoration:none;padding:8px 12px;line-height:1.3;
+  }
+  .btn-secondary:hover{border-color:var(--accent)}
+  .link-secondary{
+    display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:800;color:var(--accent-dark);
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .divider{height:1px;background:var(--line);margin:4px 0}
+  .proto-note{margin:10px 0 0;font-size:.72rem;color:#94867b;line-height:1.45}
+
+  .faq{margin-top:16px}
+  .faq h2{margin:0 0 6px;padding:0 2px;font-size:.98rem;font-weight:800}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 12px;margin-bottom:8px}
+  .faq summary{min-height:46px;display:flex;align-items:center;font-weight:800;font-size:.85rem;cursor:pointer;line-height:1.3}
+  .faq details p{margin:0 0 12px;font-size:.82rem;color:var(--muted);line-height:1.55}
+
+  footer{max-width:680px;margin:0 auto;padding:4px 16px 28px}
+  .footer-note{margin:0;font-size:.74rem;color:#9a8b7e;text-align:center;line-height:1.45}
+
+  @media (max-width:520px){
+    .stat-primary .stat-value{font-size:1.85rem}
+    .breakdown{font-size:.74rem}
+    .breakdown th,.breakdown td{padding:6px 6px}
+  }
+  @media (min-width:560px){
+    .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stat-primary{grid-column:1/-1}
+    .stat-wide{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" data-i18n="brand">🧶 Raglan &amp; Yoke Calculator</div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <h1 data-i18n="h1">Raglan &amp; Circular Yoke Calculator</h1>
+    <p class="lede" data-i18n="lede">Plan a top-down sweater from the neck down: cast-on stitches by front / back / sleeve ratio, increase rounds from your yoke depth, body and sleeve stitches at separation, underarm cast-on and final circumference.</p>
+  </header>
+
+  <form class="card form-card" id="raglanForm" novalidate>
+
+    <!-- 1. CONSTRUCTION, GAUGE & DIMENSIONS -->
+    <section class="block" aria-labelledby="sec1Title">
+      <div class="block-head">
+        <h2 class="block-title" id="sec1Title" data-i18n="sec1">1 · Construction, gauge &amp; size</h2>
+        <div class="unit-switch">
+          <span class="unit-label" data-i18n="unitLabel">Length unit</span>
+          <div class="seg" role="group" aria-label="Length unit">
+            <button type="button" class="seg-btn unit-btn is-active" data-unit="cm" aria-pressed="true">cm</button>
+            <button type="button" class="seg-btn unit-btn" data-unit="in" aria-pressed="false">in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-grid" role="group" aria-label="Construction">
+        <button type="button" class="mode-btn is-active" data-support="raglan" aria-pressed="true" data-i18n="modeRaglan">Raglan (4 lines)</button>
+        <button type="button" class="mode-btn" data-support="yoke" aria-pressed="false" data-i18n="modeYoke">Circular yoke</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="label" for="stitchGauge" data-i18n="stitchGaugeLabel">Stitch gauge (sts / 10 cm)</label>
+          <div class="input-wrap" id="wrap-stitchGauge">
+            <input id="stitchGauge" name="stitchGauge" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="err-stitchGauge">
+            <span class="suffix">sts/10cm</span>
+          </div>
+          <p class="error" id="err-stitchGauge" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="rowGauge" data-i18n="rowGaugeLabel">Row gauge (rows / 10 cm)</label>
+          <div class="input-wrap" id="wrap-rowGauge">
+            <input id="rowGauge" name="rowGauge" type="text" inputmode="decimal" autocomplete="off" value="28" aria-describedby="err-rowGauge">
+            <span class="suffix">rows/10cm</span>
+          </div>
+          <p class="error" id="err-rowGauge" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="neckSize" id="label-neckSize" data-i18n="neckLabel">Neck circumference (cm)</label>
+          <div class="input-wrap" id="wrap-neckSize">
+            <input id="neckSize" name="neckSize" type="text" inputmode="decimal" autocomplete="off" value="50" aria-describedby="err-neckSize">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-neckSize" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="neckBand" id="label-neckBand" data-i18n="bandLabel">Neck band / rib height (cm)</label>
+          <div class="input-wrap" id="wrap-neckBand">
+            <input id="neckBand" name="neckBand" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="err-neckBand">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-neckBand" hidden></p>
+        </div>
+        <div class="field field-wide">
+          <label class="label" for="yokeDepth" id="label-yokeDepth" data-i18n="depthLabel">Yoke depth to underarm (cm)</label>
+          <div class="input-wrap" id="wrap-yokeDepth">
+            <input id="yokeDepth" name="yokeDepth" type="text" inputmode="decimal" autocomplete="off" value="22" aria-describedby="err-yokeDepth">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-yokeDepth" hidden></p>
+        </div>
+      </div>
+      <p class="note-fixed" data-i18n="gaugeNote">Gauge is entered per 10 cm. Yoke depth runs from the cast-on edge to the underarm, including the neck band.</p>
+    </section>
+
+    <!-- 2. INCREASE SETTINGS & RATIO -->
+    <section class="block" aria-labelledby="sec2Title">
+      <h2 class="block-title" id="sec2Title" data-i18n="sec2">2 · Increase settings &amp; stitch ratio</h2>
+      <div class="field-grid">
+        <div class="field field-wide raglan-only" id="field-raglanLine">
+          <div class="field-row">
+            <label class="label" id="label-raglanLine" data-i18n="raglanLineLabel">Raglan line stitches (each of 4 lines)</label>
+            <div class="seg" role="group" aria-labelledby="label-raglanLine" id="raglanStsGroup">
+              <button type="button" class="seg-btn line-btn is-active" data-line="1" aria-pressed="true" data-i18n="line1">1 st</button>
+              <button type="button" class="seg-btn line-btn" data-line="2" aria-pressed="false" data-i18n="line2">2 sts</button>
+            </div>
+          </div>
+          <p class="error" id="err-raglanSts" hidden></p>
+        </div>
+
+        <div class="field yoke-only" id="field-incPerRound" hidden>
+          <label class="label" for="incPerRound" data-i18n="incPerRoundLabel">Increase per increase round (sts)</label>
+          <div class="input-wrap" id="wrap-incPerRound">
+            <input id="incPerRound" name="incPerRound" type="text" inputmode="numeric" autocomplete="off" value="8" aria-describedby="err-incPerRound">
+            <span class="suffix">sts</span>
+          </div>
+          <p class="error" id="err-incPerRound" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="incEvery" data-i18n="incEveryLabel">Increase every N rounds</label>
+          <div class="input-wrap" id="wrap-incEvery">
+            <input id="incEvery" name="incEvery" type="text" inputmode="numeric" autocomplete="off" value="2" aria-describedby="err-incEvery">
+            <span class="suffix">rounds</span>
+          </div>
+          <p class="error" id="err-incEvery" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="underarmSts" data-i18n="underarmLabel">Underarm cast-on per side (sts)</label>
+          <div class="input-wrap" id="wrap-underarmSts">
+            <input id="underarmSts" name="underarmSts" type="text" inputmode="numeric" autocomplete="off" value="8" aria-describedby="err-underarmSts">
+            <span class="suffix">sts/side</span>
+          </div>
+          <p class="error" id="err-underarmSts" hidden></p>
+        </div>
+
+        <div class="field field-wide">
+          <label class="label" for="frontNeckDrop" id="label-frontNeckDrop" data-i18n="dropLabel">Front neck drop (cm) — short rows</label>
+          <div class="input-wrap" id="wrap-frontNeckDrop">
+            <input id="frontNeckDrop" name="frontNeckDrop" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="err-frontNeckDrop">
+            <span class="suffix unit-suffix">cm</span>
+          </div>
+          <p class="error" id="err-frontNeckDrop" hidden></p>
+        </div>
+      </div>
+      <p class="hint" data-i18n="settingsNote">Raglan: +8 sts per increase round (2 sts at each of the 4 lines). Circular yoke: +N sts spread evenly around each increase round. Enter 0 underarm stitches if you do not cast on at the underarm.</p>
+
+      <div class="preset-block ratio-box" id="ratioBox">
+        <span class="preset-label" data-i18n="ratioLabel">Front / back / sleeve ratio</span>
+        <div class="preset-chips" role="group" aria-label="Ratio presets">
+          <button type="button" class="preset-btn is-active" data-ratio="standard" aria-pressed="true" data-i18n="ratioStandard">Standard raglan 34·34·16</button>
+          <button type="button" class="preset-btn" data-ratio="wide" aria-pressed="false" data-i18n="ratioWide">Wide / circular yoke 30·30·20</button>
+          <button type="button" class="preset-btn" data-ratio="slim" aria-pressed="false" data-i18n="ratioSlim">Slim sleeve 36·36·14</button>
+          <button type="button" class="preset-btn" data-ratio="custom" aria-pressed="false" data-i18n="ratioCustom">Custom</button>
+        </div>
+        <div class="ratio-grid">
+          <div class="ratio-field">
+            <label class="ratio-label" for="frontPct" data-i18n="frontPctLabel">Front %</label>
+            <div class="ratio-input-wrap">
+              <input id="frontPct" name="frontPct" type="text" inputmode="decimal" autocomplete="off" value="34" aria-describedby="err-ratio">
+              <span class="ratio-suffix">%</span>
+            </div>
+          </div>
+          <div class="ratio-field">
+            <label class="ratio-label" for="backPct" data-i18n="backPctLabel">Back %</label>
+            <div class="ratio-input-wrap">
+              <input id="backPct" name="backPct" type="text" inputmode="decimal" autocomplete="off" value="34" aria-describedby="err-ratio">
+              <span class="ratio-suffix">%</span>
+            </div>
+          </div>
+          <div class="ratio-field">
+            <label class="ratio-label" for="sleevePct" data-i18n="sleevePctLabel">Each sleeve %</label>
+            <div class="ratio-input-wrap">
+              <input id="sleevePct" name="sleevePct" type="text" inputmode="decimal" autocomplete="off" value="16" aria-describedby="err-ratio">
+              <span class="ratio-suffix">%</span>
+            </div>
+          </div>
+        </div>
+        <p class="ratio-sum" id="ratioSum" aria-live="polite"></p>
+        <p class="error" id="err-ratio" hidden></p>
+        <p class="hint" data-i18n="ratioHint" style="margin:6px 0 0">Raglan: the ratio splits cast-on stitches after the 4 raglan lines. Circular yoke: the ratio splits the yoke total at separation. Front + back + 2 × sleeve must equal 100%.</p>
+      </div>
+
+      <button type="submit" class="btn-calc" id="calcBtn" data-i18n="calcBtn">Calculate stitch plan</button>
+      <p class="form-tip" data-i18n="formTip">Everything runs in your browser — nothing is sent or stored.</p>
+    </section>
+  </form>
+
+  <!-- RESULT -->
+  <section class="card result-card" id="resultCard" aria-live="polite" hidden>
+    <div class="result-head">
+      <h2 class="card-title" data-i18n="resultTitle">Your stitch plan</h2>
+      <button type="button" class="btn-copy" id="copyBtn" data-i18n="copyBtn">Copy result</button>
+    </div>
+    <p class="summary-line" id="resultSummary"></p>
+
+    <div class="stat-grid">
+      <div class="stat stat-primary">
+        <div class="stat-label" data-i18n="statCastOn">Cast-on stitches</div>
+        <div class="stat-value" id="castOnValue">100 sts</div>
+        <div class="stat-sub" id="castOnSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statIncRounds">Increase rounds</div>
+        <div class="stat-value stat-value-md" id="incRoundsValue">27</div>
+        <div class="stat-sub" id="incRoundsSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statAdded">Total added stitches</div>
+        <div class="stat-value stat-value-md" id="addedValue">+216 sts</div>
+        <div class="stat-sub" id="addedSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statBust">Final bust</div>
+        <div class="stat-value stat-value-md" id="bustValue">97.0 cm</div>
+        <div class="stat-sub" id="bustSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statSleeve">Final sleeve</div>
+        <div class="stat-value stat-value-md" id="sleeveValue">38.5 cm</div>
+        <div class="stat-sub" id="sleeveSub"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" data-i18n="statUnderarm">Underarm cast-on</div>
+        <div class="stat-value stat-value-md" id="underarmValue">8 sts × 2</div>
+        <div class="stat-sub" id="underarmSub"></div>
+      </div>
+    </div>
+
+    <h3 class="table-title" data-i18n="breakdownTitle">Stitch breakdown</h3>
+    <div class="table-wrap">
+      <table class="breakdown">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="colPart">Part</th>
+            <th scope="col" data-i18n="colCastOn">Cast-on</th>
+            <th scope="col" data-i18n="colAfterInc">After increases</th>
+            <th scope="col" data-i18n="colSep">At separation</th>
+            <th scope="col" data-i18n="colFinal">Final (+ underarm)</th>
+          </tr>
+        </thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+
+    <div class="seq-box" id="planBox">
+      <h3 class="mini-title" id="planTitle">Increase round plan</h3>
+      <p class="seq-text" id="planSummary"></p>
+      <details class="round-details" id="planDetails">
+        <summary id="planDetailsSummary">Show all increase rounds</summary>
+        <div class="round-list" id="planList"></div>
+      </details>
+    </div>
+
+    <div class="seq-box" id="shortRowBox">
+      <h3 class="mini-title" data-i18n="shortRowTitle">Front neck slope — short-row guide</h3>
+      <p class="seq-text" id="shortRowText"></p>
+      <p class="seq-note" data-i18n="shortRowNote">Guidance only — wrap-and-turn or German short rows work the same extra depth.</p>
+    </div>
+
+    <p class="note-fixed" data-i18n="resultNote">Estimates use the gauge and measurements you entered. Stitch counts are rounded to whole stitches; an odd stitch goes to the front when the front and back ratios match. Raglan line stitches are counted in the body at separation.</p>
+  </section>
+
+  <!-- Deployed on GitHub Pages: https://yeasolkim.github.io/knit-raglan-yoke-calculator/ · CTA links go to Gumroad listings with UTM · Cross-links go to free web tools #1–#4 -->
+  <section class="card notice-card" aria-labelledby="noticeBadge">
+    <div class="notice-badge" id="noticeBadge" data-i18n="noticeBadge">[Creator's own products]</div>
+    <p class="notice-body" data-i18n="noticeBody">This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.</p>
+    <div class="notice-links">
+      <a class="btn-primary" id="linkFreeLog" href="https://knittinginthesauna.gumroad.com/l/bihfac?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=free_log" target="_blank" rel="noopener" data-i18n="noticeFree">Free: Gauge &amp; Swatch Log (PDF) — $0</a>
+      <p class="notice-desc" data-i18n="noticeFreeDesc">Free 5-page printable gauge and swatch log plus abbreviation chart (EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkCalc" href="https://knittinginthesauna.gumroad.com/l/gauge-size-calculator?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=calculator" target="_blank" rel="noopener" data-i18n="noticeCalc">Gauge &amp; Size Calculator — $9</a>
+      <p class="notice-desc" data-i18n="noticeCalcDesc">4-in-1 spreadsheet: gauge converter, stitch &amp; row calculator, yarn estimator, sleeve &amp; raglan shaping (Excel + Google Sheets, EN &amp; KR).</p>
+      <a class="btn-secondary" id="linkPlanner" href="https://knittinginthesauna.gumroad.com/l/kpuznf?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=planner" target="_blank" rel="noopener" data-i18n="noticePlanner">Knitting Planner (Notion + PDF) — $12</a>
+      <p class="notice-desc" data-i18n="noticePlannerDesc">Project planner with yarn, needle and gauge fields — Notion template and printable PDF.</p>
+      <a class="btn-secondary" id="linkBundle" href="https://knittinginthesauna.gumroad.com/l/planner-gauge-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=bundle" target="_blank" rel="noopener" data-i18n="noticeBundle">Planner + Calculator bundle — $17 (save $4)</a>
+      <p class="notice-desc" data-i18n="noticeBundleDesc">Both products together at a lower price.</p>
+      <div class="divider"></div>
+      <a class="btn-secondary" id="linkDesignerKit" href="https://knittinginthesauna.gumroad.com/l/designer-grading-tester-kit?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=designer_kit" target="_blank" rel="noopener" data-i18n="noticeDesignerKit">Designer Grading &amp; Tester Kit — $12</a>
+      <p class="notice-desc" data-i18n="noticeDesignerKitDesc">S–5XL grading sheet, tester pack and launch timeline for pattern designers (Excel + PDF + Notion spec).</p>
+      <a class="btn-secondary" id="linkDesignerBundle" href="https://knittinginthesauna.gumroad.com/l/designer-launch-bundle?utm_source=web_tool&amp;utm_medium=result_cta&amp;utm_campaign=raglan_yoke_calculator&amp;utm_content=designer_bundle" target="_blank" rel="noopener" data-i18n="noticeDesignerBundle">Designer Launch All-in-One Bundle — $24 (save $7)</a>
+      <p class="notice-desc" data-i18n="noticeDesignerBundleDesc">Grading &amp; tester kit plus the Indie Creator IP Checklist at a lower price.</p>
+      <div class="divider"></div>
+      <a class="link-secondary" id="linkTool1" href="https://yeasolkim.github.io/gauge-converter/" target="_blank" rel="noopener" data-i18n="noticeTool1">Free web tool #1: Gauge &amp; Size Converter →</a>
+      <p class="notice-desc" data-i18n="noticeTool1Note">Free — compare pattern gauge with yours and find your pattern size.</p>
+      <a class="link-secondary" id="linkTool2" href="https://yeasolkim.github.io/knit-spacing-yarn-calc/" target="_blank" rel="noopener" data-i18n="noticeTool2">Free web tool #2: Even Spacing &amp; Yarn Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool2Note">Free — spread increases/decreases evenly across a row, and estimate balls of yarn &amp; substitute yarn cost.</p>
+      <a class="link-secondary" id="linkTool3" href="https://yeasolkim.github.io/knit-needle-yarn-ply-helper/" target="_blank" rel="noopener" data-i18n="noticeTool3">Free web tool #3: Needle Size &amp; Yarn Ply Helper →</a>
+      <p class="notice-desc" data-i18n="noticeTool3Note">Free — needle &amp; hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.</p>
+      <a class="link-secondary" id="linkTool4" href="https://yeasolkim.github.io/knit-stripe-color-planner/" target="_blank" rel="noopener" data-i18n="noticeTool4">Free web tool #4: Stripe &amp; Colorwork Planner →</a>
+      <p class="notice-desc" data-i18n="noticeTool4Note">Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.</p>
+      <a class="link-secondary" id="linkTool6" href="https://yeasolkim.github.io/knit-sleeve-decrease-cuff-calculator/" target="_blank" rel="noopener" data-i18n="noticeTool6">Free web tool #6: Sleeve Decrease &amp; Cuff Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool6Note">Free — top-down sleeve decreases, cuff rib count check and sleeve silhouette.</p>
+      <a class="link-secondary" id="linkTool7" href="https://yeasolkim.github.io/knit-neckline-shoulder-shaping-calculator/" target="_blank" rel="noopener" data-i18n="noticeTool7">Free web tool #7: Neckline &amp; Shoulder Shaping Calculator →</a>
+      <p class="notice-desc" data-i18n="noticeTool7Note">Free — split shoulders and neck stitches, round &amp; V-neck decreases (2-1-9 notation), and shoulder short-row slope.</p>
+    </div>
+    <p class="proto-note" data-i18n="protoNote">Free web tool #5 · Links go to the maker's own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faqTitle">FAQ</h2>
+    <details>
+      <summary data-i18n="faq1q">Should I use the raglan or circular yoke mode?</summary>
+      <p data-i18n="faq1a">Choose Raglan if your sweater has four raglan lines from the neck to each underarm. Choose Circular yoke if you increase evenly around the whole round and have no raglan lines. The pattern you are following decides which one fits.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq2q">How is the cast-on split between front, back and sleeves?</summary>
+      <p data-i18n="faq2a">Cast-on stitches = neck circumference × stitch gauge ÷ 10, rounded to the nearest stitch. In raglan mode the 4 raglan lines are removed first, then the rest is split by the front / back / each-sleeve ratio. In circular yoke mode the ratio splits the total stitch count at separation instead. When the front and back ratios match, any odd stitch goes to the front.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq3q">How are increase rounds counted from yoke depth?</summary>
+      <p data-i18n="faq3a">Total yoke rows = yoke depth × row gauge ÷ 10. Neck band rows are subtracted from that, and the remaining body rows are divided by your increase frequency (rounded up). For example, 54 body rows with an increase every 2nd round gives 27 increase rounds.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq4q">How do raglan lines and underarm stitches affect the final size?</summary>
+      <p data-i18n="faq4a">In raglan mode each increase round adds 8 stitches: 2 at each of the 4 raglan lines (one on each side), so front, back and each sleeve each gain 2 stitches. At separation the 4 raglan lines are counted in the body. Underarm cast-on stitches are added twice to the body (one per side) and each sleeve picks up the underarm stitches on its side. Add 1–2 extra pick-up stitches at each underarm corner if you want to close small gaps.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq5q">Is my input sent anywhere?</summary>
+      <p data-i18n="faq5a">No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-note" data-i18n="footerNote">All calculations run in your browser. No inputs are sent or stored.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * i18n
+   * ============================================================ */
+  var I18N = {
+    en: {
+      docTitle: 'Knitting Raglan & Circular Yoke Calculator — Stitch Split, Increases & Underarm Cast-On',
+      brand: '🧶 Raglan & Yoke Calculator',
+      h1: 'Raglan & Circular Yoke Calculator',
+      lede: 'Plan a top-down sweater from the neck down: cast-on stitches by front / back / sleeve ratio, increase rounds from your yoke depth, body and sleeve stitches at separation, underarm cast-on and final circumference.',
+      sec1: '1 · Construction, gauge & size',
+      sec2: '2 · Increase settings & stitch ratio',
+      unitLabel: 'Length unit',
+      modeRaglan: 'Raglan (4 lines)',
+      modeYoke: 'Circular yoke',
+      stitchGaugeLabel: 'Stitch gauge (sts / 10 cm)',
+      rowGaugeLabel: 'Row gauge (rows / 10 cm)',
+      neckLabel: 'Neck circumference ({u})',
+      bandLabel: 'Neck band / rib height ({u})',
+      depthLabel: 'Yoke depth to underarm ({u})',
+      gaugeNote: 'Gauge is entered per 10 cm. Yoke depth runs from the cast-on edge to the underarm, including the neck band.',
+      raglanLineLabel: 'Raglan line stitches (each of 4 lines)',
+      line1: '1 st',
+      line2: '2 sts',
+      incPerRoundLabel: 'Increase per increase round (sts)',
+      incEveryLabel: 'Increase every N rounds',
+      underarmLabel: 'Underarm cast-on per side (sts)',
+      dropLabel: 'Front neck drop ({u}) — short rows',
+      settingsNote: 'Raglan: +8 sts per increase round (2 sts at each of the 4 lines). Circular yoke: +N sts spread evenly around each increase round. Enter 0 underarm stitches if you do not cast on at the underarm.',
+      ratioLabel: 'Front / back / sleeve ratio',
+      ratioStandard: 'Standard raglan 34·34·16',
+      ratioWide: 'Wide / circular yoke 30·30·20',
+      ratioSlim: 'Slim sleeve 36·36·14',
+      ratioCustom: 'Custom',
+      frontPctLabel: 'Front %',
+      backPctLabel: 'Back %',
+      sleevePctLabel: 'Each sleeve %',
+      ratioSumTpl: '{f} + {b} + {s} × 2 = {sum}%',
+      ratioBadNote: 'must equal 100%',
+      ratioHint: 'Raglan: the ratio splits cast-on stitches after the 4 raglan lines. Circular yoke: the ratio splits the yoke total at separation. Front + back + 2 × sleeve must equal 100%.',
+      calcBtn: 'Calculate stitch plan',
+      formTip: 'Everything runs in your browser — nothing is sent or stored.',
+      resultTitle: 'Your stitch plan',
+      copyBtn: 'Copy result',
+      copyDone: 'Copied!',
+      statCastOn: 'Cast-on stitches',
+      statIncRounds: 'Increase rounds',
+      statAdded: 'Total added stitches',
+      statBust: 'Final bust',
+      statSleeve: 'Final sleeve',
+      statUnderarm: 'Underarm cast-on',
+      breakdownTitle: 'Stitch breakdown',
+      colPart: 'Part',
+      colCastOn: 'Cast-on',
+      colAfterInc: 'After increases',
+      colSep: 'At separation',
+      colFinal: 'Final (+ underarm)',
+      rowFront: 'Front',
+      rowBack: 'Back',
+      rowSleeve: 'Each sleeve',
+      rowLines: 'Raglan lines (4 × {L})',
+      rowBody: 'Body total',
+      rowYokeTotal: 'Yoke total',
+      planTitleRaglan: 'Increase round plan — raglan',
+      planTitleYoke: 'Increase round plan — circular yoke',
+      planDetailsTpl: 'Show all {n} increase rounds',
+      freqTpl: 'every {n} rounds',
+      freqOne: 'every round',
+      planSummaryRaglanTpl: '{K} increase rounds, {freq} (body rows 1, {r2}, … {rLast}) · +8 sts per round (2 per section) · {castOn} → {totalSep} sts',
+      planSummaryYokeTpl: '{K} increase rounds, {freq} (body rows 1, {r2}, … {rLast}) · +{x} sts evenly per round · {castOn} → {totalSep} sts',
+      planRaglanItemTpl: 'Round {i} · body row {rowNo}: {before} → {after} sts (+8) · 4× [M1L, k{L}, M1R]',
+      planYokeItemTpl: 'Round {i} · body row {rowNo}: {before} → {after} sts (+{x}) — {spacing}',
+      incSpacingTpl: '{n}× [k{step}, M1]',
+      shortRowTitle: 'Front neck slope — short-row guide',
+      shortRowTextTpl: 'Front neck drop {drop}: about {rows} short-row rows · {turns} turns per side. Turn ~{step} sts in from each end of the front each time; the centre {center} front sts stay unworked until joining.',
+      shortRowNone: 'Front neck drop is 0 — no short rows (straight neckline).',
+      shortRowNote: 'Guidance only — wrap-and-turn or German short rows work the same extra depth.',
+      resultNote: 'Estimates use the gauge and measurements you entered. Stitch counts are rounded to whole stitches; an odd stitch goes to the front when the front and back ratios match. Raglan line stitches are counted in the body at separation.',
+      noticeBadge: "[Creator's own products]",
+      noticeBody: "This free tool is made by the maker behind Knitting in the Sauna (니팅인더사우나). The links below go to the maker's own free and paid products.",
+      noticeFree: 'Free: Gauge & Swatch Log (PDF) — $0',
+      noticeFreeDesc: 'Free 5-page printable gauge and swatch log plus abbreviation chart (EN & KR).',
+      noticeCalc: 'Gauge & Size Calculator — $9',
+      noticeCalcDesc: '4-in-1 spreadsheet: gauge converter, stitch & row calculator, yarn estimator, sleeve & raglan shaping (Excel + Google Sheets, EN & KR).',
+      noticePlanner: 'Knitting Planner (Notion + PDF) — $12',
+      noticePlannerDesc: 'Project planner with yarn, needle and gauge fields — Notion template and printable PDF.',
+      noticeBundle: 'Planner + Calculator bundle — $17 (save $4)',
+      noticeBundleDesc: 'Both products together at a lower price.',
+      noticeDesignerKit: 'Designer Grading & Tester Kit — $12',
+      noticeDesignerKitDesc: 'S–5XL grading sheet, tester pack and launch timeline for pattern designers (Excel + PDF + Notion spec).',
+      noticeDesignerBundle: 'Designer Launch All-in-One Bundle — $24 (save $7)',
+      noticeDesignerBundleDesc: 'Grading & tester kit plus the Indie Creator IP Checklist at a lower price.',
+      noticeTool1: 'Free web tool #1: Gauge & Size Converter →',
+      noticeTool1Note: 'Free — compare pattern gauge with yours and find your pattern size.',
+      noticeTool2: 'Free web tool #2: Even Spacing & Yarn Calculator →',
+      noticeTool2Note: 'Free — spread increases/decreases evenly across a row, and estimate balls of yarn & substitute yarn cost.',
+      noticeTool3: 'Free web tool #3: Needle Size & Yarn Ply Helper →',
+      noticeTool3Note: 'Free — needle & hook size converter (mm·US·UK·JP), held-together yarn weight, and EN/KR/JA abbreviations.',
+      noticeTool4: 'Free web tool #4: Stripe & Colorwork Planner →',
+      noticeTool4Note: 'Free — preview 2–5 color stripes and estimate the rows, metres and grams each color needs.',
+      noticeTool6: 'Free web tool #6: Sleeve Decrease & Cuff Calculator →',
+      noticeTool6Note: 'Free — top-down sleeve decreases, cuff rib count check and sleeve silhouette.',
+      noticeTool7: 'Free web tool #7: Neckline & Shoulder Shaping Calculator →',
+      noticeTool7Note: 'Free — split shoulders and neck stitches, round & V-neck decreases (2-1-9 notation), and shoulder short-row slope.',
+      protoNote: 'Free web tool #5 · Links go to the maker\'s own Gumroad listings · Everything is calculated in your browser — no server, login or cookies.',
+      faqTitle: 'FAQ',
+      faq1q: 'Should I use the raglan or circular yoke mode?',
+      faq1a: 'Choose Raglan if your sweater has four raglan lines from the neck to each underarm. Choose Circular yoke if you increase evenly around the whole round and have no raglan lines. The pattern you are following decides which one fits.',
+      faq2q: 'How is the cast-on split between front, back and sleeves?',
+      faq2a: 'Cast-on stitches = neck circumference × stitch gauge ÷ 10, rounded to the nearest stitch. In raglan mode the 4 raglan lines are removed first, then the rest is split by the front / back / each-sleeve ratio. In circular yoke mode the ratio splits the total stitch count at separation instead. When the front and back ratios match, any odd stitch goes to the front.',
+      faq3q: 'How are increase rounds counted from yoke depth?',
+      faq3a: 'Total yoke rows = yoke depth × row gauge ÷ 10. Neck band rows are subtracted from that, and the remaining body rows are divided by your increase frequency (rounded up). For example, 54 body rows with an increase every 2nd round gives 27 increase rounds.',
+      faq4q: 'How do raglan lines and underarm stitches affect the final size?',
+      faq4a: 'In raglan mode each increase round adds 8 stitches: 2 at each of the 4 raglan lines (one on each side), so front, back and each sleeve each gain 2 stitches. At separation the 4 raglan lines are counted in the body. Underarm cast-on stitches are added twice to the body (one per side) and each sleeve picks up the underarm stitches on its side. Add 1–2 extra pick-up stitches at each underarm corner if you want to close small gaps.',
+      faq5q: 'Is my input sent anywhere?',
+      faq5a: 'No. Everything is calculated in your browser. There is no server, login, cookie or tracking on this page.',
+      footerNote: 'All calculations run in your browser. No inputs are sent or stored.',
+      unitSts: 'sts',
+      unitKoSts: '코',
+      castOnValueTpl: '{n} sts',
+      addedValueTpl: '+{n} sts',
+      underarmValueTpl: '{u} sts × 2',
+      castOnSubTpl: '{neck} × {gauge} sts/10 cm → {raw} → {castOn} sts',
+      castOnSubShortTpl: '{neck} × {gauge} sts/10 cm → {castOn} sts',
+      ribOkTpl: ' · k2p2 rib ✓ (÷4)',
+      ribTipTpl: ' · k2p2 rib tip: {lo} or {hi} sts',
+      incRoundsSubTpl: 'every {n} rounds · {rows} yoke body rows',
+      incRoundsSubOneTpl: 'every round · {rows} yoke body rows',
+      addedSubRaglanTpl: '8 per round · 2 per section',
+      addedSubYokeTpl: '{n} per round · distributed evenly',
+      bustSubTpl: '{sts} sts incl. {u} underarm',
+      sleeveSubTpl: '{sts} sts incl. {u} underarm',
+      underarmSubTpl: '{u} sts per side = {len}',
+      summaryRaglanTpl: 'Raglan · 4 lines × {L} {lw} · cast-on {castOn} sts · {K} increase rounds · bust {bust} · sleeve {sleeve}',
+      summaryYokeTpl: 'Circular yoke · ratio {f}/{b}/{s} · cast-on {castOn} sts · {K} increase rounds · bust {bust} · sleeve {sleeve}',
+      copyHeader: 'Knitting Raglan & Yoke Calculator (local draft)',
+      copyModeRaglanTpl: 'Mode: Raglan (4 lines × {L} {lw}) · gauge {sg} sts × {rg} rows / 10 cm',
+      copyModeYokeTpl: 'Mode: Circular yoke · gauge {sg} sts × {rg} rows / 10 cm',
+      copyNeckTpl: 'Neck {neck} → cast-on {castOn} sts',
+      copyRowsTpl: 'Yoke: {rows} rows total ({band} neck band + {body} body) → {K} increase rounds (every {n}) · +{added} sts → {totalSep} sts at separation',
+      copySplitTpl: 'Front {f} / Back {b} / Each sleeve {s}',
+      copyBodyTpl: 'Body: {sep} + {u2} underarm = {final} sts → {bust} bust',
+      copySleeveTpl: 'Sleeve: {sep} + {u} underarm = {final} sts → {sleeve}',
+      copyShortTpl: 'Short rows: {rows} rows · {turns} turns per side · ~{step} sts per step · {center} centre-front sts left',
+      copyShortNone: 'Short rows: none (straight neckline)',
+      errRequired: 'Enter a number.',
+      errPositiveNumber: 'Enter a number greater than 0.',
+      errNonNegative: 'Enter 0 or more.',
+      errInteger: 'Enter a whole number.',
+      errPositiveInt: 'Enter a whole number of 1 or more.',
+      errTooLarge: 'Enter {max} or less.',
+      errStitchGauge: 'Enter a stitch gauge from 0.1 to 200 sts per 10 cm.',
+      errRowGauge: 'Enter a row gauge from 0.1 to 400 rows per 10 cm.',
+      errBandVsDepth: 'Yoke depth must be greater than the neck band height.',
+      errYokeTooShallow: 'Yoke depth minus neck band is less than 1 body row at this row gauge.',
+      errRatioPositive: 'Each ratio value must be greater than 0.',
+      errRatioSum: 'Front + back + 2 × sleeve must equal 100% (now {sum}%).',
+      errNeckTooSmall: 'Cast-on stitches are too few to split into front, back and sleeves. Increase the neck size or gauge, or use 1-st raglan lines.',
+      errYokeIncTooBig: 'Increase per round cannot exceed the cast-on stitches ({castOn}).',
+      errRaglanLine: 'Raglan line stitches must be 1 or 2.',
+      errCastOnTooLarge: 'Cast-on is more than 2,000 sts — check the gauge and neck size.',
+      noticeKoBadge: '[본인 제작 상품 안내]'
+    },
+    ko: {
+      docTitle: '뜨개 래글런·원형 요크 코 배분 & 소매 분리(언더암) 계산기',
+      brand: '🧶 래글런·요크 코 배분 계산기',
+      h1: '래글런·원형 요크 코 배분 계산기',
+      lede: '목에서부터 뜨는 스웨터를 한 번에 계산해요. 목둘레로 시작 코수를 잡고 앞·뒤·소매 비율로 나눈 뒤, 요크 깊이에서 늘림 횟수·분리 시점 몸통/소매 코수·언더암 코잡기와 최종 가슴둘레·소매둘레까지 바로 확인하세요.',
+      sec1: '1 · 구조·게이지·치수',
+      sec2: '2 · 늘림 설정·코 비율',
+      unitLabel: '길이 단위',
+      modeRaglan: '래글런 (4줄)',
+      modeYoke: '원형 요크',
+      stitchGaugeLabel: '코 게이지 (코 / 10 cm)',
+      rowGaugeLabel: '단 게이지 (단 / 10 cm)',
+      neckLabel: '목둘레 ({u})',
+      bandLabel: '목 밴드·고무단 높이 ({u})',
+      depthLabel: '요크 깊이 — 겨드랑이까지 ({u})',
+      gaugeNote: '게이지는 10 cm 기준으로 입력해요. 요크 깊이는 목 밴드를 포함해 시작 코에서 겨드랑이까지의 길이예요.',
+      raglanLineLabel: '래글런선 코수 (4줄 각각)',
+      line1: '1코',
+      line2: '2코',
+      incPerRoundLabel: '늘림 한 번당 늘리는 코수',
+      incEveryLabel: '몇 단마다 늘리나요',
+      underarmLabel: '언더암 코잡기 (한쪽 코수)',
+      dropLabel: '앞목 파임 ({u}) — 단축경사',
+      settingsNote: '래글런: 늘림 한 번에 8코(4개 래글런선 양쪽 ×2코). 원형 요크: 늘림 한 번에 입력한 코수만큼 한 바퀴에 균등하게 늘려요. 언더암 코잡기를 안 하면 0을 입력하세요.',
+      ratioLabel: '앞 / 뒤 / 소매 비율',
+      ratioStandard: '표준 래글런 34·34·16',
+      ratioWide: '넓은 소매·원형 요크 30·30·20',
+      ratioSlim: '슬림 소매 36·36·14',
+      ratioCustom: '직접 입력',
+      frontPctLabel: '앞판 %',
+      backPctLabel: '뒤판 %',
+      sleevePctLabel: '소매 한쪽 %',
+      ratioSumTpl: '{f} + {b} + {s} × 2 = {sum}%',
+      ratioBadNote: '합계가 100%여야 해요',
+      ratioHint: '래글런: 래글런선 4줄을 뺀 시작 코수를 비율로 나눠요. 원형 요크: 분리 시점의 전체 코수를 비율로 나눠요. 앞 + 뒤 + 소매 × 2 = 100%여야 해요.',
+      calcBtn: '코 배분 계산하기',
+      formTip: '모든 계산은 브라우저 안에서만 이뤄져요 — 전송·저장 없음.',
+      resultTitle: '코 배분 결과',
+      copyBtn: '결과 복사',
+      copyDone: '복사됨!',
+      statCastOn: '시작 코수',
+      statIncRounds: '늘림 횟수',
+      statAdded: '늘어나는 코 합계',
+      statBust: '최종 가슴둘레',
+      statSleeve: '최종 소매둘레',
+      statUnderarm: '언더암 코잡기',
+      breakdownTitle: '코수 상세',
+      colPart: '부분',
+      colCastOn: '시작 코',
+      colAfterInc: '늘림 후',
+      colSep: '분리 시점',
+      colFinal: '최종 (+언더암)',
+      rowFront: '앞판',
+      rowBack: '뒤판',
+      rowSleeve: '소매 한쪽',
+      rowLines: '래글런선 (4 × {L}코)',
+      rowBody: '몸통 합계',
+      rowYokeTotal: '요크 합계',
+      planTitleRaglan: '늘림 단 계획 — 래글런',
+      planTitleYoke: '늘림 단 계획 — 원형 요크',
+      planDetailsTpl: '늘림 단 {n}개 전체 보기',
+      freqTpl: '{n}단마다',
+      freqOne: '매 단',
+      planSummaryRaglanTpl: '{K}번 늘림 · {freq} (몸판 1, {r2}, … {rLast}단) · 한 번에 +8코 (각 부분 +2코) · {castOn} → {totalSep}코',
+      planSummaryYokeTpl: '{K}번 늘림 · {freq} (몸판 1, {r2}, … {rLast}단) · 한 번에 +{x}코 균등 · {castOn} → {totalSep}코',
+      planRaglanItemTpl: '라운드 {i} · 몸판 {rowNo}단: {before} → {after}코 (+8) · 4× [M1L, k{L}, M1R]',
+      planYokeItemTpl: '라운드 {i} · 몸판 {rowNo}단: {before} → {after}코 (+{x}) — {spacing}',
+      incSpacingTpl: '[k{step}, M1] {n}회',
+      shortRowTitle: '앞목 경사 — 단축경사 안내',
+      shortRowTextTpl: '앞목 파임 {drop}: 단축경사 약 {rows}단 · 양쪽 각 {turns}번 턴. 앞판 양끝에서 약 {step}코씩 남기고 턴하며, 앞중심 {center}코는 합친 뒤에 뜨세요.',
+      shortRowNone: '앞목 파임이 0이라 단축경사를 생략해요 (일자형 목선).',
+      shortRowNote: '안내용 수치예요 — 랩앤턴·저먼 숏로우 모두 같은 깊이로 작업해요.',
+      resultNote: '입력한 게이지와 치수 기준 추정이에요. 코수는 정수로 반올림하며, 앞·뒤 비율이 같을 때 홀수 코는 앞판으로 가요. 래글런선 코는 분리 시점에 몸통에 포함해요.',
+      noticeBadge: '[본인 제작 상품 안내]',
+      noticeBody: '이 무료 도구는 니팅인더사우나를 운영하는 제작자가 직접 만들었어요. 아래 링크는 제작자의 무료·유료 상품으로 연결돼요.',
+      noticeFree: '무료: 게이지 & 스와치 기록지 (PDF) — $0',
+      noticeFreeDesc: '무료 5쪽 인쇄용 게이지·스와치 기록지 + 약어표 (한·영).',
+      noticeCalc: '게이지·사이즈 계산기 — $9',
+      noticeCalcDesc: '게이지 변환·코/단 계산·실 소요량 추정·소매/래글런 늘림 계산 4-in-1 스프레드시트 (엑셀·구글 시트, 한·영).',
+      noticePlanner: '뜨개 플래너 (노션 + PDF) — $12',
+      noticePlannerDesc: '실·바늘·게이지 칸이 있는 프로젝트 플래너 — 노션 템플릿과 인쇄용 PDF.',
+      noticeBundle: '플래너 + 계산기 번들 — $17 ($4 절약)',
+      noticeBundleDesc: '두 상품을 함께 더 저렴하게.',
+      noticeDesignerKit: '디자이너 그레이딩·테스터 키트 — $12',
+      noticeDesignerKitDesc: '도안 디자이너용 S~5XL 그레이딩 시트·테스터 팩·런칭 타임라인 (엑셀 + PDF + 노션 스펙).',
+      noticeDesignerBundle: '디자이너 런칭 올인원 번들 — $24 ($7 절약)',
+      noticeDesignerBundleDesc: '그레이딩·테스터 키트 + 인디 크리에이터 IP 체크리스트를 더 저렴하게.',
+      noticeTool1: '무료 웹툴 1탄: 뜨개 게이지·사이즈 환산기 →',
+      noticeTool1Note: '무료 — 도안 게이지와 내 게이지를 비교해 도안 사이즈를 찾아요.',
+      noticeTool2: '무료 웹툴 2탄: 코 늘림·줄임 균등 배분 & 실 소요량 계산기 →',
+      noticeTool2Note: '무료 — 한 단 안에서 늘림·줄임을 균등하게 배분하고, 실 볼 수와 대체 실 비용을 계산해요.',
+      noticeTool3: '무료 웹툴 3탄: 바늘 호수·합사 계산기 →',
+      noticeTool3Note: '무료 — 바늘·코바늘 호수 변환(mm·US·UK·JP 号), 합사 실 굵기 계산, 한·영·일 뜨개 약어 검색.',
+      noticeTool4: '무료 웹툴 4탄: 스트라이프·배색 플래너 →',
+      noticeTool4Note: '무료 — 2~5색 스트라이프를 미리 보고 색상별 필요 단수·미터·그램을 계산해요.',
+      noticeTool6: '무료 웹툴 6탄: 소매 감소·커프스 계산기 →',
+      noticeTool6Note: '무료 — 탑다운 소매 감소, 커프스 고무뜨기 코수 보정, 소매 실루엣 미리보기.',
+      noticeTool7: '무료 웹툴 7탄: 목둘레·어깨 경사 계산기 →',
+      noticeTool7Note: '무료 — 어깨·목둘레 코 배분, 라운드넥·V넥 코줄임(2-1-9 표기), 어깨 단축경사 미리보기.',
+      protoNote: '무료 웹툴 5탄 · 링크는 제작자의 Gumroad 상품으로 연결돼요 · 모든 계산은 서버·로그인·쿠키 없이 브라우저 안에서 실행됩니다.',
+      faqTitle: '자주 묻는 질문',
+      faq1q: '래글런과 원형 요크 중 어떤 걸 골라야 하나요?',
+      faq1a: '목에서 겨드랑이까지 래글런선 4줄이 있으면 래글런, 래글런선 없이 한 바퀴씩 균등하게 늘리면 원형 요크예요. 따라 뜨는 도안의 구조에 맞춰 고르세요.',
+      faq2q: '시작 코수를 앞·뒤·소매로 어떻게 나누나요?',
+      faq2a: '시작 코수 = 목둘레 × 코 게이지 ÷ 10을 정수로 반올림한 값이에요. 래글런은 래글런선 4줄 코를 먼저 빼고 나머지를 앞·뒤·소매 비율로 나눠요. 원형 요크는 분리 시점의 전체 코수를 비율로 나눠요. 앞·뒤 비율이 같을 때 홀수 코는 앞판으로 가요.',
+      faq3q: '요크 깊이에서 늘림 횟수는 어떻게 세나요?',
+      faq3a: '전체 요크 단수 = 요크 깊이 × 단 게이지 ÷ 10이에요. 여기서 목 밴드 단수를 빼고, 남은 몸판 단수를 늘림 간격으로 나눠 올림해요. 예를 들어 몸판 54단을 2단마다 늘리면 27번 늘림이에요.',
+      faq4q: '래글런선과 언더암 코가 최종 치수에 어떻게 반영되나요?',
+      faq4a: '래글런은 늘림 한 번에 8코(4줄 각각 양쪽으로 1코씩)가 늘어나 앞·뒤·소매가 각각 2코씩 커져요. 분리 시점에 래글런선 4줄은 몸통에 포함해요. 언더암 코잡기는 몸통에 양쪽 2배로 더해지고, 소매를 뜰 때 자기 쪽 언더암 코를 줍아 떠요. 구멍이 벌어지면 언더암 모서리마다 1~2코를 더 주워도 좋아요.',
+      faq5q: '입력한 값이 어디로 전송되나요?',
+      faq5a: '아니요. 모든 계산은 브라우저 안에서만 이뤄지고 서버·로그인·쿠키·추적이 없어요.',
+      footerNote: '모든 계산은 브라우저 안에서 실행돼요. 입력값은 전송·저장되지 않아요.',
+      unitSts: '코',
+      unitKoSts: '코',
+      castOnValueTpl: '{n}코',
+      addedValueTpl: '+{n}코',
+      underarmValueTpl: '{u}코 × 2',
+      castOnSubTpl: '{neck} × 10 cm당 {gauge}코 → {raw} → {castOn}코',
+      castOnSubShortTpl: '{neck} × 10 cm당 {gauge}코 → {castOn}코',
+      ribOkTpl: ' · 2코 고무뜨기 ✓ (4의 배수)',
+      ribTipTpl: ' · 2코 고무뜨기 팁: {lo}코 또는 {hi}코',
+      incRoundsSubTpl: '{n}단마다 · 요크 몸판 {rows}단',
+      incRoundsSubOneTpl: '매 단 · 요크 몸판 {rows}단',
+      addedSubRaglanTpl: '한 번에 8코 · 각 부분 +2코',
+      addedSubYokeTpl: '한 번에 {n}코 · 균등 늘림',
+      bustSubTpl: '{sts}코 (언더암 {u}코 포함)',
+      sleeveSubTpl: '{sts}코 (언더암 {u}코 포함)',
+      underarmSubTpl: '한쪽 {u}코 = {len}',
+      summaryRaglanTpl: '래글런 · 래글런선 {L}코×4 · 시작 {castOn}코 · {K}번 늘림 · 가슴둘레 {bust} · 소매둘레 {sleeve}',
+      summaryYokeTpl: '원형 요크 · 비율 {f}/{b}/{s} · 시작 {castOn}코 · {K}번 늘림 · 가슴둘레 {bust} · 소매둘레 {sleeve}',
+      copyHeader: '래글런·요크 코 배분 계산기 (로컬 초안)',
+      copyModeRaglanTpl: '구조: 래글런 (래글런선 4줄 × {L}코) · 게이지 {sg}코 × {rg}단 / 10 cm',
+      copyModeYokeTpl: '구조: 원형 요크 · 게이지 {sg}코 × {rg}단 / 10 cm',
+      copyNeckTpl: '목둘레 {neck} → 시작 {castOn}코',
+      copyRowsTpl: '요크: 총 {rows}단 (목 밴드 {band}단 + 몸판 {body}단) → 늘림 {K}번 ({n}단마다) · +{added}코 → 분리 시점 {totalSep}코',
+      copySplitTpl: '앞 {f} / 뒤 {b} / 소매 한쪽 {s}',
+      copyBodyTpl: '몸통: {sep} + 언더암 {u2} = {final}코 → 가슴둘레 {bust}',
+      copySleeveTpl: '소매: {sep} + 언더암 {u} = {final}코 → 소매둘레 {sleeve}',
+      copyShortTpl: '단축경사: {rows}단 · 양쪽 각 {turns}번 턴 · 약 {step}코씩 · 앞중심 {center}코 남김',
+      copyShortNone: '단축경사: 없음 (일자형 목선)',
+      errRequired: '숫자를 입력해 주세요.',
+      errPositiveNumber: '0보다 큰 숫자를 입력해 주세요.',
+      errNonNegative: '0 이상의 숫자를 입력해 주세요.',
+      errInteger: '정수를 입력해 주세요.',
+      errPositiveInt: '1 이상의 정수를 입력해 주세요.',
+      errTooLarge: '{max} 이하로 입력해 주세요.',
+      errStitchGauge: '코 게이지는 10 cm당 0.1~200코 사이로 입력해 주세요.',
+      errRowGauge: '단 게이지는 10 cm당 0.1~400단 사이로 입력해 주세요.',
+      errBandVsDepth: '요크 깊이는 목 밴드 높이보다 커야 해요.',
+      errYokeTooShallow: '요크 깊이에서 목 밴드를 뺀 몸판이 이 단 게이지에서 1단도 되지 않아요.',
+      errRatioPositive: '비율은 모두 0보다 커야 해요.',
+      errRatioSum: '앞 + 뒤 + 소매 × 2가 100%여야 해요 (현재 {sum}%).',
+      errNeckTooSmall: '시작 코수가 너무 적어 앞·뒤·소매로 나눌 수 없어요. 목둘레나 게이지를 키우거나 래글런선을 1코로 해 보세요.',
+      errYokeIncTooBig: '한 번에 늘리는 코수는 시작 코수({castOn}코)를 넘을 수 없어요.',
+      errRaglanLine: '래글런선 코수는 1 또는 2여야 해요.',
+      errCastOnTooLarge: '시작 코수가 2,000코를 넘어요 — 게이지와 목둘레를 확인해 주세요.',
+      noticeKoBadge: '[본인 제작 상품 안내]'
+    }
+  };
+
+  var PRESETS = {
+    standard: { front: 34, back: 34, sleeve: 16 },
+    wide: { front: 30, back: 30, sleeve: 20 },
+    slim: { front: 36, back: 36, sleeve: 14 }
+  };
+
+  var state = {
+    lang: 'en',
+    unit: 'cm',
+    support: 'raglan',
+    line: 1,
+    ratioPreset: 'standard',
+    resultShown: false,
+    lastResult: null,
+    lastErrors: []
+  };
+
+  /* ============================================================
+   * Helpers
+   * ============================================================ */
+  function $(id) { return document.getElementById(id); }
+  function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) != null ? I18N[state.lang][key] : key; }
+  function fill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return (map && map[k] != null) ? String(map[k]) : m;
+    });
+  }
+  function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+  function trimNum(n) { return String(Math.round(n * 100) / 100); }
+  function parseNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    if (v == null) return NaN;
+    var s = String(v).trim().replace(/,/g, '');
+    if (s === '') return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function isInt(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+  function toCm(value, unit) { return unit === 'in' ? value * 2.54 : value; }
+  function fromCm(cm, unit) { return unit === 'in' ? cm / 2.54 : cm; }
+  function fmtLen(cm) {
+    var v = fromCm(cm, state.unit);
+    return fmt1(v) + ' ' + state.unit;
+  }
+  function fmtLenWithUnit(cm) { return fmtLen(cm); }
+
+  function applyLangToDom() {
+    document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'en';
+    document.title = t('docTitle');
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute('data-i18n');
+      var val = t(key);
+      if (val.indexOf('{u}') !== -1) val = val.replace('{u}', state.unit);
+      els[i].textContent = val;
+    }
+    var phs = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < phs.length; j++) {
+      phs[j].setAttribute('placeholder', t(phs[j].getAttribute('data-i18n-placeholder')));
+    }
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < arias.length; k++) {
+      arias[k].setAttribute('aria-label', t(arias[k].getAttribute('data-i18n-aria')));
+    }
+    var unitSuffixes = document.querySelectorAll('.unit-suffix');
+    for (var m = 0; m < unitSuffixes.length; m++) unitSuffixes[m].textContent = state.unit;
+    // Raglan line buttons have dynamic labels? static via data-i18n.
+  }
+
+  /* ============================================================
+   * Pure calculation (exposed on window.RaglanYokeCalc)
+   * ============================================================ */
+  function allocatePieces(total, frontPct, backPct, sleevePct, lineStsTotal) {
+    // lineStsTotal: 4 * raglanSts for raglan, 0 for yoke
+    var R = total - lineStsTotal;
+    if (R < 4) return null;
+    var s = Math.max(1, Math.round(R * sleevePct / 100));
+    if (2 * s > R - 2) s = Math.floor((R - 2) / 2);
+    if (s < 1) return null;
+    var rem = R - 2 * s;
+    var fbTotal = frontPct + backPct;
+    var f = Math.round(rem * frontPct / fbTotal);
+    if (f < 1) f = 1;
+    if (f > rem - 1) f = rem - 1;
+    var b = rem - f;
+    return { front: f, back: b, sleeve: s, rest: R };
+  }
+
+  function calculate(input, opts) {
+    opts = opts || {};
+    var errs = [];
+    function addErr(field, code, params) { errs.push({ field: field, code: code, params: params || {} }); }
+
+    var support = input.support === 'yoke' ? 'yoke' : 'raglan';
+    var unit = input.unit === 'in' ? 'in' : 'cm';
+
+    // --- Gauge ---
+    var sg = parseNum(input.stitchGauge);
+    var rg = parseNum(input.rowGauge);
+    if (isNaN(sg)) addErr('stitchGauge', 'errRequired');
+    else if (sg <= 0) addErr('stitchGauge', 'errPositiveNumber');
+    else if (sg > 200) addErr('stitchGauge', 'errStitchGauge');
+
+    if (isNaN(rg)) addErr('rowGauge', 'errRequired');
+    else if (rg <= 0) addErr('rowGauge', 'errPositiveNumber');
+    else if (rg > 400) addErr('rowGauge', 'errRowGauge');
+
+    // --- Dimensions (converted to cm) ---
+    var neckIn = parseNum(input.neckSize);
+    var neckCm = toCm(neckIn, unit);
+    if (isNaN(neckIn)) addErr('neckSize', 'errRequired');
+    else if (neckIn <= 0) addErr('neckSize', 'errPositiveNumber');
+    else if (neckCm > 250) addErr('neckSize', 'errTooLarge', { max: fmt1(fromCm(250, unit)) + ' ' + unit });
+
+    var bandIn = parseNum(input.neckBand);
+    var bandCm = toCm(bandIn, unit);
+    if (isNaN(bandIn)) addErr('neckBand', 'errRequired');
+    else if (bandIn < 0) addErr('neckBand', 'errNonNegative');
+    else if (bandCm > 50) addErr('neckBand', 'errTooLarge', { max: fmt1(fromCm(50, unit)) + ' ' + unit });
+
+    var depthIn = parseNum(input.yokeDepth);
+    var depthCm = toCm(depthIn, unit);
+    if (isNaN(depthIn)) addErr('yokeDepth', 'errRequired');
+    else if (depthIn <= 0) addErr('yokeDepth', 'errPositiveNumber');
+    else if (depthCm > 100) addErr('yokeDepth', 'errTooLarge', { max: fmt1(fromCm(100, unit)) + ' ' + unit });
+
+    var bandOrDepthHasError = false;
+    for (var bi = 0; bi < errs.length; bi++) {
+      if (errs[bi].field === 'neckBand' || errs[bi].field === 'yokeDepth') { bandOrDepthHasError = true; break; }
+    }
+    if (!bandOrDepthHasError && !isNaN(bandIn) && !isNaN(depthIn) && bandIn >= 0 && depthIn > 0 && bandCm >= depthCm) {
+      addErr('yokeDepth', 'errBandVsDepth');
+    }
+
+    var dropIn = parseNum(input.frontNeckDrop);
+    var dropCm = toCm(dropIn, unit);
+    if (isNaN(dropIn)) addErr('frontNeckDrop', 'errRequired');
+    else if (dropIn < 0) addErr('frontNeckDrop', 'errNonNegative');
+    else if (dropCm > 30) addErr('frontNeckDrop', 'errTooLarge', { max: fmt1(fromCm(30, unit)) + ' ' + unit });
+
+    // --- Pattern settings ---
+    var incEvery = parseNum(input.incEvery);
+    if (isNaN(incEvery)) addErr('incEvery', 'errRequired');
+    else if (!isInt(incEvery) || incEvery < 1) addErr('incEvery', 'errPositiveInt');
+    else if (incEvery > 20) addErr('incEvery', 'errTooLarge', { max: 20 });
+
+    var U = parseNum(input.underarmSts);
+    if (isNaN(U)) addErr('underarmSts', 'errRequired');
+    else if (!isInt(U)) addErr('underarmSts', 'errInteger');
+    else if (U < 0) addErr('underarmSts', 'errNonNegative');
+    else if (U > 100) addErr('underarmSts', 'errTooLarge', { max: 100 });
+
+    var L = 1;
+    if (support === 'raglan') {
+      L = parseNum(input.raglanSts);
+      if (L !== 1 && L !== 2) addErr('raglanSts', 'errRaglanLine');
+    }
+
+    var incPerRound = 8;
+    if (support === 'yoke') {
+      incPerRound = parseNum(input.incPerRound);
+      if (isNaN(incPerRound)) addErr('incPerRound', 'errRequired');
+      else if (!isInt(incPerRound)) addErr('incPerRound', 'errInteger');
+      else if (incPerRound < 1) addErr('incPerRound', 'errPositiveInt');
+      else if (incPerRound > 100) addErr('incPerRound', 'errTooLarge', { max: 100 });
+    }
+
+    // --- Ratio ---
+    var fp = parseNum(input.frontPct);
+    var bp = parseNum(input.backPct);
+    var sp = parseNum(input.sleevePct);
+    var ratioSum = 0;
+    if (isNaN(fp) || isNaN(bp) || isNaN(sp)) {
+      addErr('ratio', 'errRequired');
+    } else if (fp <= 0 || bp <= 0 || sp <= 0) {
+      addErr('ratio', 'errRatioPositive');
+    } else {
+      ratioSum = fp + bp + 2 * sp;
+      if (Math.abs(ratioSum - 100) > 0.01) addErr('ratio', 'errRatioSum', { sum: fmt1(ratioSum).replace(/\.0$/, '') });
+    }
+
+    // --- Computed checks ---
+    var castOnRaw = 0, castOn = 0, totalRows = 0, bandRows = 0, bodyRows = 0, K = 0;
+    var valuesOk = errs.length === 0;
+
+    if (valuesOk) {
+      castOnRaw = neckCm / 10 * sg;
+      castOn = Math.round(castOnRaw);
+      if (castOn > 2000) addErr('neckSize', 'errCastOnTooLarge');
+
+      totalRows = Math.round(depthCm * rg / 10);
+      bandRows = Math.round(bandCm * rg / 10);
+      bodyRows = totalRows - bandRows;
+      if (bodyRows < 1) addErr('yokeDepth', 'errYokeTooShallow');
+      K = bodyRows >= 1 ? Math.ceil(bodyRows / incEvery) : 0;
+
+      if (support === 'raglan') {
+        var R = castOn - 4 * L;
+        if (R < 4) addErr('neckSize', 'errNeckTooSmall');
+      } else {
+        if (castOn < 4) addErr('neckSize', 'errNeckTooSmall');
+        else if (incPerRound > castOn) addErr('incPerRound', 'errYokeIncTooBig', { castOn: castOn });
+      }
+    }
+
+    if (errs.length > 0) return { ok: false, errors: errs };
+
+    // --- Build result ---
+    var res = {
+      ok: true,
+      support: support,
+      unit: unit,
+      stitchGauge: sg,
+      rowGauge: rg,
+      neckCm: neckCm,
+      neckBandCm: bandCm,
+      yokeDepthCm: depthCm,
+      frontNeckDropCm: dropCm,
+      frontPct: fp,
+      backPct: bp,
+      sleevePct: sp,
+      ratioSum: ratioSum,
+      underarmSts: U,
+      incEvery: incEvery,
+      castOnRaw: castOnRaw,
+      castOn: castOn,
+      totalRows: totalRows,
+      neckBandRows: bandRows,
+      yokeBodyRows: bodyRows,
+      increaseRounds: K,
+      raglanSts: support === 'raglan' ? L : 0,
+      raglanTotal: support === 'raglan' ? 4 * L : 0,
+      incPerRound: support === 'yoke' ? incPerRound : 8,
+      addedTotal: 0,
+      front: 0, back: 0, sleeve: 0,
+      bodySep: 0, sleeveSep: 0, bodyFinal: 0, sleeveFinal: 0, totalSep: 0,
+      bustCm: 0, sleeveCm: 0, bodySepCm: 0,
+      castOnSplit: null,
+      frontStart: 0,
+      shortRows: { rows: 0, turns: 0, stepSts: 0, centerSts: 0 },
+      plan: [],
+      planCount: K
+    };
+
+    var f0, b0, s0, f1, b1, s1;
+    if (support === 'raglan') {
+      var split = allocatePieces(castOn, fp, bp, sp, 4 * L);
+      f0 = split.front; b0 = split.back; s0 = split.sleeve;
+      res.castOnSplit = { front: f0, back: b0, sleeve: s0, raglanLines: 4 * L };
+      f1 = f0 + 2 * K; b1 = b0 + 2 * K; s1 = s0 + 2 * K;
+      res.front = f1; res.back = b1; res.sleeve = s1;
+      res.addedTotal = 8 * K;
+      res.bodySep = f1 + b1 + 4 * L;
+      res.sleeveSep = s1;
+      res.bodyFinal = res.bodySep + 2 * U;
+      res.sleeveFinal = s1 + U;
+      res.totalSep = res.bodySep + 2 * s1;
+      res.frontStart = f0;
+    } else {
+      res.totalSep = castOn + K * incPerRound;
+      res.addedTotal = K * incPerRound;
+      var ysplit = allocatePieces(res.totalSep, fp, bp, sp, 0);
+      f1 = ysplit.front; b1 = ysplit.back; s1 = ysplit.sleeve;
+      res.front = f1; res.back = b1; res.sleeve = s1;
+      res.bodySep = f1 + b1;
+      res.sleeveSep = s1;
+      res.bodyFinal = res.bodySep + 2 * U;
+      res.sleeveFinal = s1 + U;
+      res.frontStart = Math.round(castOn * fp / 100);
+    }
+    res.bodySepCm = res.bodySep / sg * 10;
+    res.bustCm = res.bodyFinal / sg * 10;
+    res.sleeveCm = res.sleeveFinal / sg * 10;
+
+    // --- Short rows ---
+    if (dropCm > 0) {
+      var rawSR = dropCm * rg / 10;
+      var srRows = 2 * Math.max(1, Math.round(rawSR / 2));
+      var turns = srRows / 2;
+      var side = Math.ceil(res.frontStart / 2);
+      var stepSts = Math.max(1, Math.floor(side / turns));
+      var centerSts = Math.max(0, res.frontStart - 2 * turns * stepSts);
+      res.shortRows = { rows: srRows, turns: turns, stepSts: stepSts, centerSts: centerSts };
+    } else {
+      res.shortRows = { rows: 0, turns: 0, stepSts: 0, centerSts: res.frontStart };
+    }
+
+    // --- Plan rows ---
+    if (!opts.skipPlan) {
+      for (var i = 1; i <= K; i++) {
+        var rowNo = 1 + (i - 1) * incEvery;
+        if (support === 'raglan') {
+          var beforeR = castOn + (i - 1) * 8;
+          res.plan.push({ i: i, rowNo: rowNo, before: beforeR, after: beforeR + 8, added: 8 });
+        } else {
+          var beforeY = castOn + (i - 1) * incPerRound;
+          var step = Math.floor(beforeY / incPerRound);
+          var extra = beforeY - step * incPerRound;
+          res.plan.push({
+            i: i, rowNo: rowNo, before: beforeY, after: beforeY + incPerRound, added: incPerRound,
+            spacing: { step: step, extra: extra, lowCount: incPerRound - extra, highCount: extra }
+          });
+        }
+      }
+    }
+    return res;
+  }
+
+  window.RaglanYokeCalc = {
+    version: '1.0',
+    calculate: calculate,
+    allocatePieces: allocatePieces,
+    parseNum: parseNum,
+    toCm: toCm,
+    fromCm: fromCm,
+    fmt1: fmt1
+  };
+
+  /* ============================================================
+   * DOM input / validation
+   * ============================================================ */
+  var FIELD_IDS = ['stitchGauge', 'rowGauge', 'neckSize', 'neckBand', 'yokeDepth', 'incEvery', 'incPerRound', 'underarmSts', 'frontNeckDrop'];
+  function readRatioInputs() {
+    return {
+      frontPct: $('frontPct').value,
+      backPct: $('backPct').value,
+      sleevePct: $('sleevePct').value
+    };
+  }
+  function readInputs() {
+    var r = readRatioInputs();
+    return {
+      support: state.support,
+      unit: state.unit,
+      stitchGauge: $('stitchGauge').value,
+      rowGauge: $('rowGauge').value,
+      neckSize: $('neckSize').value,
+      neckBand: $('neckBand').value,
+      yokeDepth: $('yokeDepth').value,
+      raglanSts: state.line,
+      incPerRound: $('incPerRound').value,
+      incEvery: $('incEvery').value,
+      underarmSts: $('underarmSts').value,
+      frontNeckDrop: $('frontNeckDrop').value,
+      frontPct: r.frontPct,
+      backPct: r.backPct,
+      sleevePct: r.sleevePct
+    };
+  }
+
+  function updateRatioSum() {
+    var f = parseNum($('frontPct').value);
+    var b = parseNum($('backPct').value);
+    var s = parseNum($('sleevePct').value);
+    var el = $('ratioSum');
+    if (isNaN(f) || isNaN(b) || isNaN(s)) {
+      el.textContent = '';
+      el.classList.add('is-bad');
+      return;
+    }
+    var sum = f + b + 2 * s;
+    var sumTxt = String(Math.round(sum * 100) / 100);
+    el.textContent = fill(t('ratioSumTpl'), { f: trimNum(f), b: trimNum(b), s: trimNum(s), sum: sumTxt });
+    var ok = Math.abs(sum - 100) <= 0.01;
+    el.classList.toggle('is-bad', !ok);
+  }
+
+  function clearErrors() {
+    var errs = document.querySelectorAll('.error');
+    for (var i = 0; i < errs.length; i++) { errs[i].textContent = ''; errs[i].hidden = true; }
+    var wraps = document.querySelectorAll('.has-error');
+    for (var j = 0; j < wraps.length; j++) wraps[j].classList.remove('has-error');
+    state.lastErrors = [];
+  }
+
+  function showErrors(errors) {
+    clearErrors();
+    state.lastErrors = errors;
+    for (var i = 0; i < errors.length; i++) {
+      var e = errors[i];
+      var elId = (e.field === 'ratio') ? 'err-ratio' : ('err-' + e.field);
+      var el = $(elId);
+      var txt = fill(t(e.code), e.params || {});
+      if (el) { el.textContent = txt; el.hidden = false; }
+      if (e.field === 'ratio') {
+        $('ratioBox').classList.add('has-error');
+      } else {
+        var wrap = $('wrap-' + e.field);
+        if (wrap) wrap.classList.add('has-error');
+        if (e.field === 'raglanSts') {
+          var grp = $('raglanStsGroup');
+          if (grp) grp.classList.add('has-error');
+        }
+      }
+    }
+  }
+
+  function hideResult() {
+    $('resultCard').hidden = true;
+    state.resultShown = false;
+  }
+
+  /* ============================================================
+   * Rendering
+   * ============================================================ */
+  function gh(value) { // guard html-ish display numbers
+    return String(value);
+  }
+  function buildPlanSummary(res) {
+    var lastRow = res.plan && res.plan.length ? res.plan[res.plan.length - 1].rowNo : 0;
+    if (!res.plan || !res.plan.length) {
+      // plan skipped (not used in UI)
+      lastRow = 1 + (res.increaseRounds - 1) * res.incEvery;
+    }
+    var r2 = 1 + res.incEvery;
+    var freq = res.incEvery === 1 ? t('freqOne') : fill(t('freqTpl'), { n: res.incEvery });
+    var map = { K: res.increaseRounds, freq: freq, r2: r2, rLast: lastRow, castOn: res.castOn, totalSep: res.totalSep, x: res.incPerRound };
+    return fill(t(res.support === 'raglan' ? 'planSummaryRaglanTpl' : 'planSummaryYokeTpl'), map);
+  }
+
+  function renderResult(res) {
+    state.lastResult = res;
+    state.resultShown = true;
+    clearErrors();
+    var rc = $('resultCard');
+    rc.hidden = false;
+
+    var bustTxt = fmtLen(res.bustCm);
+    var sleeveTxt = fmtLen(res.sleeveCm);
+    var summary = res.support === 'raglan'
+      ? fill(t('summaryRaglanTpl'), { L: res.raglanSts, lw: res.raglanSts === 1 ? 'st' : 'sts', castOn: res.castOn, K: res.increaseRounds, bust: bustTxt, sleeve: sleeveTxt })
+      : fill(t('summaryYokeTpl'), { f: trimNum(res.frontPct), b: trimNum(res.backPct), s: trimNum(res.sleevePct), castOn: res.castOn, K: res.increaseRounds, bust: bustTxt, sleeve: sleeveTxt });
+    $('resultSummary').textContent = summary;
+
+    // Primary cast-on
+    $('castOnValue').textContent = fill(t('castOnValueTpl'), { n: res.castOn });
+    var neckTxt = fmtLen(res.neckCm);
+    var rawTxt = trimNum(Math.round(res.castOnRaw * 10) / 10);
+    var sub = (Math.abs(res.castOnRaw - res.castOn) > 0.05)
+      ? fill(t('castOnSubTpl'), { neck: neckTxt, gauge: trimNum(res.stitchGauge), raw: rawTxt, castOn: res.castOn })
+      : fill(t('castOnSubShortTpl'), { neck: neckTxt, gauge: trimNum(res.stitchGauge), castOn: res.castOn });
+    if (res.castOn % 4 === 0) {
+      sub += t('ribOkTpl');
+    } else {
+      var lo = Math.floor(res.castOn / 4) * 4;
+      if (lo < 4) lo = 4;
+      sub += fill(t('ribTipTpl'), { lo: lo, hi: lo + 4 });
+    }
+    $('castOnSub').textContent = sub;
+
+    $('incRoundsValue').textContent = String(res.increaseRounds);
+    $('incRoundsSub').textContent = fill(
+      t(res.incEvery === 1 ? 'incRoundsSubOneTpl' : 'incRoundsSubTpl'),
+      { n: res.incEvery, rows: res.yokeBodyRows }
+    );
+    $('addedValue').textContent = fill(t('addedValueTpl'), { n: res.addedTotal });
+    $('addedSub').textContent = res.support === 'raglan'
+      ? t('addedSubRaglanTpl')
+      : fill(t('addedSubYokeTpl'), { n: res.incPerRound });
+    $('bustValue').textContent = bustTxt;
+    $('bustSub').textContent = fill(t('bustSubTpl'), { sts: res.bodyFinal, u: 2 * res.underarmSts });
+    $('sleeveValue').textContent = sleeveTxt;
+    $('sleeveSub').textContent = fill(t('sleeveSubTpl'), { sts: res.sleeveFinal, u: res.underarmSts });
+    $('underarmValue').textContent = fill(t('underarmValueTpl'), { u: res.underarmSts });
+    $('underarmSub').textContent = fill(t('underarmSubTpl'), { u: res.underarmSts, len: fmtLen(res.underarmSts / res.stitchGauge * 10) });
+
+    // Breakdown table
+    var tbody = $('breakdownBody');
+    tbody.innerHTML = '';
+    function addRow(label, c0, c1, c2, c3, isTotal) {
+      var tr = document.createElement('tr');
+      if (isTotal) tr.className = 'is-total';
+      var cells = [label, c0, c1, c2, c3];
+      for (var i = 0; i < cells.length; i++) {
+        var cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i === 0) cell.setAttribute('scope', 'row');
+        cell.textContent = cells[i] === null || cells[i] === undefined ? '—' : gh(cells[i]);
+        tr.appendChild(cell);
+      }
+      tbody.appendChild(tr);
+    }
+    var dash = '—';
+    if (res.support === 'raglan') {
+      addRow(t('rowFront'), res.castOnSplit.front, res.front, res.front, dash, false);
+      addRow(t('rowBack'), res.castOnSplit.back, res.back, res.back, dash, false);
+      addRow(t('rowSleeve'), res.castOnSplit.sleeve, res.sleeve, res.sleeve, res.sleeveFinal, false);
+      addRow(fill(t('rowLines'), { L: res.raglanSts }), res.raglanTotal, res.raglanTotal, res.raglanTotal, dash, false);
+      addRow(t('rowBody'),
+        res.castOnSplit.front + res.castOnSplit.back + res.raglanTotal,
+        res.front + res.back + res.raglanTotal, res.bodySep, res.bodyFinal, true);
+      addRow(t('rowYokeTotal'), res.castOn, res.totalSep, res.totalSep, dash, false);
+    } else {
+      addRow(t('rowFront'), dash, dash, res.front, dash, false);
+      addRow(t('rowBack'), dash, dash, res.back, dash, false);
+      addRow(t('rowSleeve'), dash, dash, res.sleeve, res.sleeveFinal, false);
+      addRow(t('rowBody'), dash, dash, res.bodySep, res.bodyFinal, true);
+      addRow(t('rowYokeTotal'), res.castOn, res.totalSep, res.totalSep, dash, false);
+    }
+
+    // Plan box
+    $('planTitle').textContent = res.support === 'raglan' ? t('planTitleRaglan') : t('planTitleYoke');
+    $('planSummary').textContent = res.plan && res.plan.length ? buildPlanSummary(res) : '';
+    $('planDetailsSummary').textContent = fill(t('planDetailsTpl'), { n: res.increaseRounds });
+    var pl = $('planList');
+    pl.innerHTML = '';
+    var maxItems = res.plan ? res.plan.length : 0;
+    for (var i = 0; i < maxItems; i++) {
+      var p = res.plan[i];
+      var div = document.createElement('div');
+      div.className = 'round-item';
+      if (res.support === 'raglan') {
+        div.textContent = fill(t('planRaglanItemTpl'), { i: p.i, rowNo: p.rowNo, before: p.before, after: p.after, L: res.raglanSts });
+      } else {
+        var parts = [];
+        if (p.spacing.lowCount > 0) parts.push(fill(t('incSpacingTpl'), { n: p.spacing.lowCount, step: p.spacing.step }));
+        if (p.spacing.highCount > 0) parts.push(fill(t('incSpacingTpl'), { n: p.spacing.highCount, step: p.spacing.step + 1 }));
+        div.textContent = fill(t('planYokeItemTpl'), { i: p.i, rowNo: p.rowNo, before: p.before, after: p.after, x: p.added, spacing: parts.join(' · ') });
+      }
+      pl.appendChild(div);
+    }
+
+    // Short rows
+    if (res.shortRows.rows > 0) {
+      $('shortRowText').textContent = fill(t('shortRowTextTpl'), {
+        drop: fmtLen(res.frontNeckDropCm),
+        rows: res.shortRows.rows,
+        turns: res.shortRows.turns,
+        step: res.shortRows.stepSts,
+        center: res.shortRows.centerSts
+      });
+    } else {
+      $('shortRowText').textContent = t('shortRowNone');
+    }
+  }
+
+  function buildCopyText(res) {
+    var lines = [];
+    lines.push('[' + t('copyHeader') + ']');
+    lines.push(res.support === 'raglan'
+      ? fill(t('copyModeRaglanTpl'), { L: res.raglanSts, lw: res.raglanSts === 1 ? 'st' : 'sts', sg: trimNum(res.stitchGauge), rg: trimNum(res.rowGauge) })
+      : fill(t('copyModeYokeTpl'), { sg: trimNum(res.stitchGauge), rg: trimNum(res.rowGauge) }));
+    lines.push(fill(t('copyNeckTpl'), { neck: fmtLen(res.neckCm), castOn: res.castOn }));
+    lines.push(fill(t('copyRowsTpl'), {
+      rows: res.totalRows, band: res.neckBandRows, body: res.yokeBodyRows,
+      K: res.increaseRounds, n: res.incEvery, added: res.addedTotal, totalSep: res.totalSep
+    }));
+    lines.push(fill(t('copySplitTpl'), { f: res.front, b: res.back, s: res.sleeve }));
+    lines.push(fill(t('copyBodyTpl'), {
+      sep: res.bodySep, u2: 2 * res.underarmSts, final: res.bodyFinal, bust: fmtLen(res.bustCm)
+    }));
+    lines.push(fill(t('copySleeveTpl'), {
+      sep: res.sleeveSep, u: res.underarmSts, final: res.sleeveFinal, sleeve: fmtLen(res.sleeveCm)
+    }));
+    if (res.shortRows.rows > 0) {
+      lines.push(fill(t('copyShortTpl'), {
+        rows: res.shortRows.rows, turns: res.shortRows.turns, step: res.shortRows.stepSts, center: res.shortRows.centerSts
+      }));
+    } else {
+      lines.push(t('copyShortNone'));
+    }
+    return lines.join('\n');
+  }
+
+  function copyText(btn, text) {
+    function done() {
+      var old = btn.getAttribute('data-orig') || btn.textContent;
+      btn.setAttribute('data-orig', old);
+      btn.textContent = t('copyDone');
+      btn.classList.add('is-copied');
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('is-copied');
+      }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+   * UI events
+   * ============================================================ */
+  function runCalculate(showScroll) {
+    var res = calculate(readInputs(), {});
+    if (!res.ok) {
+      showErrors(res.errors);
+      hideResult();
+      return res;
+    }
+    renderResult(res);
+    if (showScroll && $('resultCard').scrollIntoView) {
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return res;
+  }
+
+  function updatePresetButtons() {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-ratio') === state.ratioPreset;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function applyPreset(name) {
+    state.ratioPreset = name;
+    if (name !== 'custom' && PRESETS[name]) {
+      $('frontPct').value = String(PRESETS[name].front);
+      $('backPct').value = String(PRESETS[name].back);
+      $('sleevePct').value = String(PRESETS[name].sleeve);
+    }
+    updatePresetButtons();
+    updateRatioSum();
+  }
+
+  function setSupport(sup) {
+    state.support = sup;
+    var btns = document.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-support') === sup;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var rag = document.querySelectorAll('.raglan-only');
+    var yok = document.querySelectorAll('.yoke-only');
+    for (var r = 0; r < rag.length; r++) rag[r].hidden = sup !== 'raglan';
+    for (var y = 0; y < yok.length; y++) yok[y].hidden = sup !== 'yoke';
+    if (state.ratioPreset !== 'custom') {
+      applyPreset(sup === 'raglan' ? 'standard' : 'wide');
+    } else {
+      updateRatioSum();
+    }
+    if (state.resultShown) runCalculate(false);
+  }
+
+  function setLine(line) {
+    state.line = line;
+    var btns = document.querySelectorAll('.line-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = parseInt(btns[i].getAttribute('data-line'), 10) === line;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (state.resultShown) runCalculate(false);
+  }
+
+  function convertLengthInputs(factor) {
+    var ids = ['neckSize', 'neckBand', 'yokeDepth', 'frontNeckDrop'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      var n = parseNum(el.value);
+      if (!isNaN(n)) el.value = trimNum(n * factor);
+    }
+  }
+
+  function setUnit(unit) {
+    if (unit === state.unit) return;
+    var factor = unit === 'in' ? (1 / 2.54) : 2.54;
+    convertLengthInputs(factor);
+    state.unit = unit;
+    var btns = document.querySelectorAll('.unit-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-unit') === unit;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    applyLangToDom();
+    if (state.lastResult && state.resultShown) {
+      // re-parse converted inputs and recalc
+      runCalculate(false);
+    } else if (state.lastErrors.length) {
+      // re-render current error messages in new language (same codes)
+    }
+    updateRatioSum();
+  }
+
+  function setLang(lang) {
+    state.lang = lang === 'ko' ? 'ko' : 'en';
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lang') === state.lang;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    applyLangToDom();
+    updateRatioSum();
+    if (state.lastErrors.length) {
+      // re-render errors in new language
+      var errs = state.lastErrors;
+      showErrors(errs);
+    }
+    if (state.lastResult && state.resultShown) {
+      renderResult(state.lastResult);
+    }
+  }
+
+  /* ============================================================
+   * Wire events
+   * ============================================================ */
+  $('raglanForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    runCalculate(true);
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  document.querySelectorAll('.unit-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setUnit(b.getAttribute('data-unit')); });
+  });
+  document.querySelectorAll('.mode-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setSupport(b.getAttribute('data-support')); });
+  });
+  document.querySelectorAll('.line-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLine(parseInt(b.getAttribute('data-line'), 10)); });
+  });
+  document.querySelectorAll('.preset-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyPreset(b.getAttribute('data-ratio'));
+      if (state.resultShown) runCalculate(false);
+    });
+  });
+  ['frontPct', 'backPct', 'sleevePct'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      if (state.ratioPreset !== 'custom') {
+        state.ratioPreset = 'custom';
+        updatePresetButtons();
+      }
+      updateRatioSum();
+    });
+  });
+  $('copyBtn').addEventListener('click', function () {
+    if (state.lastResult) copyText($('copyBtn'), buildCopyText(state.lastResult));
+  });
+
+  /* initial render */
+  applyLangToDom();
+  updatePresetButtons();
+  updateRatioSum();
+
+})();
+</script>
+</body>
+</html>
